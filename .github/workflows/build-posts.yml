@@ -322,10 +322,13 @@ jobs:
               display_updated_date = updated_display_date
             # strip frontmatter and get plain text body for search
             body_md = re.sub(r'^---.*?---\s*', '', txt, flags=re.DOTALL)
-            # strip markdown syntax to plain text
-            body_plain = re.sub(r'[#*`_~\[\]()>:|]+', ' ', body_md)
+            # turn markdown into plain text; the whole post is searchable
+            body_plain = re.sub(r'^\s*(```.*|:::.*)$', ' ', body_md, flags=re.MULTILINE)
+            body_plain = re.sub(r'<[^<>]+>', ' ', body_plain)
+            body_plain = re.sub(r'!?\[([^\]]*)\]\([^)]*\)', r'\1', body_plain)
+            body_plain = re.sub(r'^\s*(#+|-)\s+', '', body_plain, flags=re.MULTILINE)
+            body_plain = re.sub(r'\*+|`', '', body_plain)
             body_plain = re.sub(r'\s+', ' ', body_plain).strip()
-            body_plain = body_plain[:500]  # add this line
             posts.append({
               'title':        meta('title'),
               'tag':          meta('tag'),

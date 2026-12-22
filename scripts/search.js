@@ -2,24 +2,57 @@ let posts = [];
 let currentPage = 1;
 const PER_PAGE = 9;
 
-function highlight(text, query) {
-  if (!query) return text;
-  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="highlight">$1</mark>');
+const escapeHtml = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const normalize = s => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').toLowerCase();
+const getWords = query => normalize(query).split(/\s+/).filter(Boolean);
+
+// Marks every searched word, and escapes the text so it is always safe to display
+function highlight(text, words) {
+  if (!words.length) return escapeHtml(text);
+  const pattern = words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|');
+  return text.split(new RegExp(`(${pattern})`, 'gi'))
+    .map((part, i) => i % 2 ? `<mark class="highlight">${escapeHtml(part)}</mark>` : escapeHtml(part))
+    .join('');
+}
+
+// Every word must appear somewhere in the post. Title matches come first, then tag and description, then body.
+function score(post, words) {
+  const title = normalize(post.title), intro = normalize(`${post.tag} ${post.desc}`), body = normalize(post.body);
+  let total = 0;
+  for (const w of words) {
+    if (title.includes(w)) total += 10;
+    else if (intro.includes(w)) total += 4;
+    else if (body.includes(w)) total += 1;
+    else return 0;
+  }
+  return total;
+}
+
+// Shows the part of the post where the search was found
+function getSnippet(post, words, phrase) {
+  if (!words.length) return post.desc;
+  const body = normalize(post.body);
+  let idx = body.indexOf(phrase), len = phrase.length;
+  if (idx < 0) {
+    const word = words.find(w => !normalize(post.desc).includes(w) && body.includes(w));
+    if (!word) return post.desc;
+    idx = body.indexOf(word); len = word.length;
+  }
+  let start = Math.max(0, idx - 70), end = Math.min(post.body.length, idx + len + 90);
+  if (start > 0) start = post.body.indexOf(' ', start) + 1;
+  if (start > idx) start = idx;
+  if (end < post.body.length) end = Math.max(idx + len, post.body.lastIndexOf(' ', end));
+  return (start > 0 ? '…' : '') + post.body.slice(start, end) + (end < post.body.length ? '…' : '');
 }
 
 function render(query) {
-  const q = query.trim().toLowerCase();
+  const words = getWords(query);
+  const q = words.join(' ');
   const results = document.getElementById('results');
   const count = document.getElementById('search-count');
 
   const filtered = q
-    ? posts.filter(p =>
-        p.title.toLowerCase().includes(q) ||
-        p.tag.toLowerCase().includes(q) ||
-        p.desc.toLowerCase().includes(q) ||
-        p.body.toLowerCase().includes(q)
-      )
+    ? posts.map(p => ({ p, s: score(p, words) })).filter(r => r.s > 0).sort((a, b) => b.s - a.s).map(r => r.p)
     : posts;
 
   const totalPages = Math.ceil(filtered.length / PER_PAGE);
@@ -28,7 +61,7 @@ function render(query) {
   const paginated = filtered.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
 
   count.textContent = q
-    ? `${filtered.length} result${filtered.length !== 1 ? 's' : ''} for "${query}"`
+    ? `${filtered.length} result${filtered.length !== 1 ? 's' : ''} for "${query.trim()}"`
     : `${posts.length} post${posts.length !== 1 ? 's' : ''} total`;
 
   if (filtered.length === 0) {
@@ -38,21 +71,15 @@ function render(query) {
   }
 
   results.innerHTML = paginated.map(p => {
-    let snippet = p.desc;
-    if (q && p.body.toLowerCase().includes(q)) {
-      const idx = p.body.toLowerCase().indexOf(q);
-      const start = Math.max(0, idx - 60);
-      const end = Math.min(p.body.length, idx + q.length + 60);
-      snippet = (start > 0 ? '…' : '') + p.body.slice(start, end) + (end < p.body.length ? '…' : '');
-    }
+    const snippet = getSnippet(p, words, q);
     const date = p.date ? `<span class="post-date">${p.date}</span>` : '';
     return `
       <div class="post-card">
-        <div class="tag">${highlight(p.tag, query)}</div>
+        <div class="tag" data-tag="${escapeHtml(p.tag)}">${highlight(p.tag, words)}</div>
         ${date}
-        <h3><a class="post-title-link" href="${p.href}">${highlight(p.title, query)}</a></h3>
-        <p>${highlight(snippet, query)}</p>
-        <a class="read-more" href="${p.href}">Read the guide →</a>
+        <h3><a class="post-title-link" href="${p.href}">${highlight(p.title, words)}</a></h3>
+        <p>${highlight(snippet, words)}</p>
+        <a class="read-more" href="${p.href}">Read the scroll →</a>
       </div>`;
   }).join('');
 
@@ -106,4 +133,7 @@ fetch('/data/search.json')
       currentPage = 1;
       render(e.target.value);
     });
+  })
+  .catch(() => {
+    document.getElementById('search-count').textContent = 'Search is unavailable right now. Try again in a moment.';
   });
