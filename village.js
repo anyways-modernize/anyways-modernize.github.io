@@ -55,8 +55,7 @@
 <g fill="#efc56c"><path id="d340" opacity="0" d="M328 250V231Q340 215 352 231V250Z"/><path id="d102" opacity="0" d="M95 250V228Q102 219 109 228V250Z"/><path id="d588" opacity="0" d="M581 250V227Q588 218 595 227V250Z"/></g>
 <g id="wins"></g>
 <ellipse id="mpool" rx="32" ry="4.5" fill="url(#pool)"/><ellipse id="kpool" rx="26" ry="4" fill="url(#pool)"/>
-<g id="cat"><g id="catwalk" fill="#6d86a0"><path d="M10 -13Q18 -14 17 -23Q16 -26 14 -24Q15 -17 8 -15Z"/><g fill="#566e88"><rect class="cl" x="-7" y="-8" width="3" height="8" rx="1.5"/><rect class="cl" x="7" y="-8" width="3" height="8" rx="1.5"/></g><rect class="cl" x="-9" y="-8" width="3" height="8" rx="1.5"/><rect class="cl" x="9" y="-8" width="3" height="8" rx="1.5"/><rect x="-10" y="-15" width="23" height="9" rx="4.5"/><path d="M-18 -16V-24L-15 -21H-11L-8 -24V-16Q-9 -11 -13 -11Q-17 -11 -18 -16Z"/></g>
-<g id="catsit" fill="#6d86a0"><path d="M7 -1Q16 0 16 -8Q15 -11 13 -9Q13 -4 6 -5Z"/><path d="M-6 0Q-8 -14 0 -17Q9 -14 8 0Z"/><path d="M-6 -20V-28L-3 -25H2L5 -28V-20Q4 -14 -.5 -14Q-5 -14 -6 -20Z"/></g><g id="cateyes" fill="#ffe066"><circle cx="-2" cy="0" r="1.2"/><circle cx="2" cy="0" r="1.2"/></g></g>
+<g id="cat" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#566e88"><path id="cl0" stroke-width="2.3"/><path id="cl1" stroke-width="2.3"/></g><g stroke="#6d86a0"><path id="ctail" stroke-width="2.2"/><path id="cbody" stroke-width="8"/><path id="cneck" stroke-width="5.6"/><path id="cl2" stroke-width="2.5"/><path id="cl3" stroke-width="2.5"/></g><g fill="#6d86a0"><circle id="chaunch"/><path id="cears" stroke="#6d86a0" stroke-width=".8"/><ellipse id="chead" rx="4.5" ry="3.9"/><ellipse id="cmuz" rx="1.9" ry="1.5"/></g><g fill="#ffe066"><ellipse id="ce0"/><ellipse id="ce1"/></g></g>
 <g id="knight"><g fill="#4b6786"><rect class="kl" x="-4" y="-16" width="4.5" height="16" rx="2"/><rect class="kl" x="1" y="-16" width="4.5" height="16" rx="2"/></g><path id="cape" fill="#8c3d48"/><rect x="-5" y="-34" width="11" height="21" rx="4" fill="#6885a3"/><rect x="-5" y="-20" width="11" height="2.500" fill="#6b4a2c"/><path d="M-6 -35V-41Q-5 -48 1 -48Q7 -48 8 -41V-35Q1 -31 -6 -35Z" fill="#8ba7c2"/><rect x="1" y="-42" width="7" height="2.200" rx="1" fill="#142130"/><path d="M1 -47Q-2 -56 -10 -53Q-4 -50 -3 -45Z" fill="#a84a55"/><rect x="2" y="-29" width="12" height="3.500" rx="1.700" fill="#8ba7c2"/><g id="klamp"><circle cx="14" cy="-19" r="17" fill="url(#glow)" opacity=".75"/><path d="M14 -28V-24" stroke="#4b637c" stroke-width="1"/><rect x="11.500" y="-24" width="5" height="8" rx="2" fill="#ffd97a"/></g></g>
 <svg x="126" y="190" width="70" height="70" viewBox="-80 10 460 460" overflow="visible"><ellipse cx="200" cy="449" rx="128" ry="9" fill="#050a10" opacity=".55"/>
 <g fill="#4a5f76"><rect x="319" y="140" width="11" height="308" rx="5.500"/></g><rect x="313" y="122" width="23" height="23" rx="6" fill="#d9b843"/>
@@ -94,19 +93,47 @@ const smoke=[...root.querySelectorAll('.sm')],S=Math.sin,T=Math.PI*2;
 const put=(e,k,v)=>{v=String(v);const c=e._c||(e._c={});if(c[k]!==v){c[k]=v;e.setAttribute(k,v)}};
 // a trip = [[time, x], ...]: enter somewhere, maybe stop, leave somewhere
 const DOORS={102:.5,340:.62,588:.5};
-const trip=(t,from,stops,to)=>{const k=[[t,from]];let x=from;const go=n=>{t+=Math.abs(n-x)/28;x=n;k.push([t,x])};
+const trip=(t,from,stops,to,v=28)=>{const k=[[t,from]];let x=from;const go=n=>{t+=Math.abs(n-x)/v;x=n;k.push([t,x])};
  for(const[p,w]of stops)if(Math.abs(p-x)>25&&Math.abs(p-to)>25){go(p);t+=w;k.push([t,x])}go(to);return k};
 let live=false;
 let KT=[trip(0,340,[[395,8]],720),trip(29,102,[[240,6]],340),trip(52,588,[[500,6]],-40),trip(86,720,[],588)];
 let CT=[[[0,560],[4.4,430],[26,430],[31,280],[46,280],[61,720]],[[90.6,720],[96,560]]];
-const path=(p,t)=>{let i=1;while(i<p.length-1&&t>=p[i][0])i++;const dir=n=>{while(n>1&&p[n][1]===p[n-1][1])n--;return Math.sign(p[n][1]-p[n-1][1])||1};
- const[a,x]=p[i-1],[b,y]=p[i],D=b-a,q=t-a,stop=x===y,r=.35;let d=dir(i);
- if(stop)return{x,d,m:0,sit:Math.max(0,Math.min(1,q/.4,(D-q)/.4))};
- const pd=i>1?dir(i-1):d;if(pd!==d)d=pd+(d-pd)*Math.min(1,q/.3);
+const path=(p,t,tu=.35)=>{let i=1;while(i<p.length-1&&t>=p[i][0])i++;const dir=n=>{while(n>1&&p[n][1]===p[n-1][1])n--;return Math.sign(p[n][1]-p[n-1][1])||1};
+ const[a,x]=p[i-1],[b,y]=p[i],D=b-a,q=t-a,stop=x===y,r=.35,d=dir(i);
+ if(stop){const back=i<p.length-1&&dir(i+1)!==d,u=back?Math.max(0,Math.min(1,(q-D+tu)/tu)):0; // u: how far through the turn
+  return{x,d:d*Math.cos(Math.PI*u),m:0,turn:Math.sin(Math.PI*u),sit:Math.max(0,Math.min(1,q/1.1,(D-(back?tu:0)-q)/1.1))}}
  const g=q<r?q*q/(2*r):q>D-r?D-r-(D-q)**2/(2*r):q-r/2;
- return{x:x+(y-x)*g/(D-r),d,m:Math.min(1,q/r,(D-q)/r),sit:0}};
+ return{x:x+(y-x)*g/(D-r),d,m:Math.min(1,q/r,(D-q)/r),turn:0,sit:0}};
 const legs=(q,y,x,a,t,p)=>root.querySelectorAll(q).forEach((e,i)=>put(e,'transform',`rotate(${(a*S(t*T/p+(i%2)*Math.PI)).toFixed(1)} ${x[i]} ${y})`));
 // every idle motion repeats within 96 s, so the scene can loop cleanly
+const CV=16,CT_=.8,DU=.62; // cat speed, step time, share of a step with the paw on the ground
+function drawCat(c,t){
+ const s=c.sit*c.sit*(3-2*c.sit),mix=(a,b)=>a+(b-a)*s,d=c.d,side=Math.sqrt(Math.max(0,1-d*d)),X=x=>x*d,n=v=>v.toFixed(2),ph=t/CT_;
+ const bob=.35*c.m*S(ph*T*2),breath=.25*S(t*T/3.2)*s;
+ const hx=mix(-8,-4.5),hy=mix(-11,-6)+bob,sx=mix(7,3.6),sy=mix(-11.4,-12.8)-bob*.6-breath;
+ // body: spine from hips to shoulders
+ put($('cbody'),'d',`M${n(X(hx))} ${n(hy)}Q${n(X((hx+sx)/2-mix(0,1.5)))} ${n((hy+sy)/2+mix(.7,-1.2))} ${n(X(sx))} ${n(sy)}`);
+ put($('chaunch'),'cx',n(X(hx+mix(0,.4))));put($('chaunch'),'cy',n(hy+mix(.4,.7)));put($('chaunch'),'r',n(mix(4.4,5.3)));
+ // legs: hind-far, front-far, hind-near, front-near, stepping one after another like a real cat
+ [[0,-1,.5],[1,-1,.75],[0,1,0],[1,1,.25]].forEach(([front,z,o],i)=>{
+  const p=((ph+o)%1+1)%1,st=CV*DU*CT_,w=p<DU?0:(p-DU)/(1-DU),e=w*w*(3-2*w);
+  const step=(p<DU?st/2-st*p/DU:-st/2+st*e)*c.m,lift=(w?S(Math.PI*w):0)*(2.4*c.m+1.3*c.turn);
+  const jx=front?sx+.3:hx-.6,jy=front?sy+3:hy+1.6,fx=(front?mix(7.4,5):mix(-8.4,.6))+z*.5*(1-s*front*.4)+step,fy=-1.1-lift;
+  const L=front?4.45:4.75,dx=fx-jx,dy=fy-jy,D=Math.min(2*L-.01,Math.hypot(dx,dy)),k=Math.sqrt(L*L-D*D/4),mx=jx+dx/2,my=jy+dy/2,H=Math.hypot(dx,dy)||1;
+  const ex=mx-dy/H*k,ey=my+dx/H*k,zz=z*2.1*side,q=ex<mx?1:-1; // elbow and hock both bend backwards
+  const kx=q>0?ex:2*mx-ex,ky=q>0?ey:2*my-ey;
+  put($('cl'+i),'d',`M${n(X(jx)+zz)} ${n(jy)}L${n(X(kx)+zz)} ${n(Math.min(ky,-1.2))}L${n(X(fx)+zz)} ${n(fy)}l${n(d*1.1)} 0`)});
+ // head: turns towards you now and then while sitting
+ const look=s*Math.max(0,S(t*T/9))*.85,hd=d*(1-look),hX=X(mix(13.6,6.2)),hY=mix(-18,-21.2)+bob*.5-breath-.5*c.m*S(ph*T*2+1),f=Math.asin(Math.max(-1,Math.min(1,hd)));
+ put($('cneck'),'d',`M${n(X(sx))} ${n(sy-.5)}L${n(hX-hd*1.2)} ${n(hY+1.2)}`);
+ put($('chead'),'cx',n(hX));put($('chead'),'cy',n(hY));put($('cmuz'),'cx',n(hX+3.4*Math.sin(f)));put($('cmuz'),'cy',n(hY+1.3));
+ put($('cears'),'d',[-1,1].map(k=>{const x=hX-1.1*hd+2.7*Math.sin(f+k*1.15)*(1-.25*Math.abs(hd));return`M${n(x-1.7)} ${n(hY-2.4)}L${n(x+k*.5*Math.cos(f))} ${n(hY-7)}L${n(x+1.7)} ${n(hY-2.4)}Z`}).join(''));
+ const bl=t%4.6>4.4?.15:1;
+ [-1,1].forEach((k,i)=>{const a=f+k*.5,v=Math.cos(a);put($('ce'+i),'cx',n(hX+3.7*Math.sin(a)));put($('ce'+i),'cy',n(hY-.5));put($('ce'+i),'rx',n(Math.max(0,Math.min(1,v*1.5))));put($('ce'+i),'ry',n(1.05*bl));put($('ce'+i),'opacity',v>.12?1:0)});
+ // tail: held up and swaying on a walk, curled on the ground when sitting
+ const sw=S(t*T/2.4),tw=S(t*T/3.1)*Math.max(0,S(t*T/7));
+ put($('ctail'),'d',`M${n(X(mix(-11.4,-8.6)))} ${n(mix(-12.4,-3)+bob)}C${n(X(mix(-16.5,-13)))} ${n(mix(-12,-1))} ${n(X(mix(-15.5+sw,-17)))} ${n(mix(-20,-.8))} ${n(X(mix(-18.5+1.8*sw,-19)))} ${n(mix(-24.5,-3.4-2.2*tw))}`);
+ put($('cat'),'transform',`translate(${n(c.x)} 252)`)}
 function draw(t,dt){
  for(const w of W){w.l+=Math.max(-dt/.7,Math.min(dt/.7,w.on-w.l));w.u+=Math.max(-dt/.9,Math.min(dt/.9,w.up*w.h-w.u));
   put(w.lit,'opacity',w.l.toFixed(3));const e=w.u*w.u*(3-2*w.u);put(w.who,'transform',`translate(0 ${(22*(1-e)).toFixed(2)})`)}
@@ -126,9 +153,7 @@ function draw(t,dt){
   const sw=(1.5+5*kn.m)*S(t*T/1.6);put($('klamp'),'transform',`rotate(${sw.toFixed(2)} 14 -28)`);
   put($('kpool'),'transform',`translate(${(kn.x+kn.d*z*(14-.45*sw)).toFixed(2)} 255) scale(${z.toFixed(3)})`);put($('kpool'),'opacity',(o*(.9+.1*S(t*T/.9))).toFixed(3));
   const cf=kn.m*1.5*S(t*T/.8)+(1-kn.m)*(2.5+.4*S(t*T/3));put($('cape'),'d',`M-3 -34Q${-12+cf} -24 ${-12+cf} -10Q-5 -9 3 -14Z`)}
- const ct=live?t:t%96,cc=CT.find(k=>ct>=k[0][0]&&ct<=k[k.length-1][0]),c=cc?path(cc,ct):{x:-90,d:1,sit:0},sit=c.sit*c.sit*(3-2*c.sit);
- put($('cat'),'transform',`translate(${c.x.toFixed(2)} 252) scale(${(-c.d).toFixed(3)} 1)`);put($('catwalk'),'opacity',(1-sit*sit).toFixed(3));put($('catsit'),'opacity',sit.toFixed(3));
- legs('.cl',-8,[-5.5,8.5,-7.5,10.5],24*c.m,t,.48);const bl=t%4>3.75&&t%4<3.92?.15:1;put($('cateyes'),'transform',`translate(${(-13+12.5*sit).toFixed(2)} ${(-17-3.5*sit).toFixed(2)}) scale(1 ${bl})`);
+ const ct=live?t:t%96,cc=CT.find(k=>ct>=k[0][0]&&ct<=k[k.length-1][0]),c=cc?path(cc,ct,1):null;put($('cat'),'opacity',+!!c);if(c)drawCat(c,t);
  const f=1.6*S(t*T/2);put($('flag'),'d',`M340 46V32Q349 ${34+f} 358 ${31-f}Q354 ${36-f} 357 ${41-f}Q349 ${42+f} 341 41Z`);
 }
 function enter(i,n,h=1){const w=W[i];w.h=h;w.busy=true;w.on=true;w.who.innerHTML=C[n];w.up=true}
@@ -142,7 +167,7 @@ const half=()=>Math.max(340,host.clientWidth/host.clientHeight*134),L=()=>340-ha
 const R=(a,b)=>a+Math.random()*(b-a),spots=(a,lo,hi)=>Array.from({length:pick([0,1,1,2])},()=>[pick(a),R(lo,hi)]);
 let kOut=null;
 const newKnight=at=>{const S=['L',102,340,588,'R'],X=p=>p==='L'?L():p==='R'?Rt():p,a=pick(S.filter(p=>p!==kOut)),b=pick(S.filter(p=>p!==a)),from=X(a),to=X(b);kOut=b;KT=[trip(at,from,spots([60,240,300,395,470,530,650],3,8),to)]};
-const newCat=at=>{const e=[L(),Rt()],from=pick(e),to=pick(e),s=spots([60,280,310,430,520,640],6,18);CT=[trip(at,from,s.length?s:[[pick([280,430,520]),R(8,18)]],to)]};
+const newCat=at=>{const e=[L(),Rt()],from=pick(e),to=pick(e),s=spots([60,280,310,430,520,640],6,18);CT=[trip(at,from,s.length?s:[[pick([280,430,520]),R(8,18)]],to,CV)]};
 const ends=k=>k[0][k[0].length-1][0];
 newKnight(.5);newCat(R(1,6));
 let raf=0;
