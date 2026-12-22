@@ -55,7 +55,7 @@
 <g fill="#efc56c"><path id="d340" opacity="0" d="M328 250V231Q340 215 352 231V250Z"/><path id="d102" opacity="0" d="M95 250V228Q102 219 109 228V250Z"/><path id="d588" opacity="0" d="M581 250V227Q588 218 595 227V250Z"/></g>
 <g id="wins"></g>
 <ellipse id="mpool" rx="32" ry="4.5" fill="url(#pool)"/><ellipse id="kpool" rx="26" ry="4" fill="url(#pool)"/>
-<g id="cat" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#566e88"><path id="cl0" stroke-width="2.3"/><path id="cl1" stroke-width="2.3"/></g><g stroke="#6d86a0"><path id="ctail" stroke-width="2.2"/><path id="cbody" stroke-width="8"/><path id="cneck" stroke-width="5.6"/><path id="cl2" stroke-width="2.5"/><path id="cl3" stroke-width="2.5"/></g><g fill="#6d86a0"><circle id="chaunch"/><path id="cears" stroke="#6d86a0" stroke-width=".8"/><ellipse id="chead" rx="4.5" ry="3.9"/><ellipse id="cmuz" rx="1.9" ry="1.5"/></g><g fill="#ffe066"><ellipse id="ce0"/><ellipse id="ce1"/></g></g>
+<g id="cat" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#566e88"><path id="cl0" stroke-width="2.3"/><path id="cl1" stroke-width="2.3"/></g><g stroke="#6d86a0"><path id="ctail" stroke-width="2.2"/><path id="cbody" stroke-width="9.4"/><path id="cneck" stroke-width="7.6"/><path id="cl2" stroke-width="2.5"/><path id="cl3" stroke-width="2.5"/></g><g fill="#6d86a0"><circle id="chaunch"/><path id="cears" stroke="#6d86a0" stroke-width=".8"/><ellipse id="chead" rx="5.9" ry="5.1"/><ellipse id="cmuz" rx="2.1" ry="1.7"/></g><g fill="#ffe066"><ellipse id="ce0"/><ellipse id="ce1"/></g></g>
 <g id="knight"><g fill="#4b6786"><rect class="kl" x="-4" y="-16" width="4.5" height="16" rx="2"/><rect class="kl" x="1" y="-16" width="4.5" height="16" rx="2"/></g><path id="cape" fill="#8c3d48"/><rect x="-5" y="-34" width="11" height="21" rx="4" fill="#6885a3"/><rect x="-5" y="-20" width="11" height="2.500" fill="#6b4a2c"/><path d="M-6 -35V-41Q-5 -48 1 -48Q7 -48 8 -41V-35Q1 -31 -6 -35Z" fill="#8ba7c2"/><rect x="1" y="-42" width="7" height="2.200" rx="1" fill="#142130"/><path d="M1 -47Q-2 -56 -10 -53Q-4 -50 -3 -45Z" fill="#a84a55"/><rect x="2" y="-29" width="12" height="3.500" rx="1.700" fill="#8ba7c2"/><g id="klamp"><circle cx="14" cy="-19" r="17" fill="url(#glow)" opacity=".75"/><path d="M14 -28V-24" stroke="#4b637c" stroke-width="1"/><rect x="11.500" y="-24" width="5" height="8" rx="2" fill="#ffd97a"/></g></g>
 <svg x="126" y="190" width="70" height="70" viewBox="-80 10 460 460" overflow="visible"><ellipse cx="200" cy="449" rx="128" ry="9" fill="#050a10" opacity=".55"/>
 <g fill="#4a5f76"><rect x="319" y="140" width="11" height="308" rx="5.500"/></g><rect x="313" y="122" width="23" height="23" rx="6" fill="#d9b843"/>
@@ -113,7 +113,7 @@ function drawCat(c,t){
  const hx=mix(-8,-4.5),hy=mix(-11,-6)+bob,sx=mix(7,3.6),sy=mix(-11.4,-12.8)-bob*.6-breath;
  // body: spine from hips to shoulders
  put($('cbody'),'d',`M${n(X(hx))} ${n(hy)}Q${n(X((hx+sx)/2-mix(0,1.5)))} ${n((hy+sy)/2+mix(.7,-1.2))} ${n(X(sx))} ${n(sy)}`);
- put($('chaunch'),'cx',n(X(hx+mix(0,.4))));put($('chaunch'),'cy',n(hy+mix(.4,.7)));put($('chaunch'),'r',n(mix(4.4,5.3)));
+ put($('chaunch'),'cx',n(X(hx+mix(0,.4))));put($('chaunch'),'cy',n(hy+mix(.4,.7)));put($('chaunch'),'r',n(mix(5,6.2)));
  // legs: hind-far, front-far, hind-near, front-near, stepping one after another like a real cat
  [[0,-1,.5],[1,-1,.75],[0,1,0],[1,1,.25]].forEach(([front,z,o],i)=>{
   const p=((ph+o)%1+1)%1,st=CV*DU*CT_,w=p<DU?0:(p-DU)/(1-DU),e=w*w*(3-2*w);
@@ -126,10 +126,10 @@ function drawCat(c,t){
  // head: turns towards you now and then while sitting
  const look=s*Math.max(0,S(t*T/9))*.85,hd=d*(1-look),hX=X(mix(13.6,6.2)),hY=mix(-18,-21.2)+bob*.5-breath-.5*c.m*S(ph*T*2+1),f=Math.asin(Math.max(-1,Math.min(1,hd)));
  put($('cneck'),'d',`M${n(X(sx))} ${n(sy-.5)}L${n(hX-hd*1.2)} ${n(hY+1.2)}`);
- put($('chead'),'cx',n(hX));put($('chead'),'cy',n(hY));put($('cmuz'),'cx',n(hX+3.4*Math.sin(f)));put($('cmuz'),'cy',n(hY+1.3));
- put($('cears'),'d',[-1,1].map(k=>{const x=hX-1.1*hd+2.7*Math.sin(f+k*1.15)*(1-.25*Math.abs(hd));return`M${n(x-1.7)} ${n(hY-2.4)}L${n(x+k*.5*Math.cos(f))} ${n(hY-7)}L${n(x+1.7)} ${n(hY-2.4)}Z`}).join(''));
+ put($('chead'),'cx',n(hX));put($('chead'),'cy',n(hY));put($('cmuz'),'cx',n(hX+4.6*Math.sin(f)));put($('cmuz'),'cy',n(hY+1.7));
+ put($('cears'),'d',[-1,1].map(k=>{const x=hX-1.3*hd+3.7*Math.sin(f+k*1.15)*(1-.2*Math.abs(hd));return`M${n(x-2)} ${n(hY-3)}L${n(x+k*.6*Math.cos(f))} ${n(hY-7.8)}L${n(x+2)} ${n(hY-3)}Z`}).join(''));
  const bl=t%4.6>4.4?.15:1;
- [-1,1].forEach((k,i)=>{const a=f+k*.5,v=Math.cos(a);put($('ce'+i),'cx',n(hX+3.7*Math.sin(a)));put($('ce'+i),'cy',n(hY-.5));put($('ce'+i),'rx',n(Math.max(0,Math.min(1,v*1.5))));put($('ce'+i),'ry',n(1.05*bl));put($('ce'+i),'opacity',v>.12?1:0)});
+ [-1,1].forEach((k,i)=>{const a=f+k*.52,v=Math.cos(a);put($('ce'+i),'cx',n(hX+4.7*Math.sin(a)));put($('ce'+i),'cy',n(hY-.5));put($('ce'+i),'rx',n(Math.max(0,Math.min(1.35,v*2))));put($('ce'+i),'ry',n(1.4*bl));put($('ce'+i),'opacity',v>.12?1:0)});
  // tail: held up and swaying on a walk, curled on the ground when sitting
  const sw=S(t*T/2.4),tw=S(t*T/3.1)*Math.max(0,S(t*T/7));
  put($('ctail'),'d',`M${n(X(mix(-11.4,-8.6)))} ${n(mix(-12.4,-3)+bob)}C${n(X(mix(-16.5,-13)))} ${n(mix(-12,-1))} ${n(X(mix(-15.5+sw,-17)))} ${n(mix(-20,-.8))} ${n(X(mix(-18.5+1.8*sw,-19)))} ${n(mix(-24.5,-3.4-2.2*tw))}`);
