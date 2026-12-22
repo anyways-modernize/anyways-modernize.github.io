@@ -2,6 +2,7 @@
 title: How to set up Windows Autopatch
 tag: INTUNE
 description: What you need and how to set up Windows Autopatch, quickly and simply
+publishDate: 2026-11-21
 ---
 
 ## How to Set Up Windows Autopatch
