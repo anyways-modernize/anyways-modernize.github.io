@@ -20,7 +20,13 @@
 .twinkle{animation:twinkle 4.4s ease-in-out infinite paused}
 :host(.is-snowed) .twinkle{animation-play-state:running}
 @media (prefers-reduced-motion:reduce){.twinkle{animation:none}}
-:host(.is-snowed) .snowed,:host(.is-snowing)>canvas{opacity:1}
+:host(.is-snowed) .snowed,:host(.is-snowing)>canvas,:host(.is-snowed.new-year) .party{opacity:1}
+:host>canvas.sky{inset:auto 0 0;height:160%}
+.party{opacity:0;transition:opacity 1.2s}
+:host(.new-year) .twinkle{stroke:#ffd27a}
+.hover{animation:hover 7s ease-in-out infinite alternate}
+@keyframes hover{from{transform:translateY(-1.5px)}to{transform:translateY(1.5px)}}
+@media (prefers-reduced-motion:reduce){.hover{animation:none}}
 </style>
 <svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" role="img">
 <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd84d" stop-opacity=".75"/><stop offset=".45" stop-color="#ffd84d" stop-opacity=".26"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient>
@@ -61,10 +67,11 @@
 <g fill="url(#soft)"><circle class="sm" cx="104" cy="152" r="9"/><circle class="sm" cx="104" cy="152" r="8"/><circle class="sm" cx="591" cy="148" r="9"/><circle class="sm" cx="591" cy="148" r="8"/></g>
 <path id="flag" fill="#9c4450"/>
 <g fill="#efc56c"><path id="d340" opacity="0" d="M328 250V231Q340 215 352 231V250Z"/><path id="d102" opacity="0" d="M95 250V228Q102 219 109 228V250Z"/><path id="d588" opacity="0" d="M581 250V227Q588 218 595 227V250Z"/></g>
+<g class="party"><g class="hover" fill="none" stroke="#ffe3a0" stroke-linecap="round"><path id="yglow" stroke="#ffc94d" stroke-width="9" opacity=".2"/><path id="year" stroke-width="3.1"/></g></g>
 <g id="wins"></g>
 <g class="snowed lights" fill="none" stroke-linecap="round"><path d="M-304 191Q-289.5 195.2 -275 191M-275 191Q-260.5 195.2 -246 191M-244 203Q-230.5 207.2 -217 203M-217 203Q-203.5 207.2 -190 203M-120 185Q-104.5 189.2 -89 185M-89 185Q-73.5 189.2 -58 185M-56 203Q-43 207.2 -30 203M-30 203Q-17 207.2 -4 203M10 203Q23 207.2 36 203M36 203Q49 207.2 62 203M62 187Q76.5 191.2 91 187M91 187Q105.5 191.2 120 187M216 186Q234 190.8 252 186M264 152Q284 156.8 304 152M322 90Q340 94.8 358 90M376 144Q396 148.8 416 144M428 186Q446 190.8 464 186M492 201Q505 205.2 518 201M518 201Q531 205.2 544 201M546 183Q561 187.2 576 183M576 183Q591 187.2 606 183M608 205Q622.5 209.2 637 205M637 205Q651.5 209.2 666 205M696 202Q709.5 206.2 723 202M723 202Q736.5 206.2 750 202M756 185Q771.5 189.2 787 185M787 185Q802.5 189.2 818 185M880 205Q893 209.2 906 205M906 205Q919 209.2 932 205M936 193Q950.5 197.2 965 193M965 193Q979.5 197.2 994 193M300 134.5Q313.333 139.7 326.667 134.5M326.667 134.5Q340 139.7 353.333 134.5M353.333 134.5Q366.667 139.7 380 134.5M248 205Q266.5 213 285 205M285 205Q303.5 213 322 205M358 205Q376.5 213 395 205M395 205Q413.5 213 432 205M322 205Q340 208.2 358 205" stroke="#0a131e" stroke-width=".55"/><g class="twinkle" style="animation-delay:-0.0s" stroke="#ff6b5e"><path d="M-277.9 192.9h0M-254.7 193.9h0M-104.5 188.2h0M-79.7 187.9h0M-52.8 205.0h0M-26.8 205.0h0M13.2 205.0h0M88.1 188.9h0M231.0 189.4h0M267.3 153.8h0M294.0 154.9h0M495.2 203.0h0M521.2 203.0h0M573.0 184.9h0M597.0 185.9h0M645.7 207.9h0M699.4 204.0h0M783.9 186.9h0M922.2 208.1h0M973.7 195.9h0M303.3 136.7h0M356.7 136.7h0M275.8 209.1h0M385.8 209.1h0M325.0 206.6h0M349.0 207.3h0" stroke-width="7" opacity=".2"/><path d="M-277.9 192.9h0M-254.7 193.9h0M-104.5 188.2h0M-79.7 187.9h0M-52.8 205.0h0M-26.8 205.0h0M13.2 205.0h0M88.1 188.9h0M231.0 189.4h0M267.3 153.8h0M294.0 154.9h0M495.2 203.0h0M521.2 203.0h0M573.0 184.9h0M597.0 185.9h0M645.7 207.9h0M699.4 204.0h0M783.9 186.9h0M922.2 208.1h0M973.7 195.9h0M303.3 136.7h0M356.7 136.7h0M275.8 209.1h0M385.8 209.1h0M325.0 206.6h0M349.0 207.3h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-1.3s" stroke="#ffd84d"><path d="M-295.3 193.9h0M-272.1 192.9h0M-248.9 192.9h0M-220.4 205.0h0M-193.4 205.0h0M-73.5 188.2h0M-46.2 206.1h0M-20.2 206.1h0M19.8 206.1h0M93.9 188.9h0M449.0 189.4h0M501.8 204.1h0M651.5 208.2h0M706.1 205.1h0M902.8 207.0h0M956.3 195.9h0M979.5 196.2h0M310.0 138.0h0M363.3 138.0h0M281.9 207.3h0M306.6 210.0h0M367.2 209.1h0M416.6 210.0h0M331.0 207.3h0" stroke-width="7" opacity=".2"/><path d="M-295.3 193.9h0M-272.1 192.9h0M-248.9 192.9h0M-220.4 205.0h0M-193.4 205.0h0M-73.5 188.2h0M-46.2 206.1h0M-20.2 206.1h0M19.8 206.1h0M93.9 188.9h0M449.0 189.4h0M501.8 204.1h0M651.5 208.2h0M706.1 205.1h0M902.8 207.0h0M956.3 195.9h0M979.5 196.2h0M310.0 138.0h0M363.3 138.0h0M281.9 207.3h0M306.6 210.0h0M367.2 209.1h0M416.6 210.0h0M331.0 207.3h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-2.6s" stroke="#5fd08a"><path d="M-240.6 205.0h0M-213.6 205.0h0M-116.9 186.9h0M-92.1 186.9h0M26.2 206.1h0M76.5 190.2h0M243.0 188.9h0M349.0 92.9h0M392.7 147.4h0M534.2 204.1h0M634.1 206.9h0M657.3 207.9h0M739.9 205.1h0M883.2 207.0h0M909.2 207.0h0M938.9 194.9h0M962.1 194.9h0M312.8 209.1h0M373.4 210.0h0" stroke-width="7" opacity=".2"/><path d="M-240.6 205.0h0M-213.6 205.0h0M-116.9 186.9h0M-92.1 186.9h0M26.2 206.1h0M76.5 190.2h0M243.0 188.9h0M349.0 92.9h0M392.7 147.4h0M534.2 204.1h0M634.1 206.9h0M657.3 207.9h0M739.9 205.1h0M883.2 207.0h0M909.2 207.0h0M938.9 194.9h0M962.1 194.9h0M312.8 209.1h0M373.4 210.0h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-3.9s" stroke="#6fb7ff"><path d="M-283.7 193.9h0M-260.5 194.2h0M-206.9 206.1h0M-110.7 187.9h0M-85.9 186.9h0M-33.2 205.0h0M-7.2 205.0h0M82.3 189.9h0M225.0 188.9h0M287.3 155.4h0M355.0 91.8h0M399.3 147.4h0M514.8 203.0h0M540.8 203.0h0M567.0 185.9h0M639.9 206.9h0M663.1 206.9h0M719.6 204.0h0M746.6 204.0h0M777.7 187.9h0M915.8 208.1h0M944.7 195.9h0M967.9 194.9h0M991.1 194.9h0M323.3 136.7h0M269.6 210.0h0M318.9 207.3h0M404.2 209.1h0M428.9 207.3h0M343.0 207.7h0" stroke-width="7" opacity=".2"/><path d="M-283.7 193.9h0M-260.5 194.2h0M-206.9 206.1h0M-110.7 187.9h0M-85.9 186.9h0M-33.2 205.0h0M-7.2 205.0h0M82.3 189.9h0M225.0 188.9h0M287.3 155.4h0M355.0 91.8h0M399.3 147.4h0M514.8 203.0h0M540.8 203.0h0M567.0 185.9h0M639.9 206.9h0M663.1 206.9h0M719.6 204.0h0M746.6 204.0h0M777.7 187.9h0M915.8 208.1h0M944.7 195.9h0M967.9 194.9h0M991.1 194.9h0M323.3 136.7h0M269.6 210.0h0M318.9 207.3h0M404.2 209.1h0M428.9 207.3h0M343.0 207.7h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-5.2s" stroke="#ff6b5e"><path d="M-301.1 192.9h0M-227.1 206.1h0M-200.1 206.1h0M39.2 205.0h0M64.9 188.9h0M111.3 189.9h0M337.0 93.4h0M379.3 145.8h0M406.0 146.9h0M443.0 189.4h0M549.0 184.9h0M622.5 208.2h0M726.4 204.0h0M759.1 186.9h0M808.7 187.9h0M896.2 208.1h0M950.5 196.2h0M330.0 136.7h0M251.1 207.3h0M300.4 210.0h0M361.1 207.3h0M410.4 210.0h0" stroke-width="7" opacity=".2"/><path d="M-301.1 192.9h0M-227.1 206.1h0M-200.1 206.1h0M39.2 205.0h0M64.9 188.9h0M111.3 189.9h0M337.0 93.4h0M379.3 145.8h0M406.0 146.9h0M443.0 189.4h0M549.0 184.9h0M622.5 208.2h0M726.4 204.0h0M759.1 186.9h0M808.7 187.9h0M896.2 208.1h0M950.5 196.2h0M330.0 136.7h0M251.1 207.3h0M300.4 210.0h0M361.1 207.3h0M410.4 210.0h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-6.5s" stroke="#ffd84d"><path d="M-98.3 187.9h0M45.8 206.1h0M70.7 189.9h0M117.1 188.9h0M237.0 189.4h0M274.0 154.9h0M300.7 153.8h0M343.0 93.4h0M386.0 146.9h0M412.7 145.8h0M527.8 204.1h0M555.0 185.9h0M579.0 184.9h0M603.0 184.9h0M628.3 207.9h0M733.1 205.1h0M765.3 187.9h0M790.1 186.9h0M814.9 186.9h0M928.8 207.0h0M336.7 138.0h0M257.2 209.1h0M391.9 207.3h0M355.0 206.6h0" stroke-width="7" opacity=".2"/><path d="M-98.3 187.9h0M45.8 206.1h0M70.7 189.9h0M117.1 188.9h0M237.0 189.4h0M274.0 154.9h0M300.7 153.8h0M343.0 93.4h0M386.0 146.9h0M412.7 145.8h0M527.8 204.1h0M555.0 185.9h0M579.0 184.9h0M603.0 184.9h0M628.3 207.9h0M733.1 205.1h0M765.3 187.9h0M790.1 186.9h0M814.9 186.9h0M928.8 207.0h0M336.7 138.0h0M257.2 209.1h0M391.9 207.3h0M355.0 206.6h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-7.8s" stroke="#5fd08a"><path d="M-289.5 194.2h0M-266.3 193.9h0M-67.3 187.9h0M-39.8 206.1h0M-13.8 206.1h0M52.2 206.1h0M99.7 189.9h0M219.0 187.8h0M280.7 155.4h0M325.0 91.8h0M431.0 187.8h0M455.0 188.9h0M508.2 204.1h0M561.0 186.2h0M585.0 185.9h0M610.9 206.9h0M712.9 205.1h0M771.5 188.2h0M796.3 187.9h0M985.3 195.9h0M316.7 138.0h0M343.3 138.0h0M370.0 138.0h0M263.4 210.0h0M288.1 207.3h0M398.1 207.3h0M422.8 209.1h0M337.0 207.7h0" stroke-width="7" opacity=".2"/><path d="M-289.5 194.2h0M-266.3 193.9h0M-67.3 187.9h0M-39.8 206.1h0M-13.8 206.1h0M52.2 206.1h0M99.7 189.9h0M219.0 187.8h0M280.7 155.4h0M325.0 91.8h0M431.0 187.8h0M455.0 188.9h0M508.2 204.1h0M561.0 186.2h0M585.0 185.9h0M610.9 206.9h0M712.9 205.1h0M771.5 188.2h0M796.3 187.9h0M985.3 195.9h0M316.7 138.0h0M343.3 138.0h0M370.0 138.0h0M263.4 210.0h0M288.1 207.3h0M398.1 207.3h0M422.8 209.1h0M337.0 207.7h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-9.1s" stroke="#6fb7ff"><path d="M-233.9 206.1h0M-61.1 186.9h0M32.8 205.0h0M58.8 205.0h0M105.5 190.2h0M249.0 187.8h0M331.0 92.9h0M437.0 188.9h0M461.0 187.8h0M591.0 186.2h0M616.7 207.9h0M802.5 188.2h0M889.8 208.1h0M350.0 136.7h0M376.7 136.7h0M294.2 209.1h0M379.6 210.0h0" stroke-width="7" opacity=".2"/><path d="M-233.9 206.1h0M-61.1 186.9h0M32.8 205.0h0M58.8 205.0h0M105.5 190.2h0M249.0 187.8h0M331.0 92.9h0M437.0 188.9h0M461.0 187.8h0M591.0 186.2h0M616.7 207.9h0M802.5 188.2h0M889.8 208.1h0M350.0 136.7h0M376.7 136.7h0M294.2 209.1h0M379.6 210.0h0" stroke-width="2.3"/></g></g>
 <ellipse id="mpool" rx="32" ry="4.5" fill="url(#pool)"/><ellipse id="kpool" rx="26" ry="4" fill="url(#pool)"/>
-<g id="cat" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#566e88"><path id="cl0" stroke-width="3.6"/><path id="cl1" stroke-width="3.6"/></g><g stroke="#6d86a0"><path id="ctail" stroke-width="2.2"/><path id="cbody" stroke-width="9.4"/><path id="cneck" stroke-width="7.6"/><path id="cl2" stroke-width="3.6"/><path id="cl3" stroke-width="3.6"/></g><g fill="#6d86a0"><circle id="chaunch"/><path id="cears" stroke="#6d86a0" stroke-width=".8"/><ellipse id="chead" rx="5.9" ry="5.1"/><ellipse id="cmuz" rx="2.1" ry="1.7"/></g><g fill="#ffe066"><ellipse id="ce0"/><ellipse id="ce1"/></g></g>
+<g id="cat" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#566e88"><path id="cl0" stroke-width="3.6"/><path id="cl1" stroke-width="3.6"/></g><g stroke="#6d86a0"><path id="ctail" stroke-width="2.2"/><path id="cbody" stroke-width="9.4"/><path id="cneck" stroke-width="7.6"/><path id="cl2" stroke-width="3.6"/><path id="cl3" stroke-width="3.6"/></g><g fill="#6d86a0"><circle id="chaunch"/><path id="cears" stroke="#6d86a0" stroke-width=".8"/><ellipse id="chead" rx="5.9" ry="5.1"/><ellipse id="cmuz" rx="2.1" ry="1.7"/></g><g fill="#ffe066"><ellipse id="ce0"/><ellipse id="ce1"/></g><g id="chat" class="party"><path d="M-3.300 0L.6 -9.500L3.300 .4Q0 1.600 -3.300 0Z" fill="#c9566a"/><path d="M-1.900 -3.300L2.300 -2.600" stroke="#ffd84d" stroke-width="1.200"/><circle cx=".6" cy="-9.700" r="1.400" fill="#ffd84d"/></g></g>
 <g id="knight"><g fill="#4b6786"><rect class="kl" x="-4" y="-16" width="4.5" height="16" rx="2"/><rect class="kl" x="1" y="-16" width="4.5" height="16" rx="2"/></g><path id="cape" fill="#8c3d48"/><rect x="-5" y="-34" width="11" height="21" rx="4" fill="#6885a3"/><rect x="-5" y="-20" width="11" height="2.500" fill="#6b4a2c"/><path d="M-6 -35V-41Q-5 -48 1 -48Q7 -48 8 -41V-35Q1 -31 -6 -35Z" fill="#8ba7c2"/><rect x="1" y="-42" width="7" height="2.200" rx="1" fill="#142130"/><path d="M1 -47Q-2 -56 -10 -53Q-4 -50 -3 -45Z" fill="#a84a55"/><rect x="2" y="-29" width="12" height="3.500" rx="1.700" fill="#8ba7c2"/><g id="klamp"><circle cx="14" cy="-19" r="17" fill="url(#glow)" opacity=".75"/><path d="M14 -28V-24" stroke="#4b637c" stroke-width="1"/><rect x="11.500" y="-24" width="5" height="8" rx="2" fill="#ffd97a"/></g></g>
 <svg x="126" y="190" width="70" height="70" viewBox="-80 10 460 460" overflow="visible"><ellipse cx="200" cy="449" rx="128" ry="9" fill="#050a10" opacity=".55"/>
 <g fill="#4a5f76"><rect x="319" y="140" width="11" height="308" rx="5.500"/></g><rect x="313" y="122" width="23" height="23" rx="6" fill="#d9b843"/>
@@ -79,7 +86,7 @@
 <path d="M200 48C156 48 126 86 126 134C126 176 158 206 200 208C242 206 274 176 274 134C274 86 244 48 200 48Z" fill="url(#inner)"/>
 <ellipse cx="200" cy="146" rx="60" ry="53" fill="#0a1119"/>
 <g id="eyes" fill="#ffd84d"><rect x="173" y="135" width="15" height="13" rx="4"/><rect x="212" y="135" width="15" height="13" rx="4"/></g>
-<rect x="189" y="203" width="22" height="22" rx="6" fill="#e6c348"/>
+<g class="party"><path d="M164 44Q200 24 238 46L212 -44Z" fill="#c9566a"/><path d="M177 11Q204 -1 229 14M191 -20Q208 -27 219 -19" fill="none" stroke="#ffd84d" stroke-width="8"/><circle cx="212" cy="-46" r="11" fill="#ffd84d"/></g><rect x="189" y="203" width="22" height="22" rx="6" fill="#e6c348"/>
 <g id="lantern"><circle id="halo" cx="30" cy="308" r="98" fill="url(#glow)"/><path d="M14 272Q14 242 31 242Q46 242 46 272" fill="none" stroke="#4b637c" stroke-width="5"/>
 <rect x="-1" y="268" width="62" height="13" rx="5" fill="#4b637c"/><rect x="4" y="279" width="52" height="64" rx="6" fill="#2c4056"/>
 <g fill="#ffdf6b"><rect x="10" y="285" width="18" height="24" rx="3"/><rect x="32" y="285" width="18" height="24" rx="3"/><rect x="10" y="313" width="18" height="24" rx="3"/><rect x="32" y="313" width="18" height="24" rx="3"/></g><rect x="0" y="341" width="60" height="9" rx="4" fill="#4b637c"/></g></svg>
@@ -132,7 +139,7 @@ function drawCat(c,t){
   const zz=z*2.1*side;put($('cl'+i),'d',`M${n(X(jx)+zz)} ${n(jy)}L${n(X(fx)+zz)} ${n(fy-.6)}`)});
  // head: turns towards you now and then while sitting
  const look=s*Math.max(0,S(t*T/9))*.85,hd=d*(1-look),hX=X(mix(13.6,6.2)),hY=mix(-18,-21.2)+bob*.5-breath-.5*c.m*S(ph*T*2+1),f=Math.asin(Math.max(-1,Math.min(1,hd)));
- put($('cneck'),'d',`M${n(X(sx))} ${n(sy-.5)}L${n(hX-hd*1.2)} ${n(hY+1.2)}`);
+ put($('cneck'),'d',`M${n(X(sx))} ${n(sy-.5)}L${n(hX-hd*1.2)} ${n(hY+1.2)}`);put($('chat'),'transform',`translate(${n(hX-.9*hd)} ${n(hY-4.3)}) scale(${hd<0?-1:1} 1)`);
  put($('chead'),'cx',n(hX));put($('chead'),'cy',n(hY));put($('cmuz'),'cx',n(hX+4.6*Math.sin(f)));put($('cmuz'),'cy',n(hY+1.7));
  put($('cears'),'d',[-1,1].map(k=>{const x=hX-1.3*hd+3.7*Math.sin(f+k*1.15)*(1-.2*Math.abs(hd));return`M${n(x-2)} ${n(hY-3)}L${n(x+k*.6*Math.cos(f))} ${n(hY-7.8)}L${n(x+2)} ${n(hY-3)}Z`}).join(''));
  const bl=t%4.6>4.4?.15:1;
@@ -192,35 +199,36 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
   }
   startVillage();
 
-  /* ── SNOW AND CHRISTMAS LIGHTS ──
-     Winter decorations: they show by themselves from December 1 to December 26.
-     The snowflake button turns them on and off, and the choice is remembered. */
-  function startSnow() {
-    const now = new Date(), month = now.getMonth(), day = now.getDate();
-    if (month !== 11 || day > 26) return;
+  /* ── HOLIDAY DECORATIONS ──
+     Christmas: December 1 to 26, with falling snow and colored lights.
+     New Year: December 31 to January 3, with fireworks, golden lights, party hats
+     and the new year drawn in the sky.
+     The round button turns them on and off, and the choice is remembered. */
+  function startHolidays() {
+    const now = () => new Date(), month = now().getMonth(), day = now().getDate();
+    const newYear = (month === 11 && day === 31) || (month === 0 && day <= 3);
+    if (!newYear && !(month === 11 && day <= 26)) return;
 
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let saved = null;
     try { saved = localStorage.getItem('snow'); } catch (e) {}
     let on = saved !== 'off';
+    host.classList.toggle('new-year', newYear);
 
-    const canvas = root.appendChild(document.createElement('canvas')), ctx = canvas.getContext('2d');
-    let w = 0, h = 0, flakes = [], raf = 0, prev = 0, stopTimer = 0;
+    const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+    if (newYear) { canvas.className = 'sky'; root.insertBefore(canvas, root.querySelector('svg')); }  // behind the houses
+    else root.appendChild(canvas);
+    let w = 0, h = 0, raf = 0, prev = 0, stopTimer = 0;
 
+    /* Falling snow */
+    let flakes = [];
     const flake = anywhere => {
       const near = Math.random();                       // 0 = far away, 1 = close
       return { x: rand(-20, w + 20), y: anywhere ? rand(0, h) : rand(-20, 0), r: .6 + near * 1.5, v: 13 + near * 20,
         sway: rand(4, 14), speed: rand(.4, 1), phase: rand(0, 6.28), light: .35 + near * .5, land: h * rand(.935, .985) };
     };
-    function resize() {
-      const ratio = Math.min(devicePixelRatio || 1, 2);
-      w = host.clientWidth; h = host.clientHeight;
-      canvas.width = w * ratio; canvas.height = h * ratio; ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      flakes = Array.from({ length: Math.min(150, Math.round(w * h / 3000)) }, () => flake(true));
-    }
-    function fall(time) {
-      const dt = Math.min(.05, (time - prev) / 1000 || 0); prev = time;
-      ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#e8f1fa';
+    function snowfall(time, dt) {
+      ctx.fillStyle = '#e8f1fa';
       flakes.forEach((f, i) => {
         f.y += f.v * dt; f.x += 5 * dt;
         if (f.y > f.land) f = flakes[i] = flake(false);
@@ -228,26 +236,100 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
         ctx.globalAlpha = f.light * fadeIn * fadeOut;
         ctx.beginPath(); ctx.arc(f.x + Math.sin(time / 1000 * f.speed + f.phase) * f.sway, f.y, f.r, 0, 6.283); ctx.fill();
       });
-      raf = requestAnimationFrame(fall);
     }
 
+    /* Fireworks: a rocket climbs from behind the houses, then opens and drifts down.
+       Bursts are soft and spaced out, never a rapid flash. */
+    const COLORS = ['#ffd84d', '#ff8a7a', '#8fd0ff', '#9be8a8', '#d9b3ff', '#fff0c2'];
+    let rockets = [], sparks = [], glows = [], nextRocket = 0, finale = 0;
+    const launch = () => {
+      const side = Math.random() < .5 ? rand(.04, .4) : rand(.6, .96);
+      rockets.push({ x: w * (Math.random() < .2 ? .5 : side) + rand(-20, 20), y: h * .82, to: h * rand(.36, .58), drift: rand(-12, 12), color: COLORS[Math.floor(Math.random() * COLORS.length)] });
+    };
+    const burst = r => {
+      const n = 84, size = h * rand(.2, .32), second = Math.random() < .4 ? COLORS[Math.floor(Math.random() * COLORS.length)] : r.color, ring = Math.random() < .3;
+      glows.push({ x: r.x, y: r.y, size: size * 1.5, color: r.color, age: 0 });
+      for (let i = 0; i < n; i++) {
+        const a = i / n * 6.283 + rand(-.05, .05), v = size * (ring ? rand(.92, 1.04) : Math.sqrt(rand(.08, 1.05)));
+        sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v * 1.9, vy: Math.sin(a) * v * 1.9, age: 0, life: rand(1.8, 2.9), color: i % 2 ? r.color : second });
+      }
+    };
+    function fireworks(time, dt) {
+      nextRocket -= dt; finale = Math.max(0, finale - dt);
+      if (nextRocket <= 0 && rockets.length < 4) { launch(); nextRocket = finale ? rand(.35, .7) : rand(.7, 2); }
+      ctx.lineCap = 'round'; ctx.globalCompositeOperation = 'lighter';
+      const u = Math.max(.55, Math.min(1.1, h / 430));   // thinner lines on small screens
+      glows = glows.filter(g => {                        // soft light in the sky around each burst
+        g.age += dt; const k = g.age / 1.1; if (k > 1) return false;
+        const light = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.size);
+        light.addColorStop(0, g.color); light.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalAlpha = .2 * Math.min(1, g.age * 7) * (1 - k); ctx.fillStyle = light;
+        ctx.fillRect(g.x - g.size, g.y - g.size, g.size * 2, g.size * 2); return true;
+      });
+      rockets = rockets.filter(r => {
+        const step = Math.max(40, (r.y - r.to) * 1.7) * dt; r.y -= step; r.x += r.drift * dt;
+        ctx.globalAlpha = .75; ctx.strokeStyle = '#ffe3a0'; ctx.lineWidth = 1.9 * u;
+        ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x - r.drift * .08, r.y + 9); ctx.stroke();
+        if (r.y > r.to + 3) return true;
+        burst(r); return false;
+      });
+      sparks = sparks.filter(p => {
+        p.age += dt; if (p.age > p.life) return false;
+        const drag = Math.exp(-2.1 * dt); p.vx *= drag; p.vy = p.vy * drag + 26 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        const k = p.age / p.life, glow = Math.min(1, p.age * 8) * (1 - k) ** .75 * (k > .6 ? .75 + .25 * Math.sin(p.age * 26 + p.vx) : 1);
+        const tail = .2 * (1 - k * .5);
+        ctx.strokeStyle = p.color; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * tail, p.y - p.vy * tail);
+        ctx.globalAlpha = glow * .14; ctx.lineWidth = 5 * u; ctx.stroke();
+        ctx.globalAlpha = glow * .55; ctx.lineWidth = 1.7 * u; ctx.stroke();
+        ctx.globalAlpha = glow; ctx.lineWidth = 2.4 * u; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + .1, p.y); ctx.stroke();
+        return true;
+      });
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    /* The new year, drawn in the sky with little lights */
+    const DOTS = { 0: '7555557', 1: '2622227', 2: '7117447', 3: '7113117', 4: '5557111', 5: '7447117', 6: '7447557', 7: '7112222', 8: '7557557', 9: '7557117' };
+    if (newYear) {
+      const eve = month === 11, year = now().getFullYear() + (eve ? 1 : 0), step = 5.3;
+      let path = '';
+      [...String(year)].forEach((c, n) => [...DOTS[c]].forEach((row, y) => {
+        for (let i = 0; i < 3; i++) if (row & (4 >> i)) path += `M${(481 + (n * 4 + i - 7) * step).toFixed(1)} ${(74 + y * step).toFixed(1)}h0`;
+      }));
+      root.getElementById('year').setAttribute('d', path); root.getElementById('yglow').setAttribute('d', path);
+      if (eve) setTimeout(() => { finale = 14; }, new Date(year, 0, 1) - now());   // a bigger show at midnight
+    }
+
+    function resize() {
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      w = host.clientWidth; h = host.clientHeight * (newYear ? 1.6 : 1);
+      canvas.width = w * ratio; canvas.height = h * ratio; ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      if (!newYear) flakes = Array.from({ length: Math.min(150, Math.round(w * h / 3000)) }, () => flake(true));
+    }
+    function frame(time) {
+      const dt = Math.min(.05, (time - prev) / 1000 || 0); prev = time;
+      ctx.clearRect(0, 0, w, h);
+      (newYear ? fireworks : snowfall)(time, dt);
+      raf = requestAnimationFrame(frame);
+    }
+
+    const rays = newYear
+      ? [0, 45, 90, 135, 180, 225, 270, 315].map((a, i) => `<path d="M12 8.500V${i % 2 ? 5.5 : 4}M12 ${i % 2 ? 3 : 1.6}h.01" transform="rotate(${a} 12 12)"/>`)
+      : [0, 60, 120, 180, 240, 300].map(a => `<path d="M12 12V2.500M12 5.800L9.600 3.700M12 5.800L14.400 3.700M12 9L9.900 7.200M12 9L14.100 7.200" transform="rotate(${a} 12 12)"/>`);
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'snow-toggle';
-    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><g class="flake">' +
-      [0, 60, 120, 180, 240, 300].map(a => `<path d="M12 12V2.500M12 5.800L9.600 3.700M12 5.800L14.400 3.700M12 9L9.900 7.200M12 9L14.100 7.200" transform="rotate(${a} 12 12)"/>`).join('') +
-      '</g><path class="slash" d="M3.500 20.500L20.500 3.500"/></svg>';
+    button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><g class="flake">${rays.join('')}</g><path class="slash" d="M3.500 20.500L20.500 3.500"/></svg>`;
+    button.setAttribute('aria-label', newYear ? 'New Year decorations' : 'Winter decorations');
     document.body.appendChild(button);
 
     function update() {
-      const falling = on && (!calm || saved === 'on');  // people who prefer less motion only get settled snow
+      const moving = on && (!calm || saved === 'on');   // people who prefer less motion get the still decorations
       host.classList.toggle('is-snowed', on);
-      host.classList.toggle('is-snowing', falling);
+      host.classList.toggle('is-snowing', moving);
       button.setAttribute('aria-pressed', on);
-      button.setAttribute('aria-label', 'Winter decorations');
-      button.title = on ? 'Turn the winter decorations off' : 'Turn the winter decorations on';
+      button.title = `Turn the ${newYear ? 'New Year' : 'winter'} decorations ${on ? 'off' : 'on'}`;
       clearTimeout(stopTimer);
-      if (falling) { if (!raf) { prev = performance.now(); raf = requestAnimationFrame(fall); } }
+      if (moving) { if (!raf) { prev = performance.now(); raf = requestAnimationFrame(frame); } }
       else stopTimer = setTimeout(() => { cancelAnimationFrame(raf); raf = 0; }, 1000);
     }
     button.addEventListener('click', () => {
@@ -257,7 +339,7 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
     });
     resize(); addEventListener('resize', resize); update();
   }
-  startSnow();
+  startHolidays();
 
   /* ── FIREFLIES ── */
   document.querySelectorAll('.firefly').forEach(f => f.remove());
