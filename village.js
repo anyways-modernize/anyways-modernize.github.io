@@ -125,9 +125,15 @@ const legs=(q,y,x,a,t,p)=>root.querySelectorAll(q).forEach((e,i)=>put(e,'transfo
 // every idle motion repeats within 96 s, so the scene can loop cleanly
 const CV=16,CT_=.8,DU=.62; // cat speed, step time, share of a step with the paw on the ground
 const RV=115,RS=34; // running speed, length of one bound
-let flee=null; // set when the mouse scares the cat: where, when and which way it ran
-const running=t=>{const q=t-flee.t,a=.3,u=Math.min(1,q/.22),r=Math.min(1,q/.2),w=q<a?q*q/(2*a):q-a/2,e=flee.d0+(flee.dir-flee.d0)*u;
- return{x:flee.x+flee.dir*RV*w,d:Math.abs(flee.d0-flee.dir)>.01?Math.max(-1,Math.min(1,e)):flee.dir,m:1,turn:0,sit:flee.sit*Math.max(0,1-q/.18),r,go:RV*w/RS}};
+let flee=null; // set when the mouse scares the cat: where, when, which way and how far it runs
+const clamp=v=>Math.max(0,Math.min(1,v));
+const running=t=>{const q=t-flee.t,a=.3,b=.4,far=flee.far/RV,end=far+(a+b)/2,p=q-end; // p: time since it stopped
+ const w=q<a?q*q/(2*a):q<end-b?q-a/2:p<0?far-p*p/(2*b):far,r=Math.min(clamp(q/.2),clamp(-p/b)),u=clamp(q/.22);
+ const c={x:flee.x+flee.dir*RV*w,d:flee.d0===flee.dir?flee.dir:flee.d0+(flee.dir-flee.d0)*u,m:r,turn:0,sit:flee.sit*clamp(1-q/.18),r,go:RV*w/RS};
+ if(flee.look&&q<.18)c.look=flee.look*(1-q/.18);
+ // stopped: sit down, look back over the shoulder, then stand up again
+ if(p>0){const left=flee.stay-p;c.sit=clamp(Math.min(p/.8,left/1.1));c.look=1.6*clamp(Math.min((p-.6)/.35,(left-1.2)/.4))}
+ return c};
 function drawCat(c,t){
  const r=c.r||0,wv=r&&S(c.go*T);
  const s=c.sit*c.sit*(3-2*c.sit),mix=(a,b)=>a+(b-a)*s,d=c.d,side=Math.sqrt(Math.max(0,1-d*d)),X=x=>x*d,n=v=>v.toFixed(2),ph=t/CT_;
@@ -146,7 +152,7 @@ function drawCat(c,t){
   // simple one-piece legs: hip straight to paw
   const zz=z*2.1*side;put($('cl'+i),'d',`M${n(X(jx)+zz)} ${n(jy)}L${n(X(fx)+zz)} ${n(fy-.6)}`)});
  // head: turns towards you now and then while sitting
- const look=s*Math.max(0,S(t*T/9))*.85,hd=d*(1-look),hX=X(mix(13.6,6.2)),hY=mix(-18,-21.2)+bob*.5-breath-.5*c.m*S(ph*T*2+1),f=Math.asin(Math.max(-1,Math.min(1,hd)));
+ const look=c.look??s*Math.max(0,S(t*T/9))*.85,hd=d*(1-look),hX=X(mix(13.6,6.2)),hY=mix(-18,-21.2)+bob*.5-breath-.5*c.m*S(ph*T*2+1),f=Math.asin(Math.max(-1,Math.min(1,hd)));
  put($('cneck'),'d',`M${n(X(sx))} ${n(sy-.5)}L${n(hX-hd*1.2)} ${n(hY+1.2)}`);put($('chat'),'transform',`translate(${n(hX-.9*hd)} ${n(hY-4.3)}) scale(${hd<0?-1:1} 1)`);
  put($('chead'),'cx',n(hX));put($('chead'),'cy',n(hY));put($('cmuz'),'cx',n(hX+4.6*Math.sin(f)));put($('cmuz'),'cy',n(hY+1.7));
  put($('cears'),'d',[-1,1].map(k=>{const x=hX-1.3*hd+3.7*Math.sin(f+k*1.15)*(1-.2*Math.abs(hd));return`M${n(x-2)} ${n(hY-3)}L${n(x+k*.6*Math.cos(f))} ${n(hY-7.8)}L${n(x+2)} ${n(hY-3)}Z`}).join(''));
@@ -197,14 +203,23 @@ let mouse=null;
 const see=e=>{mouse=[e.clientX,e.clientY]},lost=()=>{mouse=null},lift=e=>{if(e.pointerType!=='mouse')setTimeout(lost,200)};
 addEventListener('pointermove',see,{passive:true});addEventListener('pointerdown',see,{passive:true});
 addEventListener('pointerup',lift);addEventListener('pointercancel',lift);document.documentElement.addEventListener('mouseleave',lost);
+// each scare is a short run, then it sits and looks back: the mouse never makes it leave the village
 function scare(){
  const k=CT[0],c=flee?running(t):t>=k[0][0]&&t<=ends(CT)?path(k,t,1):null;if(!c)return;
- if(flee&&(c.x<L()||c.x>Rt())){flee=null;newCat(t+R(8,20));return}
- if(!mouse)return;
+ const p=flee?t-flee.t-flee.far/RV-.35:-1; // time since it stopped
+ // nobody chased it: walk on calmly
+ if(flee&&p>flee.stay){const d=flee.dir;CT=[trip(t,c.x,spots([60,280,310,430,520,640],6,18).filter(s=>(s[0]-c.x)*d>30),d<0?L():Rt(),CV)];flee=null;return}
+ if(!mouse||flee&&p<0&&flee.dash)return;
  const s=host.clientHeight/268,dx=340+(mouse[0]-host.clientWidth/2)/s-c.x,dy=268-(innerHeight-mouse[1])/s-241;
  if(Math.abs(dx)>48||Math.abs(dy)>34)return;
- const dir=dx>0?-1:1;if(flee&&(t-flee.t<.6||dir===flee.dir))return;
- flee={x:c.x,t,dir,d0:c.d,sit:c.sit}}
+ let dir=dx>0?-1:1;if(flee&&p<0&&(t-flee.t<.6||dir===flee.dir))return;
+ // where it stops: on screen, and never hidden behind the mascot
+ const edge=host.clientWidth/host.clientHeight*134-30,stop=(d,far)=>{const at=c.x+d*far;return at>105&&at<214?Math.abs((d<0?c.x>280?214:105:c.x<40?105:214)-c.x):far};
+ let far=stop(dir,R(110,160)),dash=false;
+ if(Math.abs(c.x+dir*far-340)>edge){const room=edge-dir*(c.x-340);
+  if(room>70)far=stop(dir,room);
+  if(room<=70||Math.abs(c.x+dir*far-340)>edge){dir=-dir;far=stop(dir,R(150,190));dash=true}} // cornered: it darts past the mouse
+ flee={x:c.x,t,dir,d0:c.d,sit:c.sit,look:c.look||0,far,dash,stay:R(7,11)}}
 newKnight(.5);newCat(R(1,6));
 let raf=0;
 function frame(now){const dt=Math.min(.1,(now-prev)/1000);prev=now;t+=dt;
