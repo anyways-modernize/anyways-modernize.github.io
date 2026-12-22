@@ -55,7 +55,7 @@
 <g fill="#efc56c"><path id="d340" opacity="0" d="M328 250V231Q340 215 352 231V250Z"/><path id="d102" opacity="0" d="M95 250V228Q102 219 109 228V250Z"/><path id="d588" opacity="0" d="M581 250V227Q588 218 595 227V250Z"/></g>
 <g id="wins"></g>
 <ellipse id="mpool" rx="32" ry="4.5" fill="url(#pool)"/><ellipse id="kpool" rx="26" ry="4" fill="url(#pool)"/>
-<g id="cat" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#566e88"><path id="cl0" stroke-width="2.3"/><path id="cl1" stroke-width="2.3"/></g><g stroke="#6d86a0"><path id="ctail" stroke-width="2.2"/><path id="cbody" stroke-width="9.4"/><path id="cneck" stroke-width="7.6"/><path id="cl2" stroke-width="2.5"/><path id="cl3" stroke-width="2.5"/></g><g fill="#6d86a0"><circle id="chaunch"/><path id="cears" stroke="#6d86a0" stroke-width=".8"/><ellipse id="chead" rx="5.9" ry="5.1"/><ellipse id="cmuz" rx="2.1" ry="1.7"/></g><g fill="#ffe066"><ellipse id="ce0"/><ellipse id="ce1"/></g></g>
+<g id="cat" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#566e88"><path id="cl0" stroke-width="3.6"/><path id="cl1" stroke-width="3.6"/></g><g stroke="#6d86a0"><path id="ctail" stroke-width="2.2"/><path id="cbody" stroke-width="9.4"/><path id="cneck" stroke-width="7.6"/><path id="cl2" stroke-width="3.6"/><path id="cl3" stroke-width="3.6"/></g><g fill="#6d86a0"><circle id="chaunch"/><path id="cears" stroke="#6d86a0" stroke-width=".8"/><ellipse id="chead" rx="5.9" ry="5.1"/><ellipse id="cmuz" rx="2.1" ry="1.7"/></g><g fill="#ffe066"><ellipse id="ce0"/><ellipse id="ce1"/></g></g>
 <g id="knight"><g fill="#4b6786"><rect class="kl" x="-4" y="-16" width="4.5" height="16" rx="2"/><rect class="kl" x="1" y="-16" width="4.5" height="16" rx="2"/></g><path id="cape" fill="#8c3d48"/><rect x="-5" y="-34" width="11" height="21" rx="4" fill="#6885a3"/><rect x="-5" y="-20" width="11" height="2.500" fill="#6b4a2c"/><path d="M-6 -35V-41Q-5 -48 1 -48Q7 -48 8 -41V-35Q1 -31 -6 -35Z" fill="#8ba7c2"/><rect x="1" y="-42" width="7" height="2.200" rx="1" fill="#142130"/><path d="M1 -47Q-2 -56 -10 -53Q-4 -50 -3 -45Z" fill="#a84a55"/><rect x="2" y="-29" width="12" height="3.500" rx="1.700" fill="#8ba7c2"/><g id="klamp"><circle cx="14" cy="-19" r="17" fill="url(#glow)" opacity=".75"/><path d="M14 -28V-24" stroke="#4b637c" stroke-width="1"/><rect x="11.500" y="-24" width="5" height="8" rx="2" fill="#ffd97a"/></g></g>
 <svg x="126" y="190" width="70" height="70" viewBox="-80 10 460 460" overflow="visible"><ellipse cx="200" cy="449" rx="128" ry="9" fill="#050a10" opacity=".55"/>
 <g fill="#4a5f76"><rect x="319" y="140" width="11" height="308" rx="5.500"/></g><rect x="313" y="122" width="23" height="23" rx="6" fill="#d9b843"/>
@@ -117,12 +117,10 @@ function drawCat(c,t){
  // legs: hind-far, front-far, hind-near, front-near, stepping one after another like a real cat
  [[0,-1,.5],[1,-1,.75],[0,1,0],[1,1,.25]].forEach(([front,z,o],i)=>{
   const p=((ph+o)%1+1)%1,st=CV*DU*CT_,w=p<DU?0:(p-DU)/(1-DU),e=w*w*(3-2*w);
-  const step=(p<DU?st/2-st*p/DU:-st/2+st*e)*c.m,lift=(w?S(Math.PI*w):0)*(2.4*c.m+1.3*c.turn);
+  const step=(p<DU?st/2-st*p/DU:-st/2+st*e)*c.m,lift=(w?S(Math.PI*w):0)*(1.7*c.m+1.2*c.turn);
   const jx=front?sx+.3:hx-.6,jy=front?sy+3:hy+1.6,fx=(front?mix(7.4,5):mix(-8.4,.6))+z*.5*(1-s*front*.4)+step,fy=-1.1-lift;
-  const L=front?4.45:4.75,dx=fx-jx,dy=fy-jy,D=Math.min(2*L-.01,Math.hypot(dx,dy)),k=Math.sqrt(L*L-D*D/4),mx=jx+dx/2,my=jy+dy/2,H=Math.hypot(dx,dy)||1;
-  const ex=mx-dy/H*k,ey=my+dx/H*k,zz=z*2.1*side,q=ex<mx?1:-1; // elbow and hock both bend backwards
-  const kx=q>0?ex:2*mx-ex,ky=q>0?ey:2*my-ey;
-  put($('cl'+i),'d',`M${n(X(jx)+zz)} ${n(jy)}L${n(X(kx)+zz)} ${n(Math.min(ky,-1.2))}L${n(X(fx)+zz)} ${n(fy)}l${n(d*1.1)} 0`)});
+  // simple one-piece legs: hip straight to paw
+  const zz=z*2.1*side;put($('cl'+i),'d',`M${n(X(jx)+zz)} ${n(jy)}L${n(X(fx)+zz)} ${n(fy-.6)}`)});
  // head: turns towards you now and then while sitting
  const look=s*Math.max(0,S(t*T/9))*.85,hd=d*(1-look),hX=X(mix(13.6,6.2)),hY=mix(-18,-21.2)+bob*.5-breath-.5*c.m*S(ph*T*2+1),f=Math.asin(Math.max(-1,Math.min(1,hd)));
  put($('cneck'),'d',`M${n(X(sx))} ${n(sy-.5)}L${n(hX-hd*1.2)} ${n(hY+1.2)}`);
