@@ -195,7 +195,7 @@ jobs:
           body = pathlib.Path('/tmp/post_body.html').read_text()
           tmpl = pathlib.Path('_template.html').read_text()
           url     = f'https://anyways-modernize.com/{outpath}'
-          ogimage = f'https://anyways-modernize.com/og/{name}.png'
+          ogimage = f'https://anyways-modernize.com/og/{name}.png?v=2'
           html = (tmpl
             .replace('{{TITLE}}',       title)
             .replace('{{TAG}}',         tag)

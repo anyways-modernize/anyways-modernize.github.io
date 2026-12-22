@@ -6,7 +6,7 @@
       <stop offset="100%" stop-color="#0a0f16"/>
     </radialGradient>
     <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffefad" stop-opacity="0.45"/>
+      <stop offset="0%" stop-color="#ffefad" stop-opacity="0.3"/>
       <stop offset="100%" stop-color="#ffefad" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="groundFade" x1="0" y1="0" x2="0" y2="1">
@@ -25,7 +25,6 @@
     <circle cx="470"  cy="60"  r="2"   opacity="0.7"/>
     <circle cx="640"  cy="100" r="1.5" opacity="0.45"/>
     <circle cx="820"  cy="55"  r="2"   opacity="0.8"/>
-    <circle cx="1010" cy="130" r="1.5" opacity="0.5"/>
     <circle cx="1120" cy="80"  r="2"   opacity="0.7"/>
     <circle cx="210"  cy="200" r="1.5" opacity="0.45"/>
     <circle cx="560"  cy="180" r="1.5" opacity="0.5"/>
@@ -34,10 +33,9 @@
     <circle cx="380"  cy="250" r="1.5" opacity="0.4"/>
   </g>
 
-  <!-- moon -->
-  <circle cx="1000" cy="150" r="120" fill="url(#moonGlow)"/>
-  <circle cx="1000" cy="150" r="58" fill="#ffefad"/>
-  <circle cx="1030" cy="135" r="58" fill="#0d141c" opacity="0.92"/>
+  <!-- moon: a real crescent, so the sky and glow show through -->
+  <circle cx="992.0" cy="154.0" r="118.0" fill="url(#moonGlow)"/>
+  <path d="M990.2 92.8A58 58 0 1 0 1039.8 192.2A58 58 0 0 1 990.2 92.8Z" fill="#ffefad" opacity=".92"/>
 
   <!-- far mountain ridge -->
   <polygon points="
