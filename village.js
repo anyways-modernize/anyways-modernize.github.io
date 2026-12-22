@@ -14,6 +14,9 @@
   root.innerHTML = `<style>
 :host>svg{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:680/268;transform:translateX(-50%);overflow:visible}
 .move{will-change:transform}
+:host>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s}
+.snowed{opacity:0;transition:opacity 1.4s}
+:host(.is-snowed) .snowed,:host(.is-snowing)>canvas{opacity:1}
 </style>
 <svg viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" role="img">
 <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd84d" stop-opacity=".75"/><stop offset=".45" stop-color="#ffd84d" stop-opacity=".26"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient>
@@ -23,7 +26,7 @@
 <radialGradient id="mglow"><stop offset="0" stop-color="#fff3c9" stop-opacity=".8"/><stop offset=".16" stop-color="#fbeab5" stop-opacity=".55"/><stop offset=".32" stop-color="#d9dcc4" stop-opacity=".26"/><stop offset=".55" stop-color="#a9c0d2" stop-opacity=".09"/><stop offset=".8" stop-color="#8fb0d0" stop-opacity=".025"/><stop offset="1" stop-color="#7fa6cc" stop-opacity="0"/></radialGradient>
 <radialGradient id="mdisc" cx=".42" cy=".4" r=".65"><stop offset="0" stop-color="#fffdf0"/><stop offset=".65" stop-color="#fdf2c8"/><stop offset="1" stop-color="#f0dc9c"/></radialGradient>
 <radialGradient id="mlight" gradientUnits="userSpaceOnUse" cx="586" cy="62" r="430"><stop offset="0" stop-color="#c5dcf2" stop-opacity=".34"/><stop offset=".4" stop-color="#a5c6e6" stop-opacity=".2"/><stop offset="1" stop-color="#8fb4d8" stop-opacity="0"/></radialGradient>
-<mask id="town" maskUnits="userSpaceOnUse" x="-1200" y="0" width="3080" height="252" style="mask-type:alpha"><use href="#t1"/><use href="#t2"/><use href="#t3"/><use href="#t4"/><use href="#t5"/></mask><radialGradient id="pool"><stop offset="0" stop-color="#ffd97a" stop-opacity=".5"/><stop offset=".45" stop-color="#f3c869" stop-opacity=".22"/><stop offset="1" stop-color="#f3c869" stop-opacity="0"/></radialGradient><radialGradient id="soft"><stop offset="0" stop-color="#a9c0d6" stop-opacity="1"/><stop offset=".5" stop-color="#a9c0d6" stop-opacity=".45"/><stop offset="1" stop-color="#a9c0d6" stop-opacity="0"/></radialGradient><radialGradient id="mground"><stop offset="0" stop-color="#a9c8e6" stop-opacity=".26"/><stop offset="1" stop-color="#a9c8e6" stop-opacity="0"/></radialGradient></defs>
+<mask id="town" maskUnits="userSpaceOnUse" x="-1200" y="0" width="3080" height="252" style="mask-type:alpha"><use href="#t1"/><use href="#t2"/><use href="#t3"/><use href="#t4"/><use href="#t5"/></mask><radialGradient id="pool"><stop offset="0" stop-color="#ffd97a" stop-opacity=".5"/><stop offset=".45" stop-color="#f3c869" stop-opacity=".22"/><stop offset="1" stop-color="#f3c869" stop-opacity="0"/></radialGradient><radialGradient id="soft"><stop offset="0" stop-color="#a9c0d6" stop-opacity="1"/><stop offset=".5" stop-color="#a9c0d6" stop-opacity=".45"/><stop offset="1" stop-color="#a9c0d6" stop-opacity="0"/></radialGradient><linearGradient id="snowground" gradientUnits="userSpaceOnUse" x1="0" y1="248" x2="0" y2="270"><stop offset="0" stop-color="#8ba4bc"/><stop offset=".35" stop-color="#54697f"/><stop offset="1" stop-color="#1c2a3a"/></linearGradient><radialGradient id="mground"><stop offset="0" stop-color="#a9c8e6" stop-opacity=".26"/><stop offset="1" stop-color="#a9c8e6" stop-opacity="0"/></radialGradient></defs>
 <rect x="-1200" width="3080" height="252" fill="url(#sky)"/>
 <g fill="#cfdcec" opacity=".75"><circle cx="40" cy="40" r="1"/><circle cx="96" cy="70" r="1.2"/><circle cx="168" cy="28" r=".9"/><circle cx="226" cy="74" r="1"/><circle cx="284" cy="34" r="1.1"/><circle cx="408" cy="40" r="1.2"/><circle cx="462" cy="76" r=".9"/><circle cx="506" cy="26" r="1"/><circle cx="654" cy="104" r="1"/></g>
 <circle id="moonglow" cx="586" cy="62" r="145" fill="url(#mglow)"/><circle cx="586" cy="62" r="23" fill="url(#mdisc)"/><g fill="#dcc98e" opacity=".38"><circle cx="578" cy="55" r="4.500"/><circle cx="593" cy="70" r="5.500"/><circle cx="596" cy="54" r="2.500"/><circle cx="580" cy="73" r="2.500"/><circle cx="587" cy="62" r="1.500"/></g>
@@ -45,9 +48,10 @@
 </g><rect x="-1200" width="3080" height="252" fill="url(#mlight)" mask="url(#town)"/>
 <path d="M322 250V228Q340 206 358 228V250Z" fill="#0d1a28"/><path d="M328 250V231Q340 215 352 231V250Z" fill="#6b4a2c"/>
 <g fill="#0d1a28"><path d="M-36 250V236Q-30 228 -24 236V250Z"/><path d="M-95 250V236Q-89 228 -83 236V250Z"/><path d="M-223 250V236Q-217 228 -211 236V250Z"/><path d="M-281 250V236Q-275 228 -269 236V250Z"/><path d="M717 250V236Q723 228 729 236V250Z"/><path d="M781 250V236Q787 228 793 236V250Z"/><path d="M900 250V236Q906 228 912 236V250Z"/><path d="M959 250V236Q965 228 971 236V250Z"/><path d="M30 250V237Q36 229 42 237V250Z"/><path d="M95 250V228Q102 219 109 228V250Z"/><path d="M512 250V237Q518 229 524 237V250Z"/><path d="M581 250V227Q588 218 595 227V250Z"/><path d="M631 250V238Q637 230 643 238V250Z"/></g>
-<rect x="-1200" y="250" width="3080" height="24" fill="#0a131e"/><ellipse cx="575" cy="252" rx="230" ry="17" fill="url(#mground)" clip-path="inset(50% 0 0 0)"/>
+<rect x="-1200" y="250" width="3080" height="24" fill="#0a131e"/><path class="snowed" d="M-1200 250.200Q-1172 249.1 -1143 250.7Q-1111 247.8 -1078 250.4Q-1049 248.6 -1020 250.0Q-994 247.8 -969 250.7Q-936 248.7 -903 250.1Q-870 248.7 -837 250.7Q-804 248.6 -772 250.2Q-744 248.5 -717 250.0Q-694 249.2 -672 249.8Q-654 248.9 -636 250.1Q-609 248.5 -583 250.1Q-548 248.0 -513 250.2Q-492 248.9 -471 250.1Q-448 249.1 -425 250.1Q-398 249.4 -371 249.9Q-352 248.1 -334 250.6Q-306 248.1 -278 250.1Q-258 248.5 -238 249.8Q-208 249.4 -179 250.8Q-148 249.5 -118 249.8Q-96 249.5 -74 250.6Q-49 249.5 -25 250.4Q7 248.2 38 250.0Q63 247.9 88 250.2Q123 248.3 157 249.8Q175 247.9 193 250.6Q216 248.2 240 249.9Q274 248.4 309 250.0Q327 247.7 345 250.0Q374 247.9 404 249.8Q429 248.1 455 250.8Q474 248.7 494 250.6Q518 249.6 542 250.3Q564 248.4 585 249.8Q610 248.1 634 250.7Q666 248.6 698 249.8Q720 248.1 741 250.0Q762 249.3 784 249.9Q802 249.5 819 250.4Q854 248.4 889 250.7Q918 249.2 947 250.5Q973 247.8 998 250.0Q1031 249.4 1064 250.7Q1087 248.9 1110 250.6Q1139 249.2 1167 250.3Q1196 249.0 1225 250.1Q1258 249.5 1292 249.9Q1326 249.5 1361 250.5Q1379 249.4 1397 249.9Q1431 248.9 1465 249.9Q1485 248.9 1505 250.4Q1536 249.5 1566 250.0Q1583 249.4 1600 249.8Q1633 247.8 1666 250.6Q1697 249.4 1728 250.4Q1761 248.0 1794 250.5Q1817 249.4 1840 250.6Q1865 248.7 1891 249.8V274H-1200Z" fill="url(#snowground)"/><ellipse cx="575" cy="252" rx="230" ry="17" fill="url(#mground)" clip-path="inset(50% 0 0 0)"/>
 <ellipse cx="478" cy="255" rx="42" ry="5" fill="url(#pool)"/>
 <rect x="476.5" y="212" width="3" height="39" fill="#3d5268"/><g fill="#ffd97a"><circle cx="478" cy="208" r="24" fill="url(#glow)" opacity=".7"/><circle cx="478" cy="208" r="4.5"/></g>
+<g class="snowed"><path d="M125.0 112.0L127.0 106.8L129.0 101.5L131.0 96.3L133.0 91.3L135.0 96.3L137.0 101.5L139.0 106.8L141.0 112.0L141.0 113.1L139.0 110.1L137.0 103.3L135.0 100.2L133.0 93.8L131.0 99.0L129.0 104.2L127.0 110.4L125.0 112.8ZM143.0 95.0L145.0 88.5L147.0 82.0L149.0 75.5L151.0 69.3L153.0 75.5L155.0 82.0L157.0 88.5L159.0 95.0L159.0 97.3L157.0 89.5L155.0 83.3L153.0 81.8L151.0 72.6L149.0 79.2L147.0 83.3L145.0 90.5L143.0 98.2ZM173.0 112.0L175.0 106.3L177.0 100.5L179.0 94.8L181.0 89.3L183.0 94.8L185.0 100.5L187.0 106.3L189.0 112.0L189.0 112.8L187.0 110.4L185.0 102.8L183.0 97.8L181.0 91.4L179.0 100.5L177.0 102.2L175.0 108.0L173.0 115.0Z" fill="#8fabc4"/><path d="M300 126.900H380" stroke="#bccfe0" stroke-width="2" stroke-dasharray="8 4"/><path d="M248 196.900H432" stroke="#aec3d6" stroke-width="2" stroke-dasharray="9 5"/><path d="M320.0 90.0L323.0 85.6L325.8 81.0L328.4 76.2L330.9 71.3L333.1 66.2L335.1 60.9L336.9 55.3L338.6 49.4L340.0 43.3L341.4 49.4L343.1 55.3L344.9 60.9L346.9 66.2L349.1 71.3L351.6 76.2L354.2 81.0L357.0 85.6L360.0 90.0L360.0 92.5L357.0 88.4L354.2 85.4L351.6 83.6L349.1 75.2L346.9 75.2L344.9 68.0L343.1 62.2L341.4 57.5L340.0 47.2L338.6 59.5L336.9 60.2L335.1 69.2L333.1 74.8L330.9 75.2L328.4 83.5L325.8 86.0L323.0 87.6L320.0 93.1ZM262.0 152.0L265.4 147.7L268.6 143.1L271.6 138.4L274.2 133.7L276.7 128.8L278.9 123.7L280.8 118.5L282.5 113.0L284.0 107.3L285.5 113.0L287.2 118.5L289.1 123.7L291.3 128.8L293.8 133.7L296.4 138.4L299.4 143.1L302.6 147.7L306.0 152.0L306.0 153.8L302.6 151.4L299.4 146.6L296.4 143.8L293.8 141.7L291.3 132.2L289.1 132.9L287.2 125.9L285.5 119.8L284.0 110.6L282.5 123.3L280.8 124.8L278.9 129.5L276.7 137.7L274.2 137.6L271.6 144.5L268.6 148.3L265.4 149.6L262.0 154.5ZM374.0 144.0L377.4 139.6L380.6 135.0L383.6 130.2L386.2 125.3L388.7 120.2L390.9 114.9L392.8 109.3L394.5 103.4L396.0 97.3L397.5 103.4L399.2 109.3L401.1 114.9L403.3 120.2L405.8 125.3L408.4 130.2L411.4 135.0L414.6 139.6L418.0 144.0L418.0 145.7L414.6 142.5L411.4 140.7L408.4 133.5L405.8 133.1L403.3 126.9L401.1 121.0L399.2 116.0L397.5 115.1L396.0 100.9L394.5 108.3L392.8 117.7L390.9 124.6L388.7 124.0L386.2 132.2L383.6 136.5L380.6 138.9L377.4 142.3L374.0 146.7ZM214.0 186.0L217.2 182.1L220.2 178.1L222.9 174.0L225.4 169.9L227.6 165.7L229.6 161.3L231.3 156.8L232.8 152.1L234.0 147.3L235.2 152.1L236.7 156.8L238.4 161.3L240.4 165.7L242.6 169.9L245.1 174.0L247.8 178.1L250.8 182.1L254.0 186.0L254.0 187.5L250.8 185.2L247.8 183.5L245.1 177.0L242.6 177.7L240.4 171.2L238.4 168.4L236.7 163.4L235.2 160.7L234.0 151.1L232.8 157.2L231.3 167.4L229.6 166.5L227.6 171.2L225.4 177.2L222.9 178.5L220.2 182.8L217.2 184.3L214.0 188.7ZM426.0 186.0L429.2 182.1L432.2 178.1L434.9 174.0L437.4 169.9L439.6 165.7L441.6 161.3L443.3 156.8L444.8 152.1L446.0 147.3L447.2 152.1L448.7 156.8L450.4 161.3L452.4 165.7L454.6 169.9L457.1 174.0L459.8 178.1L462.8 182.1L466.0 186.0L466.0 188.0L462.8 184.9L459.8 183.4L457.1 177.0L454.6 177.8L452.4 171.6L450.4 167.0L448.7 165.3L447.2 159.5L446.0 151.0L444.8 158.4L443.3 166.2L441.6 167.1L439.6 170.7L437.4 178.1L434.9 177.6L432.2 182.9L429.2 184.7L426.0 188.3ZM-58.0 203.0L-53.9 199.4L-50.0 195.9L-46.4 192.4L-43.1 189.2L-40.0 185.9L-37.1 182.7L-34.5 179.6L-32.1 176.4L-30.0 173.3L-27.9 176.4L-25.5 179.6L-22.9 182.7L-20.0 185.9L-16.9 189.2L-13.6 192.4L-10.0 195.9L-6.1 199.4L-2.0 203.0L-2.0 205.2L-6.1 202.1L-10.0 198.6L-13.6 199.1L-16.9 192.2L-20.0 191.1L-22.9 186.4L-25.5 186.2L-27.9 181.0L-30.0 177.9L-32.1 180.9L-34.5 187.0L-37.1 186.9L-40.0 192.0L-43.1 191.7L-46.4 198.3L-50.0 199.3L-53.9 201.7L-58.0 205.3ZM-122.0 185.0L-117.2 181.3L-112.8 177.4L-108.6 173.3L-104.6 169.2L-101.0 164.9L-97.6 160.3L-94.4 155.5L-91.6 150.5L-89.0 145.3L-86.4 150.5L-83.6 155.5L-80.4 160.3L-77.0 164.9L-73.4 169.2L-69.4 173.3L-65.2 177.4L-60.8 181.3L-56.0 185.0L-56.0 187.0L-60.8 184.2L-65.2 179.5L-69.4 179.8L-73.4 173.8L-77.0 168.9L-80.4 166.4L-83.6 161.9L-86.4 155.0L-89.0 148.5L-91.6 158.9L-94.4 158.7L-97.6 166.4L-101.0 170.7L-104.6 173.6L-108.6 177.2L-112.8 182.2L-117.2 183.6L-122.0 186.0ZM-246.0 203.0L-241.7 199.4L-237.7 195.8L-233.9 192.2L-230.4 188.8L-227.2 185.3L-224.2 181.9L-221.5 178.4L-219.1 174.8L-217.0 171.3L-214.9 174.8L-212.5 178.4L-209.8 181.9L-206.8 185.3L-203.6 188.8L-200.1 192.2L-196.3 195.8L-192.3 199.4L-188.0 203.0L-188.0 204.4L-192.3 203.0L-196.3 198.4L-200.1 197.0L-203.6 194.3L-206.8 189.8L-209.8 187.0L-212.5 181.9L-214.9 181.9L-217.0 174.4L-219.1 182.5L-221.5 182.8L-224.2 187.6L-227.2 188.2L-230.4 195.5L-233.9 195.9L-237.7 199.2L-241.7 202.9L-246.0 203.8ZM-306.0 191.0L-301.5 187.4L-297.2 183.6L-293.2 179.7L-289.5 176.0L-286.1 172.1L-282.9 168.1L-280.0 163.9L-277.4 159.7L-275.0 155.3L-272.6 159.7L-270.0 163.9L-267.1 168.1L-263.9 172.1L-260.5 176.0L-256.8 179.7L-252.8 183.6L-248.5 187.4L-244.0 191.0L-244.0 193.0L-248.5 190.2L-252.8 186.9L-256.8 183.9L-260.5 182.3L-263.9 175.4L-267.1 174.2L-270.0 169.7L-272.6 164.3L-275.0 159.2L-277.4 164.5L-280.0 170.0L-282.9 172.9L-286.1 177.0L-289.5 181.4L-293.2 183.8L-297.2 187.1L-301.5 190.9L-306.0 191.8ZM694.0 202.0L698.3 198.4L702.3 194.9L706.1 191.3L709.6 188.0L712.8 184.6L715.8 181.3L718.5 178.0L720.9 174.6L723.0 171.3L725.1 174.6L727.5 178.0L730.2 181.3L733.2 184.6L736.4 188.0L739.9 191.3L743.7 194.9L747.7 198.4L752.0 202.0L752.0 204.1L747.7 200.8L743.7 198.3L739.9 196.3L736.4 191.9L733.2 191.4L730.2 184.4L727.5 183.7L725.1 177.8L723.0 175.3L720.9 178.4L718.5 185.3L715.8 185.6L712.8 191.0L709.6 190.7L706.1 196.8L702.3 198.9L698.3 200.0L694.0 204.5ZM754.0 185.0L758.8 181.3L763.2 177.5L767.4 173.5L771.4 169.6L775.0 165.5L778.4 161.2L781.6 156.7L784.4 152.1L787.0 147.3L789.6 152.1L792.4 156.7L795.6 161.2L799.0 165.5L802.6 169.6L806.6 173.5L810.8 177.5L815.2 181.3L820.0 185.0L820.0 186.5L815.2 183.3L810.8 181.7L806.6 178.7L802.6 173.2L799.0 171.2L795.6 167.0L792.4 160.7L789.6 159.0L787.0 150.8L784.4 155.9L781.6 164.4L778.4 165.2L775.0 170.3L771.4 175.1L767.4 178.3L763.2 180.0L758.8 185.0L754.0 186.6ZM878.0 205.0L882.1 201.5L886.0 198.0L889.6 194.6L892.9 191.6L896.0 188.6L898.9 185.6L901.5 182.8L903.9 180.0L906.0 177.3L908.1 180.0L910.5 182.8L913.1 185.6L916.0 188.6L919.1 191.6L922.4 194.6L926.0 198.0L929.9 201.5L934.0 205.0L934.0 206.7L929.9 203.7L926.0 202.2L922.4 198.6L919.1 197.8L916.0 191.4L913.1 191.1L910.5 185.4L908.1 185.5L906.0 179.7L903.9 184.4L901.5 187.9L898.9 188.9L896.0 193.5L892.9 195.0L889.6 200.4L886.0 201.8L882.1 203.1L878.0 207.6ZM934.0 193.0L938.5 189.4L942.8 185.6L946.8 181.7L950.5 178.0L953.9 174.1L957.1 170.1L960.0 165.9L962.6 161.7L965.0 157.3L967.4 161.7L970.0 165.9L972.9 170.1L976.1 174.1L979.5 178.0L983.2 181.7L987.2 185.6L991.5 189.4L996.0 193.0L996.0 194.6L991.5 191.6L987.2 189.3L983.2 187.5L979.5 180.8L976.1 181.0L972.9 174.5L970.0 170.6L967.4 169.5L965.0 159.6L962.6 168.6L960.0 171.3L957.1 174.7L953.9 180.1L950.5 181.8L946.8 186.9L942.8 189.8L938.5 190.8L934.0 195.4ZM8.0 203.0L12.3 199.8L16.3 196.6L20.0 193.3L23.4 190.2L26.5 186.9L29.3 183.6L31.9 180.3L34.1 176.8L36.0 173.3L37.9 176.8L40.1 180.3L42.7 183.6L45.5 186.9L48.6 190.2L52.0 193.3L55.7 196.6L59.7 199.8L64.0 203.0L64.0 204.4L59.7 202.7L55.7 199.7L52.0 198.7L48.6 194.3L45.5 190.8L42.7 189.5L40.1 185.8L37.9 184.0L36.0 176.8L34.1 182.9L31.9 185.3L29.3 187.9L26.5 191.1L23.4 195.7L20.0 197.7L16.3 200.6L12.3 201.6L8.0 205.1ZM60.0 187.0L64.7 183.3L69.1 179.5L73.2 175.5L77.0 171.6L80.4 167.5L83.6 163.2L86.4 158.7L88.8 154.1L91.0 149.3L93.2 154.1L95.6 158.7L98.4 163.2L101.6 167.5L105.0 171.6L108.8 175.5L112.9 179.5L117.3 183.3L122.0 187.0L122.0 188.0L117.3 187.0L112.9 182.7L108.8 179.5L105.0 177.4L101.6 172.7L98.4 167.1L95.6 167.1L93.2 157.9L91.0 153.0L88.8 161.4L86.4 162.2L83.6 170.8L80.4 171.4L77.0 176.3L73.2 180.9L69.1 183.1L64.7 185.0L60.0 189.5ZM490.0 201.0L494.3 197.8L498.3 194.5L502.0 191.1L505.4 187.8L508.5 184.3L511.3 180.7L513.9 177.1L516.1 173.2L518.0 169.3L519.9 173.2L522.1 177.1L524.7 180.7L527.5 184.3L530.6 187.8L534.0 191.1L537.7 194.5L541.7 197.8L546.0 201.0L546.0 202.3L541.7 201.2L537.7 197.1L534.0 196.2L530.6 191.9L527.5 190.6L524.7 185.4L522.1 181.6L519.9 179.4L518.0 172.7L516.1 181.0L513.9 181.4L511.3 186.3L508.5 187.8L505.4 194.7L502.0 194.3L498.3 198.2L494.3 200.7L490.0 202.0ZM544.0 183.0L548.9 179.3L553.5 175.4L557.8 171.3L561.7 167.2L565.2 162.9L568.4 158.3L571.3 153.5L573.8 148.5L576.0 143.3L578.2 148.5L580.7 153.5L583.6 158.3L586.8 162.9L590.3 167.2L594.2 171.3L598.5 175.4L603.1 179.3L608.0 183.0L608.0 184.6L603.1 182.4L598.5 178.7L594.2 174.7L590.3 174.4L586.8 166.3L583.6 164.0L580.7 160.2L578.2 154.9L576.0 145.7L573.8 157.8L571.3 157.9L568.4 163.6L565.2 169.0L561.7 171.9L557.8 174.9L553.5 180.1L548.9 182.0L544.0 183.8ZM606.0 205.0L610.7 202.2L615.1 199.3L619.2 196.2L623.0 193.1L626.4 189.9L629.6 186.5L632.4 183.0L634.8 179.2L637.0 175.3L639.2 179.2L641.6 183.0L644.4 186.5L647.6 189.9L651.0 193.1L654.8 196.2L658.9 199.3L663.3 202.2L668.0 205.0L668.0 207.0L663.3 204.5L658.9 202.3L654.8 201.6L651.0 196.0L647.6 196.0L644.4 191.7L641.6 187.6L639.2 184.5L637.0 178.3L634.8 186.9L632.4 187.2L629.6 192.1L626.4 193.0L623.0 199.7L619.2 199.6L615.1 202.4L610.7 205.4L606.0 205.8ZM98 155.6Q98 152 104.0 151.8Q110 152 110 155.6ZM585 151.6Q585 148 591.0 147.8Q597 148 597 151.6ZM474 204.500Q474.500 201.500 478 201.300Q481.500 201.500 482 204.500Q478 203 474 204.500Z" fill="#c4d5e4"/></g>
 </svg>
 <svg class="move" viewBox="0 0 680 268" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <g fill="url(#soft)"><circle class="sm" cx="104" cy="152" r="9"/><circle class="sm" cx="104" cy="152" r="8"/><circle class="sm" cx="591" cy="148" r="9"/><circle class="sm" cx="591" cy="148" r="8"/></g>
@@ -182,6 +186,73 @@ draw(0,0);
 new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){prev=performance.now();raf=requestAnimationFrame(frame)}}).observe(host);
   }
   startVillage();
+
+  /* ── SNOW ──
+     Winter decoration: shows by itself from December 1 to January 6.
+     The snowflake button turns it on and off, and the choice is remembered. */
+  function startSnow() {
+    const now = new Date(), month = now.getMonth(), day = now.getDate();
+    if (!(month === 11 || (month === 0 && day <= 6))) return;
+
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let saved = null;
+    try { saved = localStorage.getItem('snow'); } catch (e) {}
+    let on = saved !== 'off';
+
+    const canvas = root.appendChild(document.createElement('canvas')), ctx = canvas.getContext('2d');
+    let w = 0, h = 0, flakes = [], raf = 0, prev = 0, stopTimer = 0;
+
+    const flake = anywhere => {
+      const near = Math.random();                       // 0 = far away, 1 = close
+      return { x: rand(-20, w + 20), y: anywhere ? rand(0, h) : rand(-20, 0), r: .6 + near * 1.5, v: 13 + near * 20,
+        sway: rand(4, 14), speed: rand(.4, 1), phase: rand(0, 6.28), light: .35 + near * .5, land: h * rand(.935, .985) };
+    };
+    function resize() {
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      w = host.clientWidth; h = host.clientHeight;
+      canvas.width = w * ratio; canvas.height = h * ratio; ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      flakes = Array.from({ length: Math.min(150, Math.round(w * h / 3000)) }, () => flake(true));
+    }
+    function fall(time) {
+      const dt = Math.min(.05, (time - prev) / 1000 || 0); prev = time;
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#e8f1fa';
+      flakes.forEach((f, i) => {
+        f.y += f.v * dt; f.x += 5 * dt;
+        if (f.y > f.land) f = flakes[i] = flake(false);
+        const fadeIn = Math.max(0, Math.min(1, f.y / (h * .3))), fadeOut = Math.max(0, Math.min(1, (f.land - f.y) / 8));
+        ctx.globalAlpha = f.light * fadeIn * fadeOut;
+        ctx.beginPath(); ctx.arc(f.x + Math.sin(time / 1000 * f.speed + f.phase) * f.sway, f.y, f.r, 0, 6.283); ctx.fill();
+      });
+      raf = requestAnimationFrame(fall);
+    }
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'snow-toggle';
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><g class="flake">' +
+      [0, 60, 120, 180, 240, 300].map(a => `<path d="M12 12V2.500M12 5.800L9.600 3.700M12 5.800L14.400 3.700M12 9L9.900 7.200M12 9L14.100 7.200" transform="rotate(${a} 12 12)"/>`).join('') +
+      '</g><path class="slash" d="M3.500 20.500L20.500 3.500"/></svg>';
+    document.body.appendChild(button);
+
+    function update() {
+      const falling = on && (!calm || saved === 'on');  // people who prefer less motion only get settled snow
+      host.classList.toggle('is-snowed', on);
+      host.classList.toggle('is-snowing', falling);
+      button.setAttribute('aria-pressed', on);
+      button.setAttribute('aria-label', 'Snow');
+      button.title = on ? 'Turn the snow off' : 'Turn the snow on';
+      clearTimeout(stopTimer);
+      if (falling) { if (!raf) { prev = performance.now(); raf = requestAnimationFrame(fall); } }
+      else stopTimer = setTimeout(() => { cancelAnimationFrame(raf); raf = 0; }, 1000);
+    }
+    button.addEventListener('click', () => {
+      on = !on; saved = on ? 'on' : 'off';
+      try { localStorage.setItem('snow', saved); } catch (e) {}
+      update();
+    });
+    resize(); addEventListener('resize', resize); update();
+  }
+  startSnow();
 
   /* ── FIREFLIES ── */
   document.querySelectorAll('.firefly').forEach(f => f.remove());
