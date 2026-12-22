@@ -193,11 +193,11 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
   startVillage();
 
   /* ── SNOW AND CHRISTMAS LIGHTS ──
-     Winter decorations: they show by themselves from December 1 to January 6.
+     Winter decorations: they show by themselves from December 1 to December 26.
      The snowflake button turns them on and off, and the choice is remembered. */
   function startSnow() {
     const now = new Date(), month = now.getMonth(), day = now.getDate();
-    if (!(month === 11 || (month === 0 && day <= 6))) return;
+    if (month !== 11 || day > 26) return;
 
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let saved = null;
