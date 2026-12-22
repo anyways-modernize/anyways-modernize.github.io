@@ -129,6 +129,7 @@ body {
   height: var(--village-h);
   overflow-x: clip;
   z-index: 2;
+  filter: brightness(.78); /* 1 = full brightness, lower = darker */
   pointer-events: none;
 }
 
