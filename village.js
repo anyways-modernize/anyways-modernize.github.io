@@ -20,9 +20,10 @@
 .twinkle{animation:twinkle 4.4s ease-in-out infinite paused}
 :host(.is-snowed) .twinkle{animation-play-state:running}
 @media (prefers-reduced-motion:reduce){.twinkle{animation:none}}
-:host(.is-snowed) .snowed,:host(.is-snowing)>canvas,:host(.is-snowed.new-year) .party{opacity:1}
+:host(.is-snowed) .snowed,:host(.is-snowing)>canvas,:host(.is-snowed.new-year) .party,:host(.is-snowed.christmas) .santa{opacity:1}
 :host>canvas.sky{inset:auto 0 0;height:160%}
-.party{opacity:0;transition:opacity 1.2s}
+.party,.santa{opacity:0;transition:opacity 1.2s}
+:host(.plain-snow) .lights{display:none}
 :host(.new-year) .twinkle{stroke:#ffd27a}
 .hover{animation:hover 7s ease-in-out infinite alternate}
 @keyframes hover{from{transform:translateY(-1.5px)}to{transform:translateY(1.5px)}}
@@ -86,7 +87,7 @@
 <path d="M200 48C156 48 126 86 126 134C126 176 158 206 200 208C242 206 274 176 274 134C274 86 244 48 200 48Z" fill="url(#inner)"/>
 <ellipse cx="200" cy="146" rx="60" ry="53" fill="#0a1119"/>
 <g id="eyes" fill="#ffd84d"><rect x="173" y="135" width="15" height="13" rx="4"/><rect x="212" y="135" width="15" height="13" rx="4"/></g>
-<g class="party"><path d="M164 44Q200 24 238 46L212 -44Z" fill="#c9566a"/><path d="M177 11Q204 -1 229 14M191 -20Q208 -27 219 -19" fill="none" stroke="#ffd84d" stroke-width="8"/><circle cx="212" cy="-46" r="11" fill="#ffd84d"/></g><rect x="189" y="203" width="22" height="22" rx="6" fill="#e6c348"/>
+<g class="santa"><path d="M126 72C134 12 170 -34 214 -36C266 -38 298 4 304 52C290 30 274 24 262 30C270 44 274 58 274 72Z" fill="#b63f4c"/><path d="M262 30C250 12 236 4 222 4" fill="none" stroke="#8f2f3b" stroke-width="6" stroke-linecap="round"/><path d="M124 74Q200 40 276 74" fill="none" stroke="#dfe9f2" stroke-width="27" stroke-linecap="round"/><circle cx="305" cy="62" r="17" fill="#eef4f9"/></g><g class="party"><path d="M164 44Q200 24 238 46L212 -44Z" fill="#c9566a"/><path d="M177 11Q204 -1 229 14M191 -20Q208 -27 219 -19" fill="none" stroke="#ffd84d" stroke-width="8"/><circle cx="212" cy="-46" r="11" fill="#ffd84d"/></g><rect x="189" y="203" width="22" height="22" rx="6" fill="#e6c348"/>
 <g id="lantern"><circle id="halo" cx="30" cy="308" r="98" fill="url(#glow)"/><path d="M14 272Q14 242 31 242Q46 242 46 272" fill="none" stroke="#4b637c" stroke-width="5"/>
 <rect x="-1" y="268" width="62" height="13" rx="5" fill="#4b637c"/><rect x="4" y="279" width="52" height="64" rx="6" fill="#2c4056"/>
 <g fill="#ffdf6b"><rect x="10" y="285" width="18" height="24" rx="3"/><rect x="32" y="285" width="18" height="24" rx="3"/><rect x="10" y="313" width="18" height="24" rx="3"/><rect x="32" y="313" width="18" height="24" rx="3"/></g><rect x="0" y="341" width="60" height="9" rx="4" fill="#4b637c"/></g></svg>
@@ -200,20 +201,21 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
   startVillage();
 
   /* ── HOLIDAY DECORATIONS ──
-     Christmas: December 1 to 26, with falling snow and colored lights.
+     Christmas: December 1 to 26, with falling snow, colored lights and a Santa hat.
+     In between: December 27 to 30, with snow only.
      New Year: December 31 to January 3, with fireworks, golden lights, party hats
      and the new year drawn in the sky.
      The round button turns them on and off, and the choice is remembered. */
   function startHolidays() {
     const now = () => new Date(), month = now().getMonth(), day = now().getDate();
-    const newYear = (month === 11 && day === 31) || (month === 0 && day <= 3);
-    if (!newYear && !(month === 11 && day <= 26)) return;
+    const newYear = (month === 11 && day === 31) || (month === 0 && day <= 3), christmas = month === 11 && day <= 26;
+    if (month !== 11 && !newYear) return;
 
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let saved = null;
     try { saved = localStorage.getItem('snow'); } catch (e) {}
     let on = saved !== 'off';
-    host.classList.toggle('new-year', newYear);
+    host.classList.add(newYear ? 'new-year' : christmas ? 'christmas' : 'plain-snow');
 
     const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
     if (newYear) { canvas.className = 'sky'; root.insertBefore(canvas, root.querySelector('svg')); }  // behind the houses
