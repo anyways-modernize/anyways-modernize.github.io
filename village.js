@@ -24,6 +24,8 @@
 :host>canvas.sky{inset:auto 0 0;height:160%}
 .party,.santa{opacity:0;transition:opacity 1.2s}.plume{transition:opacity 1.2s}:host(.is-snowed.christmas) .plume{opacity:0}
 :host(.plain-snow) .lights{display:none}
+.love{opacity:0;transition:opacity 1.2s}:host(.is-snowed.valentine) .love{opacity:1}:host(.valentine) .snowed:not(.lights){display:none}
+:host(.valentine) .twinkle{stroke:#ff7c93}:host(.valentine) .twinkle:nth-child(odd){stroke:#ffc3cd}
 :host(.new-year) .twinkle{stroke:#ffd27a}
 .hover{animation:hover 7s ease-in-out infinite alternate}
 @keyframes hover{from{transform:translateY(-1.5px)}to{transform:translateY(1.5px)}}
@@ -72,11 +74,11 @@
 <g id="wins"></g>
 <g class="snowed lights" fill="none" stroke-linecap="round"><path d="M-304 191Q-289.5 195.2 -275 191M-275 191Q-260.5 195.2 -246 191M-244 203Q-230.5 207.2 -217 203M-217 203Q-203.5 207.2 -190 203M-120 185Q-104.5 189.2 -89 185M-89 185Q-73.5 189.2 -58 185M-56 203Q-43 207.2 -30 203M-30 203Q-17 207.2 -4 203M10 203Q23 207.2 36 203M36 203Q49 207.2 62 203M62 187Q76.5 191.2 91 187M91 187Q105.5 191.2 120 187M216 186Q234 190.8 252 186M264 152Q284 156.8 304 152M322 90Q340 94.8 358 90M376 144Q396 148.8 416 144M428 186Q446 190.8 464 186M492 201Q505 205.2 518 201M518 201Q531 205.2 544 201M546 183Q561 187.2 576 183M576 183Q591 187.2 606 183M608 205Q622.5 209.2 637 205M637 205Q651.5 209.2 666 205M696 202Q709.5 206.2 723 202M723 202Q736.5 206.2 750 202M756 185Q771.5 189.2 787 185M787 185Q802.5 189.2 818 185M880 205Q893 209.2 906 205M906 205Q919 209.2 932 205M936 193Q950.5 197.2 965 193M965 193Q979.5 197.2 994 193M300 134.5Q313.333 139.7 326.667 134.5M326.667 134.5Q340 139.7 353.333 134.5M353.333 134.5Q366.667 139.7 380 134.5M248 205Q266.5 213 285 205M285 205Q303.5 213 322 205M358 205Q376.5 213 395 205M395 205Q413.5 213 432 205M322 205Q340 208.2 358 205" stroke="#0a131e" stroke-width=".55"/><g class="twinkle" style="animation-delay:-0.0s" stroke="#ff6b5e"><path d="M-277.9 192.9h0M-254.7 193.9h0M-104.5 188.2h0M-79.7 187.9h0M-52.8 205.0h0M-26.8 205.0h0M13.2 205.0h0M88.1 188.9h0M231.0 189.4h0M267.3 153.8h0M294.0 154.9h0M495.2 203.0h0M521.2 203.0h0M573.0 184.9h0M597.0 185.9h0M645.7 207.9h0M699.4 204.0h0M783.9 186.9h0M922.2 208.1h0M973.7 195.9h0M303.3 136.7h0M356.7 136.7h0M275.8 209.1h0M385.8 209.1h0M325.0 206.6h0M349.0 207.3h0" stroke-width="7" opacity=".2"/><path d="M-277.9 192.9h0M-254.7 193.9h0M-104.5 188.2h0M-79.7 187.9h0M-52.8 205.0h0M-26.8 205.0h0M13.2 205.0h0M88.1 188.9h0M231.0 189.4h0M267.3 153.8h0M294.0 154.9h0M495.2 203.0h0M521.2 203.0h0M573.0 184.9h0M597.0 185.9h0M645.7 207.9h0M699.4 204.0h0M783.9 186.9h0M922.2 208.1h0M973.7 195.9h0M303.3 136.7h0M356.7 136.7h0M275.8 209.1h0M385.8 209.1h0M325.0 206.6h0M349.0 207.3h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-1.3s" stroke="#ffd84d"><path d="M-295.3 193.9h0M-272.1 192.9h0M-248.9 192.9h0M-220.4 205.0h0M-193.4 205.0h0M-73.5 188.2h0M-46.2 206.1h0M-20.2 206.1h0M19.8 206.1h0M93.9 188.9h0M449.0 189.4h0M501.8 204.1h0M651.5 208.2h0M706.1 205.1h0M902.8 207.0h0M956.3 195.9h0M979.5 196.2h0M310.0 138.0h0M363.3 138.0h0M281.9 207.3h0M306.6 210.0h0M367.2 209.1h0M416.6 210.0h0M331.0 207.3h0" stroke-width="7" opacity=".2"/><path d="M-295.3 193.9h0M-272.1 192.9h0M-248.9 192.9h0M-220.4 205.0h0M-193.4 205.0h0M-73.5 188.2h0M-46.2 206.1h0M-20.2 206.1h0M19.8 206.1h0M93.9 188.9h0M449.0 189.4h0M501.8 204.1h0M651.5 208.2h0M706.1 205.1h0M902.8 207.0h0M956.3 195.9h0M979.5 196.2h0M310.0 138.0h0M363.3 138.0h0M281.9 207.3h0M306.6 210.0h0M367.2 209.1h0M416.6 210.0h0M331.0 207.3h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-2.6s" stroke="#5fd08a"><path d="M-240.6 205.0h0M-213.6 205.0h0M-116.9 186.9h0M-92.1 186.9h0M26.2 206.1h0M76.5 190.2h0M243.0 188.9h0M349.0 92.9h0M392.7 147.4h0M534.2 204.1h0M634.1 206.9h0M657.3 207.9h0M739.9 205.1h0M883.2 207.0h0M909.2 207.0h0M938.9 194.9h0M962.1 194.9h0M312.8 209.1h0M373.4 210.0h0" stroke-width="7" opacity=".2"/><path d="M-240.6 205.0h0M-213.6 205.0h0M-116.9 186.9h0M-92.1 186.9h0M26.2 206.1h0M76.5 190.2h0M243.0 188.9h0M349.0 92.9h0M392.7 147.4h0M534.2 204.1h0M634.1 206.9h0M657.3 207.9h0M739.9 205.1h0M883.2 207.0h0M909.2 207.0h0M938.9 194.9h0M962.1 194.9h0M312.8 209.1h0M373.4 210.0h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-3.9s" stroke="#6fb7ff"><path d="M-283.7 193.9h0M-260.5 194.2h0M-206.9 206.1h0M-110.7 187.9h0M-85.9 186.9h0M-33.2 205.0h0M-7.2 205.0h0M82.3 189.9h0M225.0 188.9h0M287.3 155.4h0M355.0 91.8h0M399.3 147.4h0M514.8 203.0h0M540.8 203.0h0M567.0 185.9h0M639.9 206.9h0M663.1 206.9h0M719.6 204.0h0M746.6 204.0h0M777.7 187.9h0M915.8 208.1h0M944.7 195.9h0M967.9 194.9h0M991.1 194.9h0M323.3 136.7h0M269.6 210.0h0M318.9 207.3h0M404.2 209.1h0M428.9 207.3h0M343.0 207.7h0" stroke-width="7" opacity=".2"/><path d="M-283.7 193.9h0M-260.5 194.2h0M-206.9 206.1h0M-110.7 187.9h0M-85.9 186.9h0M-33.2 205.0h0M-7.2 205.0h0M82.3 189.9h0M225.0 188.9h0M287.3 155.4h0M355.0 91.8h0M399.3 147.4h0M514.8 203.0h0M540.8 203.0h0M567.0 185.9h0M639.9 206.9h0M663.1 206.9h0M719.6 204.0h0M746.6 204.0h0M777.7 187.9h0M915.8 208.1h0M944.7 195.9h0M967.9 194.9h0M991.1 194.9h0M323.3 136.7h0M269.6 210.0h0M318.9 207.3h0M404.2 209.1h0M428.9 207.3h0M343.0 207.7h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-5.2s" stroke="#ff6b5e"><path d="M-301.1 192.9h0M-227.1 206.1h0M-200.1 206.1h0M39.2 205.0h0M64.9 188.9h0M111.3 189.9h0M337.0 93.4h0M379.3 145.8h0M406.0 146.9h0M443.0 189.4h0M549.0 184.9h0M622.5 208.2h0M726.4 204.0h0M759.1 186.9h0M808.7 187.9h0M896.2 208.1h0M950.5 196.2h0M330.0 136.7h0M251.1 207.3h0M300.4 210.0h0M361.1 207.3h0M410.4 210.0h0" stroke-width="7" opacity=".2"/><path d="M-301.1 192.9h0M-227.1 206.1h0M-200.1 206.1h0M39.2 205.0h0M64.9 188.9h0M111.3 189.9h0M337.0 93.4h0M379.3 145.8h0M406.0 146.9h0M443.0 189.4h0M549.0 184.9h0M622.5 208.2h0M726.4 204.0h0M759.1 186.9h0M808.7 187.9h0M896.2 208.1h0M950.5 196.2h0M330.0 136.7h0M251.1 207.3h0M300.4 210.0h0M361.1 207.3h0M410.4 210.0h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-6.5s" stroke="#ffd84d"><path d="M-98.3 187.9h0M45.8 206.1h0M70.7 189.9h0M117.1 188.9h0M237.0 189.4h0M274.0 154.9h0M300.7 153.8h0M343.0 93.4h0M386.0 146.9h0M412.7 145.8h0M527.8 204.1h0M555.0 185.9h0M579.0 184.9h0M603.0 184.9h0M628.3 207.9h0M733.1 205.1h0M765.3 187.9h0M790.1 186.9h0M814.9 186.9h0M928.8 207.0h0M336.7 138.0h0M257.2 209.1h0M391.9 207.3h0M355.0 206.6h0" stroke-width="7" opacity=".2"/><path d="M-98.3 187.9h0M45.8 206.1h0M70.7 189.9h0M117.1 188.9h0M237.0 189.4h0M274.0 154.9h0M300.7 153.8h0M343.0 93.4h0M386.0 146.9h0M412.7 145.8h0M527.8 204.1h0M555.0 185.9h0M579.0 184.9h0M603.0 184.9h0M628.3 207.9h0M733.1 205.1h0M765.3 187.9h0M790.1 186.9h0M814.9 186.9h0M928.8 207.0h0M336.7 138.0h0M257.2 209.1h0M391.9 207.3h0M355.0 206.6h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-7.8s" stroke="#5fd08a"><path d="M-289.5 194.2h0M-266.3 193.9h0M-67.3 187.9h0M-39.8 206.1h0M-13.8 206.1h0M52.2 206.1h0M99.7 189.9h0M219.0 187.8h0M280.7 155.4h0M325.0 91.8h0M431.0 187.8h0M455.0 188.9h0M508.2 204.1h0M561.0 186.2h0M585.0 185.9h0M610.9 206.9h0M712.9 205.1h0M771.5 188.2h0M796.3 187.9h0M985.3 195.9h0M316.7 138.0h0M343.3 138.0h0M370.0 138.0h0M263.4 210.0h0M288.1 207.3h0M398.1 207.3h0M422.8 209.1h0M337.0 207.7h0" stroke-width="7" opacity=".2"/><path d="M-289.5 194.2h0M-266.3 193.9h0M-67.3 187.9h0M-39.8 206.1h0M-13.8 206.1h0M52.2 206.1h0M99.7 189.9h0M219.0 187.8h0M280.7 155.4h0M325.0 91.8h0M431.0 187.8h0M455.0 188.9h0M508.2 204.1h0M561.0 186.2h0M585.0 185.9h0M610.9 206.9h0M712.9 205.1h0M771.5 188.2h0M796.3 187.9h0M985.3 195.9h0M316.7 138.0h0M343.3 138.0h0M370.0 138.0h0M263.4 210.0h0M288.1 207.3h0M398.1 207.3h0M422.8 209.1h0M337.0 207.7h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-9.1s" stroke="#6fb7ff"><path d="M-233.9 206.1h0M-61.1 186.9h0M32.8 205.0h0M58.8 205.0h0M105.5 190.2h0M249.0 187.8h0M331.0 92.9h0M437.0 188.9h0M461.0 187.8h0M591.0 186.2h0M616.7 207.9h0M802.5 188.2h0M889.8 208.1h0M350.0 136.7h0M376.7 136.7h0M294.2 209.1h0M379.6 210.0h0" stroke-width="7" opacity=".2"/><path d="M-233.9 206.1h0M-61.1 186.9h0M32.8 205.0h0M58.8 205.0h0M105.5 190.2h0M249.0 187.8h0M331.0 92.9h0M437.0 188.9h0M461.0 187.8h0M591.0 186.2h0M616.7 207.9h0M802.5 188.2h0M889.8 208.1h0M350.0 136.7h0M376.7 136.7h0M294.2 209.1h0M379.6 210.0h0" stroke-width="2.3"/></g></g>
 <ellipse id="mpool" rx="32" ry="4.5" fill="url(#pool)"/><ellipse id="kpool" rx="26" ry="4" fill="url(#pool)"/>
-<g id="cat" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#070b11"><path id="cl0" stroke-width="3.6"/><path id="cl1" stroke-width="3.6"/></g><g stroke="#10161f"><path id="ctail" stroke-width="2.2"/><path id="cbody" stroke-width="9.4"/><path id="cneck" stroke-width="7.6"/><path id="cl2" stroke-width="3.6"/><path id="cl3" stroke-width="3.6"/></g><g fill="#10161f"><circle id="chaunch"/><path id="cears" stroke="#10161f" stroke-width=".8"/><ellipse id="chead" rx="5.9" ry="5.1"/><ellipse id="cmuz" rx="2.1" ry="1.7"/></g><g fill="#ffe066"><ellipse id="ce0"/><ellipse id="ce1"/></g><g id="chat"><g class="party"><path d="M-3.300 0L.6 -9.500L3.300 .4Q0 1.600 -3.300 0Z" fill="#c9566a"/><path d="M-1.900 -3.300L2.300 -2.600" stroke="#ffd84d" stroke-width="1.200"/><circle cx=".6" cy="-9.700" r="1.400" fill="#ffd84d"/></g><g class="santa"><path d="M-3.900 .4C-4.200 -3.600 -4.700 -5 -7.400 -3C-6.800 -7.600 -3.400 -9 -.6 -8.200C2.200 -7.400 3.800 -4 3.900 .4Z" fill="#b63f4c"/><path d="M-3.900 .3Q0 -1.700 3.900 .3" stroke="#dfe9f2" stroke-width="2.600"/><circle cx="-7.500" cy="-2.300" r="1.700" fill="#eef4f9"/></g></g></g>
+<g id="cat" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#070b11"><path id="cl0" stroke-width="3.6"/><path id="cl1" stroke-width="3.6"/></g><g stroke="#10161f"><path id="ctail" stroke-width="2.2"/><path id="cbody" stroke-width="9.4"/><path id="cneck" stroke-width="7.6"/><path id="cl2" stroke-width="3.6"/><path id="cl3" stroke-width="3.6"/></g><g fill="#10161f"><circle id="chaunch"/><path id="cears" stroke="#10161f" stroke-width=".8"/><ellipse id="chead" rx="5.9" ry="5.1"/><ellipse id="cmuz" rx="2.1" ry="1.7"/></g><g fill="#ffe066"><ellipse id="ce0"/><ellipse id="ce1"/></g><g id="chat"><g class="love" fill="#e05c76"><path d="M-2.600 -.4L-7 -3.700Q-8 -.4 -6.400 2.500ZM-2.600 -.4L1.700 -3.300Q2.600 -.2 1.200 2.500Z"/><circle cx="-2.600" cy="-.4" r="1.300" fill="#ffb3c0"/></g><g class="party"><path d="M-3.300 0L.6 -9.500L3.300 .4Q0 1.600 -3.300 0Z" fill="#c9566a"/><path d="M-1.900 -3.300L2.300 -2.600" stroke="#ffd84d" stroke-width="1.200"/><circle cx=".6" cy="-9.700" r="1.400" fill="#ffd84d"/></g><g class="santa"><path d="M-3.900 .4C-4.200 -3.600 -4.700 -5 -7.400 -3C-6.800 -7.600 -3.400 -9 -.6 -8.200C2.200 -7.400 3.800 -4 3.900 .4Z" fill="#b63f4c"/><path d="M-3.900 .3Q0 -1.700 3.900 .3" stroke="#dfe9f2" stroke-width="2.600"/><circle cx="-7.500" cy="-2.300" r="1.700" fill="#eef4f9"/></g></g></g>
 <g id="yarn" opacity="0"><path id="ythread" fill="none" stroke="#c9607a" stroke-width=".9" stroke-linecap="round"/><g id="yball"><circle r="5.2" fill="#c9607a"/><path d="M-4.600 -1.800Q0 -4.600 4.300 -2.700M-5 .8Q0 -2 5 -.2M-4.200 3Q0 .6 4.700 2.200M-2.400 -4.500Q-3.800 0 -1.400 4.900M1.200 -5Q-.4 0 2 4.700" fill="none" stroke="#e79aac" stroke-width=".8" stroke-linecap="round"/></g></g>
-<g id="knight"><g fill="#4b6786"><rect class="kl" x="-4" y="-16" width="4.5" height="16" rx="2"/><rect class="kl" x="1" y="-16" width="4.5" height="16" rx="2"/></g><path id="cape" fill="#8c3d48"/><g id="kbody"><rect x="-5" y="-34" width="11" height="21" rx="4" fill="#6885a3"/><rect x="-5" y="-20" width="11" height="2.500" fill="#6b4a2c"/></g><g id="khead"><path d="M-6 -35V-41Q-5 -48 1 -48Q7 -48 8 -41V-35Q1 -31 -6 -35Z" fill="#8ba7c2"/><rect id="kvisor" y="-42" height="2.200" rx="1" fill="#142130"/></g><path id="kplume" class="plume" fill="#a84a55"/><g class="santa"><g id="khat"><path id="khatd" fill="#b63f4c"/><path d="M-3.900 .3Q0 -1.700 3.900 .3" fill="none" stroke="#dfe9f2" stroke-width="2.600" stroke-linecap="round"/><circle id="kpom" r="1.700" fill="#eef4f9"/></g></g><rect id="karm" y="-29" height="3.500" rx="1.700" fill="#8ba7c2"/><g id="klamp"><circle cx="14" cy="-19" r="17" fill="url(#glow)" opacity=".75"/><path d="M14 -28V-24" stroke="#4b637c" stroke-width="1"/><rect x="11.500" y="-24" width="5" height="8" rx="2" fill="#ffd97a"/></g></g>
+<g id="knight"><g fill="#4b6786"><rect class="kl" x="-4" y="-16" width="4.5" height="16" rx="2"/><rect class="kl" x="1" y="-16" width="4.5" height="16" rx="2"/></g><path id="cape" fill="#8c3d48"/><g id="kbody"><rect x="-5" y="-34" width="11" height="21" rx="4" fill="#6885a3"/><rect x="-5" y="-20" width="11" height="2.500" fill="#6b4a2c"/></g><g id="khead"><path d="M-6 -35V-41Q-5 -48 1 -48Q7 -48 8 -41V-35Q1 -31 -6 -35Z" fill="#8ba7c2"/><rect id="kvisor" y="-42" height="2.200" rx="1" fill="#142130"/></g><path id="kplume" class="plume" fill="#a84a55"/><g class="santa"><g id="khat"><path id="khatd" fill="#b63f4c"/><path d="M-3.900 .3Q0 -1.700 3.900 .3" fill="none" stroke="#dfe9f2" stroke-width="2.600" stroke-linecap="round"/><circle id="kpom" r="1.700" fill="#eef4f9"/></g></g><g id="krose"><g class="love"><path d="M0 7L.6 -4M.4 1.500Q3.500 1 4 -1.500Q1 -1.500 .4 1.500" fill="none" stroke="#5f9a6a" stroke-width="1.200" stroke-linecap="round"/><circle cx=".7" cy="-6" r="3.500" fill="#d9485f"/><path d="M-1 -6.800Q.7 -9 2.400 -6.800M-.8 -5Q.8 -6.800 2.300 -4.800" fill="none" stroke="#ff9aab" stroke-width=".9" stroke-linecap="round"/></g></g><rect id="karm" y="-29" height="3.500" rx="1.700" fill="#8ba7c2"/><g id="klamp"><circle cx="14" cy="-19" r="17" fill="url(#glow)" opacity=".75"/><path d="M14 -28V-24" stroke="#4b637c" stroke-width="1"/><rect x="11.500" y="-24" width="5" height="8" rx="2" fill="#ffd97a"/></g></g>
 <svg x="126" y="190" width="70" height="70" viewBox="-80 10 460 460" overflow="visible"><ellipse cx="200" cy="449" rx="128" ry="9" fill="#050a10" opacity=".55"/>
-<g fill="#4a5f76"><rect x="319" y="140" width="11" height="308" rx="5.500"/></g><rect x="313" y="122" width="23" height="23" rx="6" fill="#d9b843"/>
+<g fill="#4a5f76"><rect x="319" y="140" width="11" height="308" rx="5.500"/></g><rect x="313" y="122" width="23" height="23" rx="6" fill="#d9b843"/><g class="love" transform="translate(324.500 128)"><path d="M0 .95C-1.250 .100 -1.050 -.850 -.500 -.850C-.180 -.850 0 -.620 0 -.420C0 -.620 .180 -.850 .500 -.850C1.050 -.850 1.250 .100 0 .95Z" transform="scale(34)" fill="#ff6f8b" opacity=".18"/><path d="M0 .95C-1.250 .100 -1.050 -.850 -.500 -.850C-.180 -.850 0 -.620 0 -.420C0 -.620 .180 -.850 .500 -.850C1.050 -.850 1.250 .100 0 .95Z" transform="scale(22)" fill="#ef6480"/><path d="M-11 -9Q-15 -5 -13 1" fill="none" stroke="#ffc3cd" stroke-width="3" stroke-linecap="round"/></g>
 <g fill="#101d30"><rect x="140" y="426" width="50" height="22" rx="10"/><rect x="210" y="426" width="50" height="22" rx="10"/></g>
 <path d="M134 196C116 250 104 340 98 428Q200 446 302 428C296 340 284 250 266 196Z" fill="url(#robe)"/>
 <path d="M134 196C116 250 104 340 98 428Q118 432 138 434C142 350 148 270 164 206Z" fill="#14243a" opacity=".6"/>
@@ -102,7 +104,7 @@ wizard:'<path d="M7 2L11 11H3Z" fill="#46377d"/><rect x="1.5" y="10" width="11" 
 ghost:'<path d="M2.5 20V11Q3 5 7 5Q11 5 11.5 11V20Q10 17.5 8.5 19.5Q7 17.5 5.500 19.5Q4 17.5 2.500 20Z" fill="#f7fbff"/><circle cx="5.5" cy="11" r="1.1" fill="#1c2a3c"/><circle cx="8.7" cy="11" r="1.1" fill="#1c2a3c"/><ellipse cx="7" cy="14" rx="1" ry="1.3" fill="#1c2a3c"/>',
 cat:'<path d="M2.5 20V8L5 10H9L11.5 8V20Z" fill="#1a2233"/><circle cx="5.3" cy="13" r="1.1" fill="#7fe09a"/><circle cx="8.7" cy="13" r="1.1" fill="#7fe09a"/>',
 knight:'<path d="M3 17V10Q3 6 7 6Q11 6 11 10V17Z" fill="#6f879f"/><rect x="4" y="10.5" width="6" height="1.6" fill="#142130"/><path class="plume" d="M7 6Q8 2 12 4Q9 4.5 8 7Z" fill="#a84a55"/><g class="santa"><g transform="translate(7.1 8.4) scale(0.95)"><path d="M-3.900 .4C-4.200 -3.600 -4.700 -5 -7.400 -3C-6.800 -7.600 -3.400 -9 -.6 -8.200C2.200 -7.400 3.800 -4 3.900 .4Z" fill="#b63f4c"/><path d="M-3.900 .3Q0 -1.700 3.900 .3" fill="none" stroke="#dfe9f2" stroke-width="2.600" stroke-linecap="round"/><circle cx="-7.500" cy="-2.300" r="1.700" fill="#eef4f9"/></g></g><path d="M1.5 20Q2 16.5 7 16.5Q12 16.5 12.5 20Z" fill="#4b6786"/>',
-queen:'<path d="M3.5 8L4 4L5.7 6L7 3L8.3 6L10 4L10.5 8Z" fill="#b9771c"/><path d="M3 18V10Q3 7.5 7 7.5Q11 7.5 11 10V18Z" fill="#6b3428"/><circle cx="7" cy="11.5" r="2.8" fill="#e2b48d"/><path d="M2 20Q3 15.5 7 15.5Q11 15.5 12 20Z" fill="#8c3d58"/>'};
+queen:'<path d="M3.5 8L4 4L5.7 6L7 3L8.3 6L10 4L10.5 8Z" fill="#b9771c"/><path d="M3 18V10Q3 7.5 7 7.5Q11 7.5 11 10V18Z" fill="#6b3428"/><circle cx="7" cy="11.5" r="2.8" fill="#e2b48d"/><path d="M2 20Q3 15.5 7 15.5Q11 15.5 12 20Z" fill="#8c3d58"/><g class="love"><path d="M0 .95C-1.250 .100 -1.050 -.850 -.500 -.850C-.180 -.850 0 -.620 0 -.420C0 -.620 .180 -.850 .500 -.850C1.050 -.850 1.250 .100 0 .95Z" transform="translate(11.300 4.300) scale(2.200)" fill="#ff6f8b"/></g>'};
 const names=Object.keys(C),dark=[4,9,12,14,17,19,20,23,27,29,30,34],arch=(x,y,w,h)=>`M${x} ${y+h}V${y+w/2}A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2}V${y+h}Z`;
 const W=P.map(([x,y,w,h],i)=>{const g=document.createElementNS(NS,'g');
 g.innerHTML=`<path d="${arch(x,y,w,h)}" fill="#122236"/><g><path d="${arch(x-3,y-3,w+6,h+6)}" fill="#f3c869" opacity=".12"/><path d="${arch(x,y,w,h)}" fill="#efc56c"/></g><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 14 20" preserveAspectRatio="xMidYMax meet"><g></g></svg>`;
@@ -170,7 +172,7 @@ function turnKnight(d,cf){
  const f=Math.sqrt(Math.max(0,1-d*d)),n=v=>v.toFixed(2);
  put($('kbody'),'transform',`translate(${n(.5*d-.5)} 0)`);put($('khead'),'transform',`translate(${n(d-1)} 0)`);
  const vw=7+2*f;put($('kvisor'),'width',n(vw));put($('kvisor'),'x',n(1+3.5*d-vw/2));
- const a=Math.max(3.5,12*Math.abs(d));put($('karm'),'width',n(a));put($('karm'),'x',n(8*d-a/2));put($('karm'),'y',n(-29+1.5*f));
+ const a=Math.max(3.5,12*Math.abs(d));put($('karm'),'width',n(a));put($('karm'),'x',n(8*d-a/2));put($('karm'),'y',n(-29+1.5*f));put($('krose'),'transform',`translate(${n(10.5*d)} ${n(-28+1.5*f)})`);
  let p=blend(d,[[-3,-34],[-12+cf,-24],[-12+cf,-10],[-5,-9],[3,-14],[0,-24],[-3,-34]],[[-5,-34],[-9.5,-22],[-9,-9],[0,-7.5],[9,-9],[9.5,-22],[5,-34]]);
  put($('cape'),'d',`M${p[0]}Q${p[1]} ${p[2]}Q${p[3]} ${p[4]}Q${p[5]} ${p[6]}Z`);
  p=blend(d,[[1,-47],[-2,-56],[-10,-53],[-4,-50],[-3,-45]],[[3,-47],[3.5,-53],[0,-56],[-3.5,-53],[-3,-47]]);put($('kplume'),'d',`M${p[0]}Q${p[1]} ${p[2]}Q${p[3]} ${p[4]}Z`);
@@ -304,6 +306,87 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
      New Year: December 31 to January 3, with fireworks, golden lights, party hats
      and the new year drawn in the sky.
      The round button turns them on and off, and the choice is remembered. */
+  const LOVE = 'M0 .95C-1.250 .100 -1.050 -.850 -.500 -.850C-.180 -.850 0 -.620 0 -.420C0 -.620 .180 -.850 .500 -.850C1.050 -.850 1.250 .100 0 .95Z';
+
+  /* Valentine: little hearts on a string along the boxes, and a heart on the "i" of the homepage title.
+     The hearts swing when the mouse or a finger passes. Nothing is saved or sent */
+  function garlands() {
+    const page = document.documentElement, style = document.createElement('style'), NS = 'http://www.w3.org/2000/svg';
+    style.textContent = `.drift{position:absolute;pointer-events:none;overflow:visible;opacity:0;transition:opacity 1.4s;left:-1px;top:-1px}.snowed-in .drift{opacity:1}
+.hero h1{position:relative}`;
+    document.head.appendChild(style);
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, colors = ['#e0607a', '#ff9db0', '#c94a63', '#ffc3cd'], all = [];
+    const layer = () => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'drift'); s.setAttribute('width', 1); s.setAttribute('height', 1); s.setAttribute('aria-hidden', 'true'); return s; };
+    const watch = new ResizeObserver(list => list.forEach(e => e.target._drift && e.target._drift()));
+    function box(el) {
+      if (el._drift) return;
+      const s = layer(), b = { el, s, hearts: [] }; let last = 0;
+      el._drift = () => {
+        const w = el.offsetWidth; if (!w || w === last) return; last = w; b.hearts = [];
+        const from = 15, to = w - 15, n = Math.max(2, Math.round((to - from) / 130)), step = (to - from) / n; let line = `M${from} 3`, out = '';
+        for (let i = 0; i < n; i++) {
+          const x = from + i * step, sag = 15; line += `Q${(x + step / 2).toFixed(1)} ${3 + sag} ${(x + step).toFixed(1)} 3`;
+          [.17, .5, .83].forEach((q, j) => {
+            const hx = x + step * q, hy = 3 + 2 * q * (1 - q) * sag, r = j === 1 ? 5.4 : 4.1;
+            out += `<g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)})"><g><path d="M0 -.5V3" stroke="#7a5561" stroke-width="1"/><path d="${LOVE}" transform="translate(0 ${(2.4 + r).toFixed(1)}) scale(${r})" fill="${colors[(i * 3 + j) % 4]}"/></g></g>`;
+            b.hearts.push({ x: hx, y: hy });
+          });
+        }
+        s.innerHTML = `<path d="${line}" fill="none" stroke="#7a5561" stroke-width="1.2"/>${out}`;
+        [...s.querySelectorAll(':scope>g>g')].forEach((g, i) => { b.hearts[i].g = g; });
+      };
+      el.appendChild(s); all.push(b); el._drift(); watch.observe(el);
+    }
+    const cover = () => document.querySelectorAll('.hero-card,.post-card,.container').forEach(box);
+    cover();
+    const results = document.getElementById('results');       // search results appear later
+    if (results) new MutationObserver(cover).observe(results, { childList: true });
+
+    let from = null, to = null, queued = false;
+    function swing() {
+      queued = false; if (!to || calm || !page.classList.contains('snowed-in')) return;
+      const p = from || to, q = to; from = q; const push = Math.max(-1, Math.min(1, (q[0] - p[0]) / 14)) || .4;
+      for (let i = all.length - 1; i >= 0; i--) if (!all[i].el.isConnected) { watch.unobserve(all[i].el); all.splice(i, 1); }
+      all.forEach(b => {
+        const o = b.s.getBoundingClientRect(); if (Math.min(p[1], q[1]) > o.top + 34 || Math.max(p[1], q[1]) < o.top - 12) return;
+        const a = Math.min(p[0], q[0]) - 10, z = Math.max(p[0], q[0]) + 10;
+        b.hearts.forEach(c => {
+          const x = o.left + c.x; if (x < a || x > z || (c.move && c.move.playState === 'running' && c.move.currentTime < 350)) return;
+          const k = -push * 48; c.move = c.g.animate([0, 1, -.72, .5, -.32, .18, -.08, 0].map(v => ({ transform: `rotate(${(v * k).toFixed(1)}deg)`, easing: 'ease-in-out' })), 1900);
+        });
+      });
+    }
+    const move = (x, y, target) => { if (target instanceof Element && target.closest('nav')) { from = to = null; return; } to = [x, y]; if (!queued) { queued = true; requestAnimationFrame(swing); } };
+    addEventListener('pointermove', e => { if (e.pointerType !== 'touch') move(e.clientX, e.clientY, e.target); }, { passive: true });
+    addEventListener('touchstart', () => { from = to = null; }, { passive: true });
+    addEventListener('touchmove', e => { const f = e.touches[0]; move(f.clientX, f.clientY, document.elementFromPoint(f.clientX, f.clientY)); }, { passive: true });
+    addEventListener('scroll', () => { from = null; }, { passive: true });
+
+    /* Title: find the dot of each "i" in the shape of the letters and lay a heart over it */
+    const title = document.querySelector('.hero h1');
+    if (title) {
+      const s = layer(); s.style.left = s.style.top = '0'; title.appendChild(s);
+      title._drift = () => {
+        const o = title.getBoundingClientRect(), cs = getComputedStyle(title), size = parseFloat(cs.fontSize), range = document.createRange(), c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
+        const W = c.width = Math.ceil(size * 2), H = c.height = Math.ceil(size * 3); let out = '';
+        title.childNodes.forEach(n => { if (n.nodeType === 3) for (let i = 0; i < n.length; i++) {
+          if (n.data[i] !== 'i') continue;
+          range.setStart(n, i); range.setEnd(n, i + 1); const r = range.getBoundingClientRect();
+          g.clearRect(0, 0, W, H); g.font = `${cs.fontWeight} ${size * 2}px ${cs.fontFamily}`;
+          const rise = g.measureText('i').fontBoundingBoxAscent, base = size * 2.4; g.fillText('i', 0, base);
+          const px = g.getImageData(0, 0, W, H).data; let top = -1, bottom = -1, left = W, right = 0;
+          for (let y = 0; y < H; y++) { let any = false; for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] > 120) { any = true; left = Math.min(left, x); right = Math.max(right, x); } if (any && top < 0) top = y; if (!any && top >= 0) { bottom = y; break; } }
+          if (bottom < 0) continue;
+          const x = r.left - o.left + (left + right) / 4, y = r.top - o.top + (rise - base + (top + bottom) / 2) / 2, k = (bottom - top) / 2 * .98;
+          out += `<path d="${LOVE}" transform="translate(${x.toFixed(1)} ${(y - k * .06).toFixed(1)}) scale(${k.toFixed(2)})" fill="#ff6f8b"/>`;
+        } });
+        s.innerHTML = out;
+      };
+      document.fonts.load(`${getComputedStyle(title).fontWeight} 40px Lexend`).catch(() => {}).then(() => { title._drift(); watch.observe(title); });
+    }
+    return page;
+  }
+
   /* Snow lying on the boxes and on the homepage title. It stays still until the mouse or a finger brushes it off,
      then it slowly builds up again. Nothing runs while nobody touches it, and nothing is saved or sent */
   function snowDrifts() {
@@ -481,13 +564,14 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
     const now = () => new Date(), month = now().getMonth(), day = now().getDate();
     const newYear = (month === 11 && day === 31) || (month === 0 && day <= 3), christmas = month === 11 && day <= 26;
     const lateSnow = month === 0 && day > 3 && day <= 15;     // after the New Year event: snow only, until January 15
-    if (month !== 11 && !newYear && !lateSnow) return;
+    const valentine = month === 1 && day >= 5 && day <= 15;
+    if (month !== 11 && !newYear && !lateSnow && !valentine) return;
 
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let saved = null;
     try { saved = localStorage.getItem('snow'); } catch (e) {}
     let on = saved !== 'off';
-    host.classList.add(newYear ? 'new-year' : christmas ? 'christmas' : 'plain-snow');
+    host.classList.add(valentine ? 'valentine' : newYear ? 'new-year' : christmas ? 'christmas' : 'plain-snow');
 
     const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
     if (newYear) { canvas.className = 'sky'; root.insertBefore(canvas, root.querySelector('svg')); }  // behind the houses
@@ -509,6 +593,20 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
         const fadeIn = Math.max(0, Math.min(1, f.y / (h * .3))), fadeOut = Math.max(0, Math.min(1, (f.land - f.y) / 8));
         ctx.globalAlpha = f.light * fadeIn * fadeOut;
         ctx.beginPath(); ctx.arc(f.x + Math.sin(time / 1000 * f.speed + f.phase) * f.sway, f.y, f.r, 0, 6.283); ctx.fill();
+      });
+    }
+
+    /* Valentine: a few soft hearts float up from the rooftops */
+    const HEART = new Path2D(LOVE), ROSE = ['#ff6f8b', '#ff9db0', '#ffc3cd', '#e0506c'];
+    let hearts = [];
+    const heart = anywhere => { const near = Math.random(), from = h * rand(.6, .9);
+      return { x: rand(0, w), from, y: anywhere ? rand(h * .1, from) : from, to: h * rand(.02, .3), r: 2.6 + near * 4.4, v: 7 + near * 9, sway: rand(5, 14), speed: rand(.35, .8), phase: rand(0, 6.28), light: .3 + near * .5, color: ROSE[Math.floor(Math.random() * 4)] }; };
+    function lovely(time, dt) {
+      hearts.forEach((f, i) => {
+        f.y -= f.v * dt; if (f.y < f.to) f = hearts[i] = heart(false);
+        const s = Math.sin(time / 1000 * f.speed + f.phase), fade = Math.min(1, (f.from - f.y) / 18, (f.y - f.to) / 30);
+        ctx.save(); ctx.globalAlpha = f.light * Math.max(0, fade); ctx.fillStyle = f.color;
+        ctx.translate(f.x + s * f.sway, f.y); ctx.rotate(s * .22); ctx.scale(f.r, f.r); ctx.fill(HEART); ctx.restore();
       });
     }
 
@@ -577,33 +675,35 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
       const ratio = Math.min(devicePixelRatio || 1, 2);
       w = host.clientWidth; h = host.clientHeight * (newYear ? 1.6 : 1);
       canvas.width = w * ratio; canvas.height = h * ratio; ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      if (!newYear) flakes = Array.from({ length: Math.min(150, Math.round(w * h / 3000)) }, () => flake(true));
+      if (valentine) hearts = Array.from({ length: Math.max(9, Math.min(34, Math.round(w * h / 13000))) }, () => heart(true));
+      else if (!newYear) flakes = Array.from({ length: Math.min(150, Math.round(w * h / 3000)) }, () => flake(true));
     }
     function frame(time) {
       const dt = Math.min(.05, (time - prev) / 1000 || 0); prev = time;
       ctx.clearRect(0, 0, w, h);
-      (newYear ? fireworks : snowfall)(time, dt);
+      (valentine ? lovely : newYear ? fireworks : snowfall)(time, dt);
       raf = requestAnimationFrame(frame);
     }
 
-    const rays = newYear
+    const event = valentine ? 'Valentine' : newYear ? 'New Year' : 'winter';
+    const rays = valentine ? [`<path d="${LOVE}" transform="translate(12 12) scale(8)" vector-effect="non-scaling-stroke"/>`] : newYear
       ? [0, 45, 90, 135, 180, 225, 270, 315].map((a, i) => `<path d="M12 8.500V${i % 2 ? 5.5 : 4}M12 ${i % 2 ? 3 : 1.6}h.01" transform="rotate(${a} 12 12)"/>`)
       : [0, 60, 120, 180, 240, 300].map(a => `<path d="M12 12V2.500M12 5.800L9.600 3.700M12 5.800L14.400 3.700M12 9L9.900 7.200M12 9L14.100 7.200" transform="rotate(${a} 12 12)"/>`);
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'snow-toggle';
     button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><g class="flake">${rays.join('')}</g><path class="slash" d="M3.500 20.500L20.500 3.500"/></svg>`;
-    button.setAttribute('aria-label', newYear ? 'New Year decorations' : 'Winter decorations');
+    button.setAttribute('aria-label', `${event[0].toUpperCase()}${event.slice(1)} decorations`);
     document.body.appendChild(button);
 
-    const page = snowDrifts();
+    const page = valentine ? garlands() : snowDrifts();
     function update() {
       page.classList.toggle('snowed-in', on);
       const moving = on && (!calm || saved === 'on');   // people who prefer less motion get the still decorations
       host.classList.toggle('is-snowed', on);
       host.classList.toggle('is-snowing', moving);
       button.setAttribute('aria-pressed', on);
-      button.title = `Turn the ${newYear ? 'New Year' : 'winter'} decorations ${on ? 'off' : 'on'}`;
+      button.title = `Turn the ${event} decorations ${on ? 'off' : 'on'}`;
       clearTimeout(stopTimer);
       if (moving) { if (!raf) { prev = performance.now(); raf = requestAnimationFrame(frame); } }
       else stopTimer = setTimeout(() => { cancelAnimationFrame(raf); raf = 0; }, 1000);
