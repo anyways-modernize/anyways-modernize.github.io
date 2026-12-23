@@ -480,7 +480,8 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
   function startHolidays() {
     const now = () => new Date(), month = now().getMonth(), day = now().getDate();
     const newYear = (month === 11 && day === 31) || (month === 0 && day <= 3), christmas = month === 11 && day <= 26;
-    if (month !== 11 && !newYear) return;
+    const lateSnow = month === 0 && day > 3 && day <= 15;     // after the New Year event: snow only, until January 15
+    if (month !== 11 && !newYear && !lateSnow) return;
 
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let saved = null;
