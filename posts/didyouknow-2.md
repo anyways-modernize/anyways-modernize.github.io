@@ -25,7 +25,7 @@ Device soft delete is currently in public preview. According to Microsoft's offi
 - Its DeviceID is reserved, no new device can register with the same ID
 - It still counts toward directory object quotas
 - Compliance properties are reset to false or null
-- It is permanently after 30 days
+- It is permanently deleted after 30 days
 
 ## How to View Soft-Deleted Devices
 
@@ -75,11 +75,11 @@ DELETE https://graph.microsoft.com/beta/directory/deletedItems/{id}
 ```
 
 ```powershell
-Connect-MgGraph -Scopes "Directory.ReadWrite.All"
+Connect-MgGraph -Scopes "Device.ReadWrite.All"
 $id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 Invoke-MgGraphRequest `
-    -Method POST `
-    -Uri "https://graph.microsoft.com/beta/directory/deletedItems/$id/"
+    -Method DELETE `
+    -Uri "https://graph.microsoft.com/beta/directory/deletedItems/$id"
 ```
 
 ## Final Thoughts
