@@ -326,7 +326,7 @@ window.villageEvents = function (host, root, patchDay) {
     const halloween = month === 9 && day >= 20, polar = (month === 0 && day >= 16) || (month === 1 && day <= 4), summer = (month === 5 && day >= 21) || month === 6 || month === 7;
     const season = halloween || polar || summer || month === 11 || newYear || lateSnow || valentine || spring, patch = day === patchDay || day === patchDay + 1;
     if (!season && !patch) return;
-    if (patch) patchPages(day === patchDay);
+    if (patch) patchPages();
 
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let saved = null;
@@ -690,16 +690,14 @@ window.villageEvents = function (host, root, patchDay) {
     if (calm) { const still = () => { if (raf) return; if (summer) { ctx.clearRect(0, 0, w, h); campfire(1000, 0); } if (polar) northernLights(40000, 0, true); }; still(); addEventListener('resize', still); }   // a still picture for people who prefer less motion
   }
   /* Patch Tuesday: second Tuesday of the month, and the day after. It comes on top of any other event */
-  function patchPages(tuesday) {
+  function patchPages() {
     const style = document.createElement('style');
-    style.textContent = `.plaster,.patch-bar{display:none}.patched .plaster,.patched .patch-bar{display:block}.plaster{position:absolute;right:-13px;top:16px;width:58px;height:22px;transform:rotate(38deg);pointer-events:none}.patch-bar{position:relative;z-index:11;padding:.6rem 1.2rem;text-align:center;font-size:.98rem;line-height:1.5;color:var(--text);background:rgba(125,47,59,.55);border-bottom:1px solid rgba(255,216,77,.35)}.patch-bar strong{color:var(--yellow)}.patch-bar a{color:var(--yellow-soft);font-weight:600;white-space:nowrap}.patch-bar a:hover{color:var(--yellow)}`;
+    style.textContent = `.plaster{display:none}.patched .plaster{display:block}.plaster{position:absolute;right:-13px;top:16px;width:58px;height:22px;transform:rotate(38deg);pointer-events:none}`;
     document.head.appendChild(style);
     const stick = () => document.querySelectorAll('.hero-card,.post-card,.container').forEach(el => { if (!el.querySelector(':scope>.plaster')) el.insertAdjacentHTML('beforeend', '<svg class="plaster" viewBox="0 0 58 22" aria-hidden="true"><rect x=".5" y=".5" width="57" height="21" rx="10" fill="#d8ae86"/><rect x="18" y=".5" width="22" height="21" fill="#e9caa9"/><path d="M8 7h0M13 7h0M8 15h0M13 15h0M45 7h0M50 7h0M45 15h0M50 15h0M25 7h0M33 7h0M29 11h0M25 15h0M33 15h0" stroke="#b98a62" stroke-width="2" stroke-linecap="round"/></svg>'); });
     stick();
     const results = document.getElementById('results');       // search results appear later
     if (results) new MutationObserver(stick).observe(results, { childList: true });
-    const nav = document.querySelector('nav'), own = location.pathname.includes('how-to-setup-autopatch');
-    if (nav) nav.insertAdjacentHTML('afterend', `<div class="patch-bar">🔨 <strong>${tuesday ? "It's Patch Tuesday!" : 'Patch Tuesday was yesterday!'}</strong> <span>${tuesday ? 'Our village is installing its updates.' : 'Our village is up to date. And your devices?'}</span>${own ? '' : ' <a href="/posts/how-to-setup-autopatch.html">Let Autopatch do yours →</a>'}</div>`);
   }
 
   startHolidays();
