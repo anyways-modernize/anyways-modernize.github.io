@@ -75,7 +75,7 @@ DELETE https://graph.microsoft.com/beta/directory/deletedItems/{id}
 ```
 
 ```powershell
-Connect-MgGraph -Scopes "Device.ReadWrite.All"
+Connect-MgGraph -Scopes "Directory.ReadWrite.All"
 $id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 Invoke-MgGraphRequest `
     -Method DELETE `
