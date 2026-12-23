@@ -1,5 +1,5 @@
 ---
-title: Why your intune app deployement won't retry quickly?
+title: Why your intune app deployment won't retry quickly?
 tag: INTUNE
 description: Testing an app deployment and it won't retry? Here's why and how to force it.
 publishDate: 2026-06-15
