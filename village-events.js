@@ -18,7 +18,7 @@ window.villageEvents = function (host, root, patchDay) {
   function garlands(kind) {
     const page = document.documentElement, style = document.createElement('style'), NS = 'http://www.w3.org/2000/svg';
     style.textContent = `.drift{position:absolute;pointer-events:none;overflow:visible;opacity:0;transition:opacity 1.4s;left:-1px;top:-1px}.snowed-in .drift{opacity:1}
-.hero h1{position:relative}`;
+.hero h1{position:relative}.drift.low{top:auto;bottom:-1px}.spider{transition:transform 2.6s ease-in-out}.spider.shy{transition:transform .35s ease-out}.dangle{animation:dangle 5s ease-in-out infinite alternate}@keyframes dangle{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}@media (prefers-reduced-motion:reduce){.dangle{animation:none}}`;
     document.head.appendChild(style);
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, colors = ['#e0607a', '#ff9db0', '#c94a63', '#ffc3cd'], all = [];
     const layer = () => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'drift'); s.setAttribute('width', 1); s.setAttribute('height', 1); s.setAttribute('aria-hidden', 'true'); return s; };
@@ -28,6 +28,7 @@ window.villageEvents = function (host, root, patchDay) {
       const s = layer(), b = { el, s, hearts: [] }; let last = 0;
       el._drift = () => {
         const w = el.offsetWidth; if (!w || w === last) return; last = w; b.hearts = [];
+        if (kind === 'spook') return haunt(b, s, w);
         if (kind !== 'love') return meadow(b, s, w);
         const from = 15, to = w - 15, n = Math.max(2, Math.round((to - from) / 130)), step = (to - from) / n; let line = `M${from} 3`, out = '';
         for (let i = 0; i < n; i++) {
@@ -43,6 +44,28 @@ window.villageEvents = function (host, root, patchDay) {
       };
       el.appendChild(s); all.push(b); el._drift(); watch.observe(el);
     }
+    /* Halloween: cobwebs in the top corners, a pumpkin on the edge, and a shy spider hanging underneath */
+    function haunt(b, s, w) {
+      const f1 = v => v.toFixed(1), web = k => {          // k = 1 left corner, -1 right corner
+        const X = k > 0 ? 0 : w, size = 46, rays = [0, 22, 45, 68, 90].map(a => [Math.cos(a / 57.3), Math.sin(a / 57.3)]), reach = [1, .8, .92, .78, 1];
+        let d = rays.map(([c, q], i) => `M${f1(X + k * 5)} 5L${f1(X + k * (5 + c * size * reach[i]))} ${f1(5 + q * size * reach[i])}`).join('');
+        [.3, .52, .74].forEach(r => { for (let i = 0; i < 4; i++) { const p = rays[i], q = rays[i + 1], a = r * size * reach[i], z = r * size * reach[i + 1]; d += `M${f1(X + k * (5 + p[0] * a))} ${f1(5 + p[1] * a)}Q${f1(X + k * (5 + (p[0] + q[0]) / 2 * (a + z) / 2 * .8))} ${f1(5 + (p[1] + q[1]) / 2 * (a + z) / 2 * .8)} ${f1(X + k * (5 + q[0] * z))} ${f1(5 + q[1] * z)}`; } });
+        return `<path d="${d}" fill="none" stroke="#c3d2e0" stroke-opacity=".5" stroke-width=".8" stroke-linecap="round"/>`; };
+      const x = w * rand(.3, .7), n = Math.random() < .5 ? 0 : 1, small = x + (Math.random() < .5 ? -19 : 19);
+      s.innerHTML = '<defs><radialGradient id="boxglow"><stop offset="0" stop-color="#ff9a3d" stop-opacity=".4"/><stop offset="1" stop-color="#ff9a3d" stop-opacity="0"/></radialGradient></defs>' + web(1) + web(-1) + `<g transform="translate(${f1(x)} 1)"><g><circle cy="-7" r="30" fill="url(#boxglow)"/><g transform="scale(1.3)">${PUMPKIN[n]}</g></g></g><g transform="translate(${f1(small)} 1)"><g><g transform="scale(.8)">${PUMPKIN[1 - n]}</g></g></g>`;
+      b.hearts = [...s.querySelectorAll(':scope>g>g')].map((g, i) => ({ x: i ? small : x, y: 0, g }));
+      if (!b.low) { b.low = layer(); b.low.classList.add('low'); b.el.appendChild(b.low); b.at = rand(.12, .88); b.len = rand(18, 34); }
+      const sx = 26 + b.at * (w - 52), L = b.len; b.spiderX = sx;
+      b.low.innerHTML = `<g transform="translate(${f1(sx)} 0)"><g class="dangle"><g class="spider"><path d="M0 -60V${f1(L)}" stroke="#c3d2e0" stroke-opacity=".6" stroke-width=".8"/><g transform="translate(0 ${f1(L)})" fill="none" stroke="#141019" stroke-width="1.100" stroke-linecap="round"><path d="M-3 1Q-7 -4 -9 1M-3 2.500Q-8 0 -9.500 5M-3 4Q-7 4 -8 9M3 1Q7 -4 9 1M3 2.500Q8 0 9.500 5M3 4Q7 4 8 9" stroke="#8877a6"/><ellipse cy="3.500" rx="4.200" ry="4.700" fill="#4b3d66" stroke="#8877a6" stroke-width=".7"/><circle cy="8" r="2.700" fill="#4b3d66" stroke="#8877a6" stroke-width=".7"/><path d="M-1.100 8.300h0M1.100 8.300h0" stroke="#ffd84d" stroke-width="1.300"/></g></g></g></g>`;
+      b.low.style.clipPath = 'inset(0 -9999px -9999px -9999px)';   // the thread comes out from under the box
+      b.spider = b.low.querySelector('.spider');
+    }
+    const shy = (b, p) => {                                 // climbs up when the mouse comes close, and comes back later
+      const o = b.low.getBoundingClientRect(); if (Math.abs(p[0] - o.left - b.spiderX) > 42 || p[1] < o.top - 8 || p[1] > o.top + b.len + 48) return;
+      b.spider.classList.add('shy'); b.spider.style.transform = `translateY(${-b.len - 14}px)`; clearTimeout(b.back);
+      b.back = setTimeout(() => { b.spider.classList.remove('shy'); b.spider.style.transform = ''; }, 3500);
+    };
+
     /* Grass along the top edge, in small tufts that can move one by one */
     function meadow(b, s, w) {
       const R = 20, n = Math.round((w - 16) / 13), f1 = v => v.toFixed(1), FL = ['#eda3b7', '#e6ecf2', '#b9a3e3', '#f0c25c'], SH = [['#f0a8bd', '#fff0f4'], ['#a9d3f2', '#f4fbff'], ['#f3c56b', '#fff6dd'], ['#c9b3ee', '#f8f3ff']];
@@ -70,6 +93,7 @@ window.villageEvents = function (host, root, patchDay) {
       const p = from || to, q = to; from = q; const push = Math.max(-1, Math.min(1, (q[0] - p[0]) / 14)) || .4;
       for (let i = all.length - 1; i >= 0; i--) if (!all[i].el.isConnected) { watch.unobserve(all[i].el); all.splice(i, 1); }
       all.forEach(b => {
+        if (b.spider) shy(b, q);
         const o = b.s.getBoundingClientRect(); if (Math.min(p[1], q[1]) > o.top + 34 || Math.max(p[1], q[1]) < o.top - 12) return;
         const a = Math.min(p[0], q[0]) - 10, z = Math.max(p[0], q[0]) + 10;
         b.hearts.forEach(c => {
@@ -102,6 +126,7 @@ window.villageEvents = function (host, root, patchDay) {
           const x = r.left - o.left + (left + right) / 4, y = r.top - o.top + (rise - base + (top + bottom) / 2) / 2, k = (bottom - top) / 2 * .98;
           const at = `transform="translate(${x.toFixed(1)} ${(y - k * .06).toFixed(1)}) scale(${k.toFixed(2)})"`;
           out += kind === 'love' ? `<path d="${LOVE}" ${at} fill="#ff6f8b"/>`
+            : kind === 'spook' ? `<g transform="translate(${x.toFixed(1)} ${(y + k * 1.02).toFixed(1)}) scale(${(k / 6.4).toFixed(3)})">${PUMPKIN[0]}</g>`
             : kind === 'easter' ? `<g ${at}><path d="M0 .8C-.700 .8 -.880 .3 -.820 -.150C-.740 -.800 -.360 -1.250 0 -1.250C.360 -1.250 .740 -.800 .820 -.150C.880 .3 .700 .8 0 .8Z" fill="#a9d3f2"/><path d="M-.780 -.200l.26 -.28l.26 .28l.26 -.28l.26 .28l.26 -.28l.26 .28" fill="none" stroke="#f4fbff" stroke-width=".17"/></g>`
             : `<g ${at}><path d="M0 -.620h0M.590 -.190h0M.360 .500h0M-.360 .500h0M-.590 -.190h0" stroke="#f4b6c6" stroke-width=".82" stroke-linecap="round"/><circle r=".34" fill="#ffd84d"/></g>`;
         } });
@@ -111,6 +136,8 @@ window.villageEvents = function (host, root, patchDay) {
     }
     return page;
   }
+
+  const PUMPKIN = ['<path d="M-.8 -12.200Q-1 -15 1.800 -15.600L2.600 -14.200Q1 -13.800 1.200 -12Z" fill="#56703f"/><ellipse cx="-4.200" cy="-6" rx="4.600" ry="5.900" fill="#b4571d"/><ellipse cx="4.200" cy="-6" rx="4.600" ry="5.900" fill="#b4571d"/><ellipse cy="-6.100" rx="5" ry="6.300" fill="#d9742c"/><path d="M-2.200 -11.600Q-4.600 -6 -2.200 -.6M2.200 -11.600Q4.600 -6 2.200 -.6" fill="none" stroke="#b4571d" stroke-width=".7"/><path class="flicker" d="M-4.600 -7.400L-1.600 -7L-3.300 -9.800ZM4.600 -7.400L1.600 -7L3.300 -9.800ZM-5 -4.600L-3 -3.700L-1.500 -4.700L0 -3.600L1.500 -4.700L3 -3.700L5 -4.600Q3.600 -1.300 0 -1.300Q-3.600 -1.300 -5 -4.600Z" fill="#ffd765"/>', '<path d="M-.8 -12.200Q-1 -15 1.800 -15.600L2.600 -14.200Q1 -13.800 1.200 -12Z" fill="#56703f"/><ellipse cx="-4.200" cy="-6" rx="4.600" ry="5.900" fill="#b4571d"/><ellipse cx="4.200" cy="-6" rx="4.600" ry="5.900" fill="#b4571d"/><ellipse cy="-6.100" rx="5" ry="6.300" fill="#d9742c"/><path d="M-2.200 -11.600Q-4.600 -6 -2.200 -.6M2.200 -11.600Q4.600 -6 2.200 -.6" fill="none" stroke="#b4571d" stroke-width=".7"/><path class="flicker" d="M-4.400 -9.200L-1.700 -7.700L-4.400 -6.700ZM4.400 -9.200L1.700 -7.700L4.400 -6.700ZM-4.600 -2.200Q0 -6.400 4.600 -2.200Q2.500 -3.300 1.200 -2.800L.6 -1.800L-.6 -1.800L-1.200 -2.800Q-2.500 -3.300 -4.600 -2.200Z" fill="#ffd765"/>'];
 
   /* Snow lying on the boxes and on the homepage title. It stays still until the mouse or a finger brushes it off,
      then it slowly builds up again. Nothing runs while nobody touches it, and nothing is saved or sent */
@@ -295,7 +322,8 @@ window.villageEvents = function (host, root, patchDay) {
     const year = now().getFullYear(), today = new Date(year, month, day), sunday = easterOf(year), away = n => new Date(year, sunday.getMonth(), sunday.getDate() + n);
     const easter = today >= Math.min(new Date(year, 2, 20), away(-10)) && today <= away(1);      // eggs until Easter Monday
     const spring = easter || (today >= new Date(year, 2, 20) && today <= new Date(year, 3, 10)); // petals, flowers and bunnies until at least April 10
-    const season = month === 11 || newYear || lateSnow || valentine || spring, patch = day === patchDay || day === patchDay + 1;
+    const halloween = month === 9 && day >= 20;
+    const season = halloween || month === 11 || newYear || lateSnow || valentine || spring, patch = day === patchDay || day === patchDay + 1;
     if (!season && !patch) return;
     if (patch) patchPages(day === patchDay);
 
@@ -304,7 +332,7 @@ window.villageEvents = function (host, root, patchDay) {
     try { saved = localStorage.getItem('snow'); } catch (e) {}
     let on = saved !== 'off';
     if (easter) host.classList.add('easter');
-    if (season) host.classList.add(spring ? 'spring' : valentine ? 'valentine' : newYear ? 'new-year' : christmas ? 'christmas' : 'plain-snow');
+    if (season) host.classList.add(halloween ? 'halloween' : spring ? 'spring' : valentine ? 'valentine' : newYear ? 'new-year' : christmas ? 'christmas' : 'plain-snow');
 
     const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
     if (newYear) { canvas.className = 'sky'; root.insertBefore(canvas, root.querySelector('svg')); }  // behind the houses
@@ -367,6 +395,77 @@ window.villageEvents = function (host, root, patchDay) {
       ctx.globalAlpha = 1;
     }
     const sparkle = (x, y, n) => { for (let i = 0; i < n; i++) { const a = rand(-2.9, -.25), v = rand(25, 85); bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: rand(1, 2.4), age: 0, color: [...PETAL, ...WING][Math.floor(Math.random() * 7)] }); } };
+
+    /* Halloween: bats, low fog, and a witch who flies past the moon now and then */
+    let bats = [], fogs = [], ghosts = [];
+    const witch = { next: 0, x: 0, way: 1 };
+    const bat = () => ({ x: rand(0, w), y: h * rand(.08, .5), v: rand(22, 48) * (Math.random() < .5 ? -1 : 1), size: rand(4, 8), p: rand(0, 6.28), a: rand(.5, 1.1), f: rand(8, 12) });
+    const WITCH = new Path2D('M-26 6L22 1L22 3L-26 8ZM-27 3L-40 1Q-44 7 -40 13L-27 10ZM-8 4Q-10 -8 -2 -13L4 -13Q8 -6 6 3ZM-6 -10Q-18 -8 -24 -1Q-14 -2 -8 3ZM4 -10L14 -1L12 1L2 -5ZM-3 4L5 3L12 10L16 10L16 12L10 12ZM1 -18a4.200 4.200 0 1 0 .1 0ZM-8 -17.500Q1 -21 11 -18.500L10.500 -17Q1 -18.500 -7.500 -16ZM-4 -18.500L-1 -28Q-3 -31 -8 -31Q-1 -35 3 -29L7 -19.500Z');
+    const BAT = new Path2D('M0 -2.500L-1.600 -5.200L-2.600 -2.600Q-6.500 -7.500 -15 -6Q-11.500 -3 -11.500 1.500Q-8.500 -.8 -6.300 3.200Q-3.300 1.200 0 5.500Q3.300 1.200 6.300 3.200Q8.500 -.8 11.500 1.500Q11.500 -3 15 -6Q6.500 -7.500 2.600 -2.600L1.600 -5.200Z');
+    const GHOST = new Path2D('M-7 10V-3C-7 -9 -4 -12 0 -12C4 -12 7 -9 7 -3V10L4.500 7.500L2.300 10L0 7.500L-2.300 10L-4.500 7.500Z');
+    function night(time, dt) {
+      const s = time / 1000, u = h / 268;
+      fogs.forEach(f => { f.x += f.v * dt; if (f.x < -f.r * 1.5) f.x = w + f.r; if (f.x > w + f.r * 1.5) f.x = -f.r;
+        ctx.save(); ctx.translate(f.x, f.y + Math.sin(s * .3 + f.p) * 5); ctx.scale(1.7, .3); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, f.r); g.addColorStop(0, 'rgba(176,196,214,.12)'); g.addColorStop(1, 'rgba(176,196,214,0)'); ctx.fillStyle = g; ctx.fillRect(-f.r, -f.r, f.r * 2, f.r * 2); ctx.restore(); });
+      witch.next -= dt;
+      if (witch.next < 0 && !witch.on) { witch.on = true; witch.way = Math.random() < .5 ? -1 : 1; witch.x = witch.way > 0 ? -60 * u : w + 60 * u; }
+      if (witch.on) { witch.x += witch.way * 78 * u * dt; const y = 62 * u + Math.sin(s * 1.4) * 7 * u; ctx.save(); ctx.translate(witch.x, y); ctx.scale(witch.way * u * .62, u * .62); ctx.rotate(Math.cos(s * 1.4) * .07); ctx.fillStyle = '#0b0a12'; ctx.shadowColor = 'rgba(150,130,190,.55)'; ctx.shadowBlur = 5; ctx.fill(WITCH); ctx.restore();
+        if (witch.x < -80 * u || witch.x > w + 80 * u) { witch.on = false; witch.next = rand(16, 32); } }
+      ctx.fillStyle = '#4a3f66';
+      bats.forEach((b, i) => { b.x += b.v * dt; const y = b.y + Math.sin(s * b.a + b.p) * 16 * u + Math.sin(s * b.a * 2.7) * 5 * u, k = b.size * u / 7;
+        if (b.x < -30 || b.x > w + 30) { const v = b.v < 0 ? 1 : -1; bats[i] = Object.assign(bat(), { x: v > 0 ? -25 : w + 25 }); bats[i].v = Math.abs(bats[i].v) * v; return; }
+        const f = Math.sin(s * b.f + b.p); ctx.save(); ctx.translate(b.x, y - f * 1.5 * k); ctx.rotate(Math.sign(b.v) * .12); ctx.scale(k * (1 - .12 * Math.abs(f)), k * (.62 + .5 * f)); ctx.fill(BAT); ctx.restore(); });
+      ghosts = ghosts.filter(g => { g.age += dt; if (g.age > 3.4) return false; const q = g.age / 3.4, y = g.y - (14 + 92 * q) * u, k = Math.min(1, g.age * 3) * u * 1.15;
+        ctx.save(); ctx.globalAlpha = .9 * Math.min(1, (1 - q) * 2); ctx.translate(g.x + Math.sin(g.age * 3.2) * 9 * u, y); ctx.rotate(Math.sin(g.age * 3.2 + 1) * .14); ctx.scale(k, k); ctx.fillStyle = '#eef4fa'; ctx.fill(GHOST); ctx.fillStyle = '#1c2436'; [-2.6, 2.6].forEach(x => { ctx.beginPath(); ctx.ellipse(x, -4, 1.2, 1.7, 0, 0, 6.283); ctx.fill(); }); ctx.beginPath(); ctx.ellipse(0, .4, 1.6, 2.3, 0, 0, 6.283); ctx.fill(); ctx.restore(); return true; });
+      bits = bits.filter(p => { p.age += dt; if (p.age > 1.7) return false; p.vy += 110 * dt; p.x += p.vx * dt; p.y += p.vy * dt; const k = p.r;
+        ctx.save(); ctx.globalAlpha = Math.min(1, (1.7 - p.age) * 2); ctx.translate(p.x, p.y); ctx.rotate(p.age * p.spin); ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(0, 0, k, 0, 6.283); ctx.fill(); ctx.beginPath(); [1, -1].forEach(q => { ctx.moveTo(q * k * .8, 0); ctx.lineTo(q * k * 2.1, -k * .9); ctx.lineTo(q * k * 2.1, k * .9); }); ctx.fill(); ctx.restore(); return true; });
+      ctx.globalAlpha = 1;
+    }
+    if (halloween) {
+      const NS = 'http://www.w3.org/2000/svg', svg = root.querySelector('svg'), add = html => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'spooky'); g.innerHTML = html; svg.appendChild(g); return g; }, f1 = n => n.toFixed(1), half = host.clientWidth / host.clientHeight * 134;
+      const tomb = (x, a, b, tilt) => `<g transform="translate(${x} 251.500) rotate(${tilt})"><path d="M-16 0V-22Q-16 -35 0 -35Q16 -35 16 -22V0Z" fill="#4c5c6e"/><path d="M-13.500 0V-22Q-13.500 -32.500 0 -32.500Q13.500 -32.500 13.500 -22V0" fill="none" stroke="#6d8095" stroke-width="1"/><g fill="#101a26" font-family="Inter,sans-serif" font-weight="800" text-anchor="middle"><text y="-21" font-size="7">${a}</text><text y="-11.500" font-size="7.400">${b}</text></g><path d="M-19 .5q3 -4 6 0q3 -5 6 0q4 -4 7 0q3 -5 6 0q3 -4 6 0q3 -3 6 0Z" fill="#2c4a3c"/></g>`;
+      const tree = (x, k) => `<g transform="translate(${x} 251) scale(${k} 1)" fill="none" stroke="#120f18" stroke-linecap="round"><path d="M0 0Q-2 -22 1 -44" stroke-width="5"/><path d="M0 -26Q-8 -36 -20 -40M-10 -36Q-14 -46 -12 -54M1 -40Q-4 -54 -8 -64M1 -42Q8 -54 20 -58M10 -53Q12 -62 10 -70M0 -20Q8 -28 18 -30" stroke-width="2.200"/><path d="M-20 -40l-6 1M-20 -40l-5 -6M20 -58l7 0M20 -58l4 -6M18 -30l6 3M-8 -64l-4 -5" stroke-width="1.200"/></g>`;
+      add(`<circle cx="586" cy="62" r="60" fill="url(#hmoon)"/><circle cx="586" cy="62" r="23" fill="#f0893a" opacity=".5"/><defs><radialGradient id="hmoon"><stop offset="0" stop-color="#ff9a3d" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a3d" stop-opacity="0"/></radialGradient></defs>` + tree(-155, 1) + tree(681, -.9) + tree(849, 1)
+        + `<g><ellipse cx="697" cy="195.500" rx="5" ry="6.500" fill="#3a2f3d"/><path d="M693 191l-.5 -4l3 2.200h3l3 -2.200l-.5 4Z" fill="#3a2f3d"/><path class="flicker" d="M695 193.500h0M699 193.500h0" stroke="#ffd84d" stroke-width="2.600" stroke-linecap="round"/></g>`
+        + tomb(236, 'RIP', 'IE 11', -3) + tomb(446, 'RIP', 'WIN 10', 2) + tomb(662, 'RIP', 'SKYPE', -2));
+      // little skulls hanging on the strings of lights, one per roof and a few along the castle wall
+      const strings = [...root.querySelector('.lights path').getAttribute('d').matchAll(/M([-\d.]+) ([-\d.]+)Q([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+)/g)].map(m => m.slice(1).map(Number));
+      const skull = (x, y, k, i) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(${k})"><circle cy="3.200" r="8.500" fill="url(#hbone)"/><path d="M0 -.8V.4" stroke="#0a131e" stroke-width=".7"/><g class="flicker" style="animation-delay:-${f1(i * .7 % 2.6)}s"><path d="M-3.300 3C-3.300 .8 -1.900 0 0 0C1.900 0 3.300 .8 3.300 3C3.300 4.300 2.700 4.900 2 5.200V6.800H-2V5.200C-2.700 4.900 -3.300 4.300 -3.300 3Z" fill="#f3f0df"/><path d="M-1.350 3.100h0M1.350 3.100h0" stroke="#1a1420" stroke-width="1.750" stroke-linecap="round"/><path d="M0 4.300L-.45 5h.9ZM-.75 5.700V6.800M.75 5.700V6.800M0 5.700V6.800" stroke="#1a1420" stroke-width=".35" fill="#1a1420"/></g></g>`;
+      add('<defs><radialGradient id="hbone"><stop offset="0" stop-color="#fff3c4" stop-opacity=".5"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient></defs>' + strings.map(([x0, y0, cx, cy, x1, y1], i) => {
+        const starts = k => !strings[k] || !strings[k - 1] || strings[k][0] !== strings[k - 1][4] || strings[k][1] !== strings[k - 1][5], pair = starts(i) ? !starts(i + 1) && starts(i + 2) : starts(i + 1) && starts(i - 1) && !starts(i);
+        if (pair) return starts(i) ? skull(x1, y1, 1, i) : '';   // small roofs: in the middle, between the two windows
+        return skull((x0 + 2 * cx + x1) / 4, (y0 + 2 * cy + y1) / 4, x1 - x0 > 30 ? 1.15 : .95, i); }).join(''));
+      root.querySelector('.lights').after(svg.lastElementChild);   // in front of the windows
+      const spots = [116, 310, 370, 500, 566, 612, 20, -12, -110, 745, 808].filter(x => Math.abs(x - 340) < half - 8), yard = add(''), P = spots.map((x, i) => ({ x, k: [1.15, 1.3, 1, .95, 1.2][i % 5] }));
+      yard.innerHTML = P.map(({ x, k }, i) => `<g transform="translate(${x} 252)"><circle cy="-7" r="${f1(30 * k)}" fill="url(#hmoon)" opacity=".85"/><ellipse cy="1" rx="${f1(24 * k)}" ry="3.500" fill="url(#hmoon)"/><g><g transform="scale(${k})">${PUMPKIN[i % 2]}</g></g></g>`).join('');
+      P.forEach((p, i) => { p.g = yard.querySelectorAll(':scope>g>g')[i]; });
+      // two skeletons: one still waiting for his update, one climbing out of the ground to say hello
+      const head = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="skull"><path d="M-3.300 3C-3.300 .8 -1.900 0 0 0C1.900 0 3.300 .8 3.300 3C3.300 4.300 2.700 4.900 2 5.200V6.800H-2V5.200C-2.700 4.900 -3.300 4.300 -3.300 3Z" fill="#ebe8d8" stroke="none"/><path d="M-1.350 3.100h0M1.350 3.100h0" stroke="#1a1420" stroke-width="1.750"/><path d="M0 4.200L-.45 4.950h.9ZM-.75 5.700V6.800M.75 5.700V6.800M0 5.700V6.800" stroke="#1a1420" stroke-width=".35" fill="#1a1420"/></g></g>`;
+      const ribs = 'M-4.700 -8.300Q0 -6.300 4 -8.800M-5.200 -11Q0 -8.900 4.500 -11.400M-4.800 -13.700Q0 -11.700 4.300 -14';
+      const crew = add(`<style>.hello{transform-origin:3.500px -12px;animation:hello 1.500s ease-in-out infinite alternate}@keyframes hello{from{transform:rotate(-14deg)}to{transform:rotate(20deg)}}@media (prefers-reduced-motion:reduce){.hello{animation:none}}</style>
+        <g fill="none" stroke="#dcd9c8" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(423 251)"><ellipse cx="-27" cy="-6" rx="19" ry="13" fill="url(#hscreen)" stroke="none"/><path d="M-39 -1L-37.500 -13.500H-20.500L-19 -1Z" fill="#26313d" stroke="#5d6f82" stroke-width="1"/><path d="M-36.900 -2.500L-35.800 -12H-22.200L-21.100 -2.500Z" fill="#2f7fd0" stroke="none"/><text class="wait" x="-29" y="-4.700" fill="#fff" stroke="none" font-family="Inter,sans-serif" font-weight="800" font-size="6.600" text-anchor="middle">99%</text><path d="M-41 .2H-17" stroke="#8496a8" stroke-width="1.800"/>
+        <path d="M1 -2.500L-8.500 -3.300L-14.500 -1L-15 -3.800" stroke-width="1.700" stroke="#b9b6a6"/><path d="M0 -4Q2.400 -10 .3 -16.500" stroke-width="1.700"/><path d="${ribs}" stroke-width="1.200"/><path d="M-3.600 -3.300Q0 -.6 3.600 -3.300Q0 -5.500 -3.600 -3.300Z" fill="#dcd9c8" stroke-width=".8"/><path d="M-1 -3L-8 -9.500L-11.500 -.6L-14.800 -.7" stroke-width="1.700"/><path d="M-3.500 -14.500L-7 -11.500L-3.800 -17.200" stroke-width="1.500"/><path d="M3.500 -14.500L5.300 -8L1.500 -3.800" stroke-width="1.500"/>${head(-1.300, -26.500, 1.45)}</g>
+        <g transform="translate(276 252)"><path d="M0 0L0 -16" stroke-width="1.700"/><path d="${ribs}" transform="translate(0 1.500)" stroke-width="1.200"/><path d="M-3.700 -12.500L-9.500 -8.500L-12 -1.500M-12 -1.500l-2 .8M-12 -1.500l-.5 1.500M-12 -1.500l1.500 1" stroke-width="1.400"/><g class="hello"><path d="M3.700 -12.500L9 -15L11 -23M11 -23l-2.200 -2.600M11 -23l.1 -3.600M11 -23l2.300 -2.500" stroke-width="1.400"/></g>${head(0, -25.500, 1.45)}<path d="M-17 1Q-13 -4 -8 -2Q-4 -5 1 -2.500Q6 -5 9 -2Q14 -3.500 17 1Z" fill="#1d2029" stroke="none"/><path d="M-11 -.8h0M-4 -1.300h0M5 -1h0M11 -.6h0" stroke="#4a4f5c" stroke-width="1.800"/></g></g><defs><radialGradient id="hscreen"><stop offset="0" stop-color="#59a8f5" stop-opacity=".45"/><stop offset="1" stop-color="#59a8f5" stop-opacity="0"/></radialGradient></defs>`);
+      root.querySelector('.lights').after(crew);
+      const skulls = crew.querySelectorAll('.skull'), screen = crew.querySelector('.wait'); let restart = 0;
+      const rattle = (x, up) => {                           // click one: his head jumps off, and the update starts again
+        const i = Math.abs(x - 415) < 16 ? 0 : Math.abs(x - 276) < 13 ? 1 : -1; if (i < 0 || up < 8 || up > 48) return false;
+        skulls[i].animate([[0, 0], [-7, 180], [-9, 300], [0, 360], [-1.5, 360], [0, 360]].map(([y, a]) => ({ transform: `translateY(${y}px) rotate(${a}deg)` })), { duration: 1000, easing: 'ease-in-out' });
+        if (i === 0) { clearInterval(restart); let n = 0; screen.textContent = '0%'; restart = setInterval(() => { n = Math.min(99, n + Math.ceil(rand(1, 9))); screen.textContent = n + '%'; if (n === 99) clearInterval(restart); }, 350); }
+        return true; };
+      const SWEET = ['#ff8a3d', '#a77bea', '#7fd68a', '#ffd84d', '#ff6f8b'];
+      host.pickEgg = (x, up, s) => {                        // trick or treat!
+        if (!host.classList.contains('is-snowed')) return false;
+        if (rattle(x, up)) return true;
+        const p = P.filter(p => Math.abs(p.x - x) < Math.max(10 * p.k, 18 / s) && up > 8 && up < 42).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0]; if (!p) return false;
+        const px = w / 2 + (p.x - 340) * s, py = h - 28 * s; p.n = (p.n ?? Math.floor(rand(0, 2))) + 1;
+        p.g.animate([0, 1, -.8, .6, -.4, .2, 0].map(v => ({ transform: `translateY(${-4 * Math.abs(v)}px) rotate(${v * 13}deg)` })), 700);
+        if (p.n % 2) for (let i = 0; i < 12; i++) { const a = rand(-2.5, -.64), v = rand(60, 125) * Math.max(.7, s); bits.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: rand(1.7, 2.9) * Math.max(.8, s), age: 0, spin: rand(-6, 6), color: SWEET[i % 5] }); }
+        else ghosts.push({ x: px, y: py, age: 0 });
+        return true;
+      };
+    }
 
     /* Spring garden: grass, flowers, cherry trees, and five Easter eggs hidden in a new place on every visit */
     if (spring) {
@@ -474,7 +573,8 @@ window.villageEvents = function (host, root, patchDay) {
       w = host.clientWidth; h = host.clientHeight * (newYear ? 1.6 : 1);
       canvas.width = w * ratio; canvas.height = h * ratio; ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       if (!season) return;
-      if (spring) {
+      if (halloween) { bats = Array.from({ length: w < 700 ? 4 : 8 }, bat); fogs = Array.from({ length: 6 }, (_, i) => ({ x: w * i / 5, y: h * rand(.86, .95), r: h * rand(.5, .85), v: rand(3, 8) * (i % 2 ? 1 : -1), p: rand(0, 6) })); witch.next = witch.next || 5; }
+      else if (spring) {
         petals = Array.from({ length: Math.max(12, Math.min(46, Math.round(w * h / 9000))) }, () => petal(true));
         flies = WING.slice(0, w < 700 ? 2 : 4).map((color, i, all) => ({ color, x: w * (i + .5) / all.length + rand(-30, 30), y: h * rand(.62, .8), w: rand(30, 80), a: rand(.18, .34), b: rand(.7, 1.3), p: rand(0, 6) }));
       } else if (valentine) hearts = Array.from({ length: Math.max(9, Math.min(34, Math.round(w * h / 13000))) }, () => heart(true));
@@ -483,12 +583,12 @@ window.villageEvents = function (host, root, patchDay) {
     function frame(time) {
       const dt = Math.min(.05, (time - prev) / 1000 || 0); prev = time;
       ctx.clearRect(0, 0, w, h);
-      (spring ? springAir : valentine ? lovely : newYear ? fireworks : snowfall)(time, dt);
+      (halloween ? night : spring ? springAir : valentine ? lovely : newYear ? fireworks : snowfall)(time, dt);
       raf = requestAnimationFrame(frame);
     }
 
-    const event = !season ? 'Patch Tuesday' : easter ? 'Easter' : spring ? 'spring' : valentine ? 'Valentine' : newYear ? 'New Year' : 'winter';
-    const rays = !season ? ['<path d="M4.500 19.500L12.500 11.500M10.200 8.200L15.800 13.800M8.800 9.600L13.400 4.400Q15.500 3 17.600 4.300L16.200 6.500L18.900 9.200L14.400 15.200Z"/>'] : easter ? ['<path d="M12 3C8.600 3 5.800 8.800 5.800 13.600A6.200 6.900 0 0 0 18.200 13.600C18.200 8.800 15.400 3 12 3ZM6.200 11.500l2 1.900l1.900 -1.900l1.900 1.900l1.900 -1.900l1.900 1.900l2 -1.900"/>'] : spring ? [0, 72, 144, 216, 288].map(a => `<path d="M12 10C8.800 7.500 9.500 3 12 3C14.500 3 15.200 7.500 12 10Z" transform="rotate(${a} 12 12)"/>`) : valentine ? [`<path d="${LOVE}" transform="translate(12 12) scale(8)" vector-effect="non-scaling-stroke"/>`] : newYear
+    const event = !season ? 'Patch Tuesday' : halloween ? 'Halloween' : easter ? 'Easter' : spring ? 'spring' : valentine ? 'Valentine' : newYear ? 'New Year' : 'winter';
+    const rays = !season ? ['<path d="M4.500 19.500L12.500 11.500M10.200 8.200L15.800 13.800M8.800 9.600L13.400 4.400Q15.500 3 17.600 4.300L16.200 6.500L18.900 9.200L14.400 15.200Z"/>'] : halloween ? ['<path d="M12 7.500C9 5.500 3.500 7 3.500 13.500C3.500 19.500 9 21.500 12 19.800C15 21.500 20.500 19.500 20.500 13.500C20.500 7 15 5.500 12 7.500ZM12 7.500Q11.500 4.500 14 3.500M8 11.500l1.800 1.600h-3ZM16 11.500l1.200 1.600h-3ZM8 15.500l1.600 1.200l1.200 -1.200l1.200 1.200l1.200 -1.200l1.200 1.200l1.600 -1.200"/>'] : easter ? ['<path d="M12 3C8.600 3 5.800 8.800 5.800 13.600A6.200 6.900 0 0 0 18.200 13.600C18.200 8.800 15.400 3 12 3ZM6.200 11.500l2 1.900l1.900 -1.900l1.900 1.900l1.900 -1.900l1.900 1.900l2 -1.900"/>'] : spring ? [0, 72, 144, 216, 288].map(a => `<path d="M12 10C8.800 7.500 9.500 3 12 3C14.500 3 15.200 7.500 12 10Z" transform="rotate(${a} 12 12)"/>`) : valentine ? [`<path d="${LOVE}" transform="translate(12 12) scale(8)" vector-effect="non-scaling-stroke"/>`] : newYear
       ? [0, 45, 90, 135, 180, 225, 270, 315].map((a, i) => `<path d="M12 8.500V${i % 2 ? 5.5 : 4}M12 ${i % 2 ? 3 : 1.6}h.01" transform="rotate(${a} 12 12)"/>`)
       : [0, 60, 120, 180, 240, 300].map(a => `<path d="M12 12V2.500M12 5.800L9.600 3.700M12 5.800L14.400 3.700M12 9L9.900 7.200M12 9L14.100 7.200" transform="rotate(${a} 12 12)"/>`);
     const button = document.createElement('button');
@@ -498,7 +598,7 @@ window.villageEvents = function (host, root, patchDay) {
     button.setAttribute('aria-label', `${event[0].toUpperCase()}${event.slice(1)} decorations`);
     document.body.appendChild(button);
 
-    const page = !season ? document.documentElement : spring ? garlands(easter ? 'easter' : 'spring') : valentine ? garlands('love') : snowDrifts();
+    const page = !season ? document.documentElement : halloween ? garlands('spook') : spring ? garlands(easter ? 'easter' : 'spring') : valentine ? garlands('love') : snowDrifts();
     function update() {
       page.classList.toggle('snowed-in', on && season);
       if (patch) {
