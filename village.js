@@ -74,7 +74,7 @@
 <ellipse id="mpool" rx="32" ry="4.5" fill="url(#pool)"/><ellipse id="kpool" rx="26" ry="4" fill="url(#pool)"/>
 <g id="cat" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#070b11"><path id="cl0" stroke-width="3.6"/><path id="cl1" stroke-width="3.6"/></g><g stroke="#10161f"><path id="ctail" stroke-width="2.2"/><path id="cbody" stroke-width="9.4"/><path id="cneck" stroke-width="7.6"/><path id="cl2" stroke-width="3.6"/><path id="cl3" stroke-width="3.6"/></g><g fill="#10161f"><circle id="chaunch"/><path id="cears" stroke="#10161f" stroke-width=".8"/><ellipse id="chead" rx="5.9" ry="5.1"/><ellipse id="cmuz" rx="2.1" ry="1.7"/></g><g fill="#ffe066"><ellipse id="ce0"/><ellipse id="ce1"/></g><g id="chat"><g class="party"><path d="M-3.300 0L.6 -9.500L3.300 .4Q0 1.600 -3.300 0Z" fill="#c9566a"/><path d="M-1.900 -3.300L2.300 -2.600" stroke="#ffd84d" stroke-width="1.200"/><circle cx=".6" cy="-9.700" r="1.400" fill="#ffd84d"/></g><g class="santa"><path d="M-3.900 .4C-4.200 -3.600 -4.700 -5 -7.400 -3C-6.800 -7.600 -3.400 -9 -.6 -8.200C2.200 -7.400 3.800 -4 3.900 .4Z" fill="#b63f4c"/><path d="M-3.900 .3Q0 -1.700 3.900 .3" stroke="#dfe9f2" stroke-width="2.600"/><circle cx="-7.500" cy="-2.300" r="1.700" fill="#eef4f9"/></g></g></g>
 <g id="yarn" opacity="0"><path id="ythread" fill="none" stroke="#c9607a" stroke-width=".9" stroke-linecap="round"/><g id="yball"><circle r="5.2" fill="#c9607a"/><path d="M-4.600 -1.800Q0 -4.600 4.300 -2.700M-5 .8Q0 -2 5 -.2M-4.200 3Q0 .6 4.700 2.200M-2.400 -4.500Q-3.800 0 -1.400 4.900M1.200 -5Q-.4 0 2 4.700" fill="none" stroke="#e79aac" stroke-width=".8" stroke-linecap="round"/></g></g>
-<g id="knight"><g fill="#4b6786"><rect class="kl" x="-4" y="-16" width="4.5" height="16" rx="2"/><rect class="kl" x="1" y="-16" width="4.5" height="16" rx="2"/></g><path id="cape" fill="#8c3d48"/><rect x="-5" y="-34" width="11" height="21" rx="4" fill="#6885a3"/><rect x="-5" y="-20" width="11" height="2.500" fill="#6b4a2c"/><path d="M-6 -35V-41Q-5 -48 1 -48Q7 -48 8 -41V-35Q1 -31 -6 -35Z" fill="#8ba7c2"/><rect x="1" y="-42" width="7" height="2.200" rx="1" fill="#142130"/><path class="plume" d="M1 -47Q-2 -56 -10 -53Q-4 -50 -3 -45Z" fill="#a84a55"/><g class="santa"><g transform="translate(1 -44.5) scale(1.85)"><path d="M-3.900 .4C-4.200 -3.600 -4.700 -5 -7.400 -3C-6.800 -7.600 -3.400 -9 -.6 -8.200C2.200 -7.400 3.800 -4 3.900 .4Z" fill="#b63f4c"/><path d="M-3.900 .3Q0 -1.700 3.900 .3" fill="none" stroke="#dfe9f2" stroke-width="2.600" stroke-linecap="round"/><circle cx="-7.500" cy="-2.300" r="1.700" fill="#eef4f9"/></g></g><rect x="2" y="-29" width="12" height="3.500" rx="1.700" fill="#8ba7c2"/><g id="klamp"><circle cx="14" cy="-19" r="17" fill="url(#glow)" opacity=".75"/><path d="M14 -28V-24" stroke="#4b637c" stroke-width="1"/><rect x="11.500" y="-24" width="5" height="8" rx="2" fill="#ffd97a"/></g></g>
+<g id="knight"><g fill="#4b6786"><rect class="kl" x="-4" y="-16" width="4.5" height="16" rx="2"/><rect class="kl" x="1" y="-16" width="4.5" height="16" rx="2"/></g><path id="cape" fill="#8c3d48"/><g id="kbody"><rect x="-5" y="-34" width="11" height="21" rx="4" fill="#6885a3"/><rect x="-5" y="-20" width="11" height="2.500" fill="#6b4a2c"/></g><g id="khead"><path d="M-6 -35V-41Q-5 -48 1 -48Q7 -48 8 -41V-35Q1 -31 -6 -35Z" fill="#8ba7c2"/><rect id="kvisor" y="-42" height="2.200" rx="1" fill="#142130"/></g><path id="kplume" class="plume" fill="#a84a55"/><g class="santa"><g id="khat"><path id="khatd" fill="#b63f4c"/><path d="M-3.900 .3Q0 -1.700 3.900 .3" fill="none" stroke="#dfe9f2" stroke-width="2.600" stroke-linecap="round"/><circle id="kpom" r="1.700" fill="#eef4f9"/></g></g><rect id="karm" y="-29" height="3.500" rx="1.700" fill="#8ba7c2"/><g id="klamp"><circle cx="14" cy="-19" r="17" fill="url(#glow)" opacity=".75"/><path d="M14 -28V-24" stroke="#4b637c" stroke-width="1"/><rect x="11.500" y="-24" width="5" height="8" rx="2" fill="#ffd97a"/></g></g>
 <svg x="126" y="190" width="70" height="70" viewBox="-80 10 460 460" overflow="visible"><ellipse cx="200" cy="449" rx="128" ry="9" fill="#050a10" opacity=".55"/>
 <g fill="#4a5f76"><rect x="319" y="140" width="11" height="308" rx="5.500"/></g><rect x="313" y="122" width="23" height="23" rx="6" fill="#d9b843"/>
 <g fill="#101d30"><rect x="140" y="426" width="50" height="22" rx="10"/><rect x="210" y="426" width="50" height="22" rx="10"/></g>
@@ -122,7 +122,6 @@ const path=(p,t,tu=.35)=>{let i=1;while(i<p.length-1&&t>=p[i][0])i++;const dir=n
   return{x,d:d*Math.cos(Math.PI*u),m:0,turn:Math.sin(Math.PI*u),sit:Math.max(0,Math.min(1,q/1.1,(D-(back?tu:0)-q)/1.1))}}
  const g=q<r?q*q/(2*r):q>D-r?D-r-(D-q)**2/(2*r):q-r/2;
  return{x:x+(y-x)*g/(D-r),d,m:Math.min(1,q/r,(D-q)/r),turn:0,sit:0}};
-const legs=(q,y,x,a,t,p)=>root.querySelectorAll(q).forEach((e,i)=>put(e,'transform',`rotate(${(a*S(t*T/p+(i%2)*Math.PI)).toFixed(1)} ${x[i]} ${y})`));
 // every idle motion repeats within 96 s, so the scene can loop cleanly
 const CV=16,CT_=.8,DU=.62; // cat speed, step time, share of a step with the paw on the ground
 const RV=115,RS=34; // running speed, length of one bound
@@ -165,6 +164,19 @@ function drawCat(c,t){
  const rn=(a,b)=>a+(b-a)*r; // running: tail streams out behind
  put($('ctail'),'d',`M${n(X(mix(-11.4,-8.6)))} ${n(mix(-12.4,-3)+bob)}C${n(X(rn(mix(-16.5,-13),-16)))} ${n(rn(mix(-12,-1),-15+bob))} ${n(X(rn(mix(-15.5+sw,-17),-20)))} ${n(rn(mix(-20,-.8),-17+wv))} ${n(X(rn(mix(-18.5+1.8*sw,-19),-25)))} ${n(rn(mix(-24.5,-3.4-2.2*tw),-16-2*wv))}`);
  put($('cat'),'transform',`translate(${n(c.x)} ${n(252-(c.y||0))})`)}
+// the knight turns like the cat: each shape has a side view and a front view, and d (1 right, 0 front, -1 left) blends them
+const blend=(d,side,front)=>{const k=d<0?-1:1,w=Math.abs(d);return side.map((p,i)=>`${(k*(p[0]*w+front[i][0]*(1-w))).toFixed(2)} ${(p[1]*w+front[i][1]*(1-w)).toFixed(2)}`)};
+function turnKnight(d,cf){
+ const f=Math.sqrt(Math.max(0,1-d*d)),n=v=>v.toFixed(2);
+ put($('kbody'),'transform',`translate(${n(.5*d-.5)} 0)`);put($('khead'),'transform',`translate(${n(d-1)} 0)`);
+ const vw=7+2*f;put($('kvisor'),'width',n(vw));put($('kvisor'),'x',n(1+3.5*d-vw/2));
+ const a=Math.max(3.5,12*Math.abs(d));put($('karm'),'width',n(a));put($('karm'),'x',n(8*d-a/2));put($('karm'),'y',n(-29+1.5*f));
+ let p=blend(d,[[-3,-34],[-12+cf,-24],[-12+cf,-10],[-5,-9],[3,-14],[0,-24],[-3,-34]],[[-5,-34],[-9.5,-22],[-9,-9],[0,-7.5],[9,-9],[9.5,-22],[5,-34]]);
+ put($('cape'),'d',`M${p[0]}Q${p[1]} ${p[2]}Q${p[3]} ${p[4]}Q${p[5]} ${p[6]}Z`);
+ p=blend(d,[[1,-47],[-2,-56],[-10,-53],[-4,-50],[-3,-45]],[[3,-47],[3.5,-53],[0,-56],[-3.5,-53],[-3,-47]]);put($('kplume'),'d',`M${p[0]}Q${p[1]} ${p[2]}Q${p[3]} ${p[4]}Z`);
+ p=blend(d,[[-3.9,.4],[-4.2,-3.6],[-4.7,-5],[-7.4,-3],[-6.8,-7.6],[-3.4,-9],[-.6,-8.2],[2.2,-7.4],[3.8,-4],[3.9,.4],[-7.5,-2.3]],[[-3.9,.4],[-4.1,-2.4],[-4,-4.4],[-3.3,-5.9],[-2.6,-7.4],[-1.5,-8.5],[0,-8.5],[2.2,-8.5],[3.8,-4.6],[3.9,.4],[0,-9]]);
+ put($('khat'),'transform',`translate(${n(d)} -44.5) scale(1.85)`);put($('khatd'),'d',`M${p[0]}C${p[1]} ${p[2]} ${p[3]}C${p[4]} ${p[5]} ${p[6]}C${p[7]} ${p[8]} ${p[9]}Z`);
+ put($('kpom'),'transform',`translate(${p[10]})`)}
 function draw(t,dt){
  for(const w of W){w.l+=Math.max(-dt/.7,Math.min(dt/.7,w.on-w.l));w.u+=Math.max(-dt/.9,Math.min(dt/.9,w.up*w.h-w.u));
   put(w.lit,'opacity',w.l.toFixed(3));const e=w.u*w.u*(3-2*w.u);put(w.who,'transform',`translate(0 ${(22*(1-e)).toFixed(2)})`)}
@@ -176,14 +188,15 @@ function draw(t,dt){
  const b=t%6,k=b>4&&b<4.24?.12:1;put($('eyes'),'transform',`translate(0 ${141.5*(1-k)}) scale(1 ${k})`);
  const kt=live?t:(t+2)%96,kk=KT.find(k=>kt>=k[0][0]&&kt<=k[k.length-1][0]);put($('knight'),'opacity',0);put($('kpool'),'opacity',0);
  for(const d in DOORS)put($('d'+d),'opacity',0);
- if(kk){const kn=path(kk,kt),e=kk.length-1,s0=kt-kk[0][0],s1=kk[e][0]-kt,A=DOORS[kk[0][1]],B=DOORS[kk[e][1]];let z=1,o=1;
+ if(kk){const kn=path(kk,kt,.8),e=kk.length-1,s0=kt-kk[0][0],s1=kk[e][0]-kt,A=DOORS[kk[0][1]],B=DOORS[kk[e][1]];let z=1,o=1;
   if(A&&s0<1){z=A+(1-A)*s0;o=Math.min(1,s0/.35)}if(B&&s1<1){z=B+(1-B)*s1;o=Math.min(1,s1/.35)}
   if(A)put($('d'+kk[0][1]),'opacity',Math.max(0,Math.min(1,(1.8-s0)/.8)).toFixed(3));
   if(B&&s1<1.8)put($('d'+kk[e][1]),'opacity',Math.min(1,(1.8-s1)/.8,s1/.5).toFixed(3));
-  put($('knight'),'opacity',o.toFixed(3));put($('knight'),'transform',`translate(${kn.x.toFixed(2)} ${(249+3*Math.min(1,(z-.5)*2)-kn.m*(.5-.5*Math.cos(t*T/.4))).toFixed(1)}) scale(${(kn.d*z).toFixed(3)} ${z.toFixed(3)})`);legs('.kl',-16,[-2,3],20*kn.m,t,.8);
-  const sw=(1.5+5*kn.m)*S(t*T/1.6);put($('klamp'),'transform',`rotate(${sw.toFixed(2)} 14 -28)`);
+  put($('knight'),'opacity',o.toFixed(3));put($('knight'),'transform',`translate(${kn.x.toFixed(2)} ${(249+3*Math.min(1,(z-.5)*2)-kn.m*(.5-.5*Math.cos(t*T/.4))).toFixed(1)}) scale(${z.toFixed(3)})`);
+  root.querySelectorAll('.kl').forEach((e,i)=>put(e,'transform',`translate(${(.75*kn.d-.75).toFixed(2)} 0) rotate(${((20*kn.m+7*kn.turn)*S(t*T/.8+i*Math.PI)).toFixed(1)} ${[-2,3][i]} -16)`));
+  const sw=(1.5+5*kn.m)*S(t*T/1.6);put($('klamp'),'transform',`translate(${(14*kn.d-14).toFixed(2)} ${(1.5*kn.turn).toFixed(2)}) rotate(${(sw*kn.d).toFixed(2)} 14 -28)`);
   put($('kpool'),'transform',`translate(${(kn.x+kn.d*z*(14-.45*sw)).toFixed(2)} 255) scale(${z.toFixed(3)})`);put($('kpool'),'opacity',(o*(.9+.1*S(t*T/.9))).toFixed(3));
-  const cf=kn.m*1.5*S(t*T/.8)+(1-kn.m)*(2.5+.4*S(t*T/3));put($('cape'),'d',`M-3 -34Q${-12+cf} -24 ${-12+cf} -10Q-5 -9 3 -14Z`)}
+  const cf=kn.m*1.5*S(t*T/.8)+(1-kn.m)*(2.5+.4*S(t*T/3));turnKnight(kn.d,cf)}
  const ct=live?t:t%96,cc=CT.find(k=>ct>=k[0][0]&&ct<=k[k.length-1][0]),c=play?play.cat:flee?running(t):cc?path(cc,ct,1):null;put($('cat'),'opacity',+!!c);if(c)drawCat(c,t);
  put($('yarn'),'opacity',play?play.o.toFixed(2):0);
  if(play){const b=play.ball,h=Math.min(1,b.y/30),k=b.way;put($('yarn'),'transform',`translate(${b.x.toFixed(2)} ${(247.6-b.y).toFixed(2)})`);put($('yball'),'transform',`rotate(${b.turn.toFixed(1)})`);
