@@ -454,7 +454,7 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
   function quick(nav){
     const form=nav.querySelector('.quick');if(!form)return;
     const input=form.querySelector('input'),moon=form.querySelector('.moon'),found=form.querySelector('.found');let asked=false;
-    const load=()=>{if(asked||window.quickSearch){if(!asked){asked=true;window.quickSearch(input,found)}return}asked=true;const s=document.createElement('script');s.src='/scripts/search.js?v=2';s.onload=()=>window.quickSearch(input,found);s.onerror=()=>{asked=false;s.remove()};document.body.appendChild(s)};
+    const load=()=>{if(asked||window.quickSearch){if(!asked){asked=true;window.quickSearch(input,found)}return}asked=true;const s=document.createElement('script');s.src='/scripts/search.js?v=3';s.onload=()=>window.quickSearch(input,found);s.onerror=()=>{asked=false;s.remove()};document.body.appendChild(s)};
     const open=on=>{form.classList.toggle('open',on);if(on){load();input.focus()}else{input.value='';found.innerHTML='';found.hidden=true;input.blur()}};
     moon.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const page=document.getElementById('search-input');if(page){page.focus();page.select();return}open(!form.classList.contains('open'))});
     form.addEventListener('submit',e=>{e.preventDefault();const all=found.querySelector('.all');if(all)all.click()});

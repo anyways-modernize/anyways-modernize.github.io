@@ -391,7 +391,7 @@ jobs:
               {date_label}
               <h3><a class="post-title-link" href="{p["href"]}">{p["title"]}</a></h3>
               <p>{p["desc"]}</p>
-              <a class="read-more" href="{p["href"]}">Read the scroll →</a>
+              <a class="read-more" href="{p["href"]}"><span class="scroll"></span>Open the scroll</a>
             </div>'''
           scrolls_page = f'''<!DOCTYPE html>
           <html lang="en">
@@ -436,7 +436,7 @@ jobs:
                 {date_label}
                 <h3><a class="post-title-link" href="{p["href"]}">{p["title"]}</a></h3>
                 <p>{p["desc"]}</p>
-                <a class="read-more" href="{p["href"]}">Read the scroll →</a>
+                <a class="read-more" href="{p["href"]}"><span class="scroll"></span>Open the scroll</a>
               </div>'''
           index_html = pathlib.Path('index.html').read_text()
           new_posts_block = f'<!-- POSTS START -->\n      <div class="posts">{index_cards}\n      </div>\n      <!-- POSTS END -->'

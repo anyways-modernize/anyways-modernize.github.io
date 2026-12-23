@@ -80,7 +80,7 @@ function render(query) {
         ${date}
         <h3><a class="post-title-link" href="${p.href}">${highlight(p.title, words)}</a></h3>
         <p>${highlight(snippet, words)}</p>
-        <a class="read-more" href="${p.href}">Read the scroll →</a>
+        <a class="read-more" href="${p.href}"><span class="scroll"></span>Open the scroll</a>
       </div>`;
   }).join('');
 
