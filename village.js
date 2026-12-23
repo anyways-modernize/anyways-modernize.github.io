@@ -73,6 +73,7 @@
 <g class="snowed lights" fill="none" stroke-linecap="round"><path d="M-304 191Q-289.5 195.2 -275 191M-275 191Q-260.5 195.2 -246 191M-244 203Q-230.5 207.2 -217 203M-217 203Q-203.5 207.2 -190 203M-120 185Q-104.5 189.2 -89 185M-89 185Q-73.5 189.2 -58 185M-56 203Q-43 207.2 -30 203M-30 203Q-17 207.2 -4 203M10 203Q23 207.2 36 203M36 203Q49 207.2 62 203M62 187Q76.5 191.2 91 187M91 187Q105.5 191.2 120 187M216 186Q234 190.8 252 186M264 152Q284 156.8 304 152M322 90Q340 94.8 358 90M376 144Q396 148.8 416 144M428 186Q446 190.8 464 186M492 201Q505 205.2 518 201M518 201Q531 205.2 544 201M546 183Q561 187.2 576 183M576 183Q591 187.2 606 183M608 205Q622.5 209.2 637 205M637 205Q651.5 209.2 666 205M696 202Q709.5 206.2 723 202M723 202Q736.5 206.2 750 202M756 185Q771.5 189.2 787 185M787 185Q802.5 189.2 818 185M880 205Q893 209.2 906 205M906 205Q919 209.2 932 205M936 193Q950.5 197.2 965 193M965 193Q979.5 197.2 994 193M300 134.5Q313.333 139.7 326.667 134.5M326.667 134.5Q340 139.7 353.333 134.5M353.333 134.5Q366.667 139.7 380 134.5M248 205Q266.5 213 285 205M285 205Q303.5 213 322 205M358 205Q376.5 213 395 205M395 205Q413.5 213 432 205M322 205Q340 208.2 358 205" stroke="#0a131e" stroke-width=".55"/><g class="twinkle" style="animation-delay:-0.0s" stroke="#ff6b5e"><path d="M-277.9 192.9h0M-254.7 193.9h0M-104.5 188.2h0M-79.7 187.9h0M-52.8 205.0h0M-26.8 205.0h0M13.2 205.0h0M88.1 188.9h0M231.0 189.4h0M267.3 153.8h0M294.0 154.9h0M495.2 203.0h0M521.2 203.0h0M573.0 184.9h0M597.0 185.9h0M645.7 207.9h0M699.4 204.0h0M783.9 186.9h0M922.2 208.1h0M973.7 195.9h0M303.3 136.7h0M356.7 136.7h0M275.8 209.1h0M385.8 209.1h0M325.0 206.6h0M349.0 207.3h0" stroke-width="7" opacity=".2"/><path d="M-277.9 192.9h0M-254.7 193.9h0M-104.5 188.2h0M-79.7 187.9h0M-52.8 205.0h0M-26.8 205.0h0M13.2 205.0h0M88.1 188.9h0M231.0 189.4h0M267.3 153.8h0M294.0 154.9h0M495.2 203.0h0M521.2 203.0h0M573.0 184.9h0M597.0 185.9h0M645.7 207.9h0M699.4 204.0h0M783.9 186.9h0M922.2 208.1h0M973.7 195.9h0M303.3 136.7h0M356.7 136.7h0M275.8 209.1h0M385.8 209.1h0M325.0 206.6h0M349.0 207.3h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-1.3s" stroke="#ffd84d"><path d="M-295.3 193.9h0M-272.1 192.9h0M-248.9 192.9h0M-220.4 205.0h0M-193.4 205.0h0M-73.5 188.2h0M-46.2 206.1h0M-20.2 206.1h0M19.8 206.1h0M93.9 188.9h0M449.0 189.4h0M501.8 204.1h0M651.5 208.2h0M706.1 205.1h0M902.8 207.0h0M956.3 195.9h0M979.5 196.2h0M310.0 138.0h0M363.3 138.0h0M281.9 207.3h0M306.6 210.0h0M367.2 209.1h0M416.6 210.0h0M331.0 207.3h0" stroke-width="7" opacity=".2"/><path d="M-295.3 193.9h0M-272.1 192.9h0M-248.9 192.9h0M-220.4 205.0h0M-193.4 205.0h0M-73.5 188.2h0M-46.2 206.1h0M-20.2 206.1h0M19.8 206.1h0M93.9 188.9h0M449.0 189.4h0M501.8 204.1h0M651.5 208.2h0M706.1 205.1h0M902.8 207.0h0M956.3 195.9h0M979.5 196.2h0M310.0 138.0h0M363.3 138.0h0M281.9 207.3h0M306.6 210.0h0M367.2 209.1h0M416.6 210.0h0M331.0 207.3h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-2.6s" stroke="#5fd08a"><path d="M-240.6 205.0h0M-213.6 205.0h0M-116.9 186.9h0M-92.1 186.9h0M26.2 206.1h0M76.5 190.2h0M243.0 188.9h0M349.0 92.9h0M392.7 147.4h0M534.2 204.1h0M634.1 206.9h0M657.3 207.9h0M739.9 205.1h0M883.2 207.0h0M909.2 207.0h0M938.9 194.9h0M962.1 194.9h0M312.8 209.1h0M373.4 210.0h0" stroke-width="7" opacity=".2"/><path d="M-240.6 205.0h0M-213.6 205.0h0M-116.9 186.9h0M-92.1 186.9h0M26.2 206.1h0M76.5 190.2h0M243.0 188.9h0M349.0 92.9h0M392.7 147.4h0M534.2 204.1h0M634.1 206.9h0M657.3 207.9h0M739.9 205.1h0M883.2 207.0h0M909.2 207.0h0M938.9 194.9h0M962.1 194.9h0M312.8 209.1h0M373.4 210.0h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-3.9s" stroke="#6fb7ff"><path d="M-283.7 193.9h0M-260.5 194.2h0M-206.9 206.1h0M-110.7 187.9h0M-85.9 186.9h0M-33.2 205.0h0M-7.2 205.0h0M82.3 189.9h0M225.0 188.9h0M287.3 155.4h0M355.0 91.8h0M399.3 147.4h0M514.8 203.0h0M540.8 203.0h0M567.0 185.9h0M639.9 206.9h0M663.1 206.9h0M719.6 204.0h0M746.6 204.0h0M777.7 187.9h0M915.8 208.1h0M944.7 195.9h0M967.9 194.9h0M991.1 194.9h0M323.3 136.7h0M269.6 210.0h0M318.9 207.3h0M404.2 209.1h0M428.9 207.3h0M343.0 207.7h0" stroke-width="7" opacity=".2"/><path d="M-283.7 193.9h0M-260.5 194.2h0M-206.9 206.1h0M-110.7 187.9h0M-85.9 186.9h0M-33.2 205.0h0M-7.2 205.0h0M82.3 189.9h0M225.0 188.9h0M287.3 155.4h0M355.0 91.8h0M399.3 147.4h0M514.8 203.0h0M540.8 203.0h0M567.0 185.9h0M639.9 206.9h0M663.1 206.9h0M719.6 204.0h0M746.6 204.0h0M777.7 187.9h0M915.8 208.1h0M944.7 195.9h0M967.9 194.9h0M991.1 194.9h0M323.3 136.7h0M269.6 210.0h0M318.9 207.3h0M404.2 209.1h0M428.9 207.3h0M343.0 207.7h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-5.2s" stroke="#ff6b5e"><path d="M-301.1 192.9h0M-227.1 206.1h0M-200.1 206.1h0M39.2 205.0h0M64.9 188.9h0M111.3 189.9h0M337.0 93.4h0M379.3 145.8h0M406.0 146.9h0M443.0 189.4h0M549.0 184.9h0M622.5 208.2h0M726.4 204.0h0M759.1 186.9h0M808.7 187.9h0M896.2 208.1h0M950.5 196.2h0M330.0 136.7h0M251.1 207.3h0M300.4 210.0h0M361.1 207.3h0M410.4 210.0h0" stroke-width="7" opacity=".2"/><path d="M-301.1 192.9h0M-227.1 206.1h0M-200.1 206.1h0M39.2 205.0h0M64.9 188.9h0M111.3 189.9h0M337.0 93.4h0M379.3 145.8h0M406.0 146.9h0M443.0 189.4h0M549.0 184.9h0M622.5 208.2h0M726.4 204.0h0M759.1 186.9h0M808.7 187.9h0M896.2 208.1h0M950.5 196.2h0M330.0 136.7h0M251.1 207.3h0M300.4 210.0h0M361.1 207.3h0M410.4 210.0h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-6.5s" stroke="#ffd84d"><path d="M-98.3 187.9h0M45.8 206.1h0M70.7 189.9h0M117.1 188.9h0M237.0 189.4h0M274.0 154.9h0M300.7 153.8h0M343.0 93.4h0M386.0 146.9h0M412.7 145.8h0M527.8 204.1h0M555.0 185.9h0M579.0 184.9h0M603.0 184.9h0M628.3 207.9h0M733.1 205.1h0M765.3 187.9h0M790.1 186.9h0M814.9 186.9h0M928.8 207.0h0M336.7 138.0h0M257.2 209.1h0M391.9 207.3h0M355.0 206.6h0" stroke-width="7" opacity=".2"/><path d="M-98.3 187.9h0M45.8 206.1h0M70.7 189.9h0M117.1 188.9h0M237.0 189.4h0M274.0 154.9h0M300.7 153.8h0M343.0 93.4h0M386.0 146.9h0M412.7 145.8h0M527.8 204.1h0M555.0 185.9h0M579.0 184.9h0M603.0 184.9h0M628.3 207.9h0M733.1 205.1h0M765.3 187.9h0M790.1 186.9h0M814.9 186.9h0M928.8 207.0h0M336.7 138.0h0M257.2 209.1h0M391.9 207.3h0M355.0 206.6h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-7.8s" stroke="#5fd08a"><path d="M-289.5 194.2h0M-266.3 193.9h0M-67.3 187.9h0M-39.8 206.1h0M-13.8 206.1h0M52.2 206.1h0M99.7 189.9h0M219.0 187.8h0M280.7 155.4h0M325.0 91.8h0M431.0 187.8h0M455.0 188.9h0M508.2 204.1h0M561.0 186.2h0M585.0 185.9h0M610.9 206.9h0M712.9 205.1h0M771.5 188.2h0M796.3 187.9h0M985.3 195.9h0M316.7 138.0h0M343.3 138.0h0M370.0 138.0h0M263.4 210.0h0M288.1 207.3h0M398.1 207.3h0M422.8 209.1h0M337.0 207.7h0" stroke-width="7" opacity=".2"/><path d="M-289.5 194.2h0M-266.3 193.9h0M-67.3 187.9h0M-39.8 206.1h0M-13.8 206.1h0M52.2 206.1h0M99.7 189.9h0M219.0 187.8h0M280.7 155.4h0M325.0 91.8h0M431.0 187.8h0M455.0 188.9h0M508.2 204.1h0M561.0 186.2h0M585.0 185.9h0M610.9 206.9h0M712.9 205.1h0M771.5 188.2h0M796.3 187.9h0M985.3 195.9h0M316.7 138.0h0M343.3 138.0h0M370.0 138.0h0M263.4 210.0h0M288.1 207.3h0M398.1 207.3h0M422.8 209.1h0M337.0 207.7h0" stroke-width="2.3"/></g><g class="twinkle" style="animation-delay:-9.1s" stroke="#6fb7ff"><path d="M-233.9 206.1h0M-61.1 186.9h0M32.8 205.0h0M58.8 205.0h0M105.5 190.2h0M249.0 187.8h0M331.0 92.9h0M437.0 188.9h0M461.0 187.8h0M591.0 186.2h0M616.7 207.9h0M802.5 188.2h0M889.8 208.1h0M350.0 136.7h0M376.7 136.7h0M294.2 209.1h0M379.6 210.0h0" stroke-width="7" opacity=".2"/><path d="M-233.9 206.1h0M-61.1 186.9h0M32.8 205.0h0M58.8 205.0h0M105.5 190.2h0M249.0 187.8h0M331.0 92.9h0M437.0 188.9h0M461.0 187.8h0M591.0 186.2h0M616.7 207.9h0M802.5 188.2h0M889.8 208.1h0M350.0 136.7h0M376.7 136.7h0M294.2 209.1h0M379.6 210.0h0" stroke-width="2.3"/></g></g>
 <ellipse id="mpool" rx="32" ry="4.5" fill="url(#pool)"/><ellipse id="kpool" rx="26" ry="4" fill="url(#pool)"/>
 <g id="cat" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#070b11"><path id="cl0" stroke-width="3.6"/><path id="cl1" stroke-width="3.6"/></g><g stroke="#10161f"><path id="ctail" stroke-width="2.2"/><path id="cbody" stroke-width="9.4"/><path id="cneck" stroke-width="7.6"/><path id="cl2" stroke-width="3.6"/><path id="cl3" stroke-width="3.6"/></g><g fill="#10161f"><circle id="chaunch"/><path id="cears" stroke="#10161f" stroke-width=".8"/><ellipse id="chead" rx="5.9" ry="5.1"/><ellipse id="cmuz" rx="2.1" ry="1.7"/></g><g fill="#ffe066"><ellipse id="ce0"/><ellipse id="ce1"/></g><g id="chat"><g class="party"><path d="M-3.300 0L.6 -9.500L3.300 .4Q0 1.600 -3.300 0Z" fill="#c9566a"/><path d="M-1.900 -3.300L2.300 -2.600" stroke="#ffd84d" stroke-width="1.200"/><circle cx=".6" cy="-9.700" r="1.400" fill="#ffd84d"/></g><g class="santa"><path d="M-3.900 .4C-4.200 -3.600 -4.700 -5 -7.400 -3C-6.800 -7.600 -3.400 -9 -.6 -8.200C2.200 -7.400 3.800 -4 3.900 .4Z" fill="#b63f4c"/><path d="M-3.900 .3Q0 -1.700 3.900 .3" stroke="#dfe9f2" stroke-width="2.600"/><circle cx="-7.500" cy="-2.300" r="1.700" fill="#eef4f9"/></g></g></g>
+<g id="yarn" opacity="0"><path id="ythread" fill="none" stroke="#c9607a" stroke-width=".9" stroke-linecap="round"/><g id="yball"><circle r="5.2" fill="#c9607a"/><path d="M-4.600 -1.800Q0 -4.600 4.300 -2.700M-5 .8Q0 -2 5 -.2M-4.200 3Q0 .6 4.700 2.200M-2.400 -4.500Q-3.800 0 -1.400 4.900M1.200 -5Q-.4 0 2 4.700" fill="none" stroke="#e79aac" stroke-width=".8" stroke-linecap="round"/></g></g>
 <g id="knight"><g fill="#4b6786"><rect class="kl" x="-4" y="-16" width="4.5" height="16" rx="2"/><rect class="kl" x="1" y="-16" width="4.5" height="16" rx="2"/></g><path id="cape" fill="#8c3d48"/><rect x="-5" y="-34" width="11" height="21" rx="4" fill="#6885a3"/><rect x="-5" y="-20" width="11" height="2.500" fill="#6b4a2c"/><path d="M-6 -35V-41Q-5 -48 1 -48Q7 -48 8 -41V-35Q1 -31 -6 -35Z" fill="#8ba7c2"/><rect x="1" y="-42" width="7" height="2.200" rx="1" fill="#142130"/><path class="plume" d="M1 -47Q-2 -56 -10 -53Q-4 -50 -3 -45Z" fill="#a84a55"/><g class="santa"><g transform="translate(1 -44.5) scale(1.85)"><path d="M-3.900 .4C-4.200 -3.600 -4.700 -5 -7.400 -3C-6.800 -7.600 -3.400 -9 -.6 -8.200C2.200 -7.400 3.800 -4 3.900 .4Z" fill="#b63f4c"/><path d="M-3.900 .3Q0 -1.700 3.900 .3" fill="none" stroke="#dfe9f2" stroke-width="2.600" stroke-linecap="round"/><circle cx="-7.500" cy="-2.300" r="1.700" fill="#eef4f9"/></g></g><rect x="2" y="-29" width="12" height="3.500" rx="1.700" fill="#8ba7c2"/><g id="klamp"><circle cx="14" cy="-19" r="17" fill="url(#glow)" opacity=".75"/><path d="M14 -28V-24" stroke="#4b637c" stroke-width="1"/><rect x="11.500" y="-24" width="5" height="8" rx="2" fill="#ffd97a"/></g></g>
 <svg x="126" y="190" width="70" height="70" viewBox="-80 10 460 460" overflow="visible"><ellipse cx="200" cy="449" rx="128" ry="9" fill="#050a10" opacity=".55"/>
 <g fill="#4a5f76"><rect x="319" y="140" width="11" height="308" rx="5.500"/></g><rect x="313" y="122" width="23" height="23" rx="6" fill="#d9b843"/>
@@ -134,11 +135,12 @@ const running=t=>{const q=t-flee.t,a=.3,b=.4,far=flee.far/RV,end=far+(a+b)/2,p=q
  // stopped: sit down, look back over the shoulder, then stand up again
  if(p>0){const left=flee.stay-p;c.sit=clamp(Math.min(p/.8,left/1.1));c.look=1.6*clamp(Math.min((p-.6)/.35,(left-1.2)/.4))}
  return c};
+let play=null; // set while the cat plays with a ball of yarn
 function drawCat(c,t){
- const r=c.r||0,wv=r&&S(c.go*T);
+ const r=c.r||0,wv=r&&S(c.go*T),low=c.low||0,sw_=c.swat||0;
  const s=c.sit*c.sit*(3-2*c.sit),mix=(a,b)=>a+(b-a)*s,d=c.d,side=Math.sqrt(Math.max(0,1-d*d)),X=x=>x*d,n=v=>v.toFixed(2),ph=t/CT_;
  const bob=.35*c.m*S(ph*T*2)*(1-r)-r*(1.2+1.3*wv),breath=.25*S(t*T/3.2)*s;
- const hx=mix(-8,-4.5),hy=mix(-11,-6)+bob,sx=mix(7,3.6),sy=mix(-11.4,-12.8)-bob*.6-breath;
+ const hx=mix(-8,-4.5)+.7*low*S(t*24),hy=mix(-11,-6)+bob,sx=mix(7,3.6),sy=mix(-11.4,-12.8)-bob*.6-breath+3*low;
  // body: spine from hips to shoulders
  put($('cbody'),'d',`M${n(X(hx))} ${n(hy)}Q${n(X((hx+sx)/2-mix(0,1.5)))} ${n((hy+sy)/2+mix(.7,-1.2))} ${n(X(sx))} ${n(sy)}`);
  put($('chaunch'),'cx',n(X(hx+mix(0,.4))));put($('chaunch'),'cy',n(hy+mix(.4,.7)));put($('chaunch'),'r',n(mix(5,6.2)));
@@ -147,12 +149,12 @@ function drawCat(c,t){
   const p=((ph+o)%1+1)%1,st=CV*DU*CT_,w=p<DU?0:(p-DU)/(1-DU),e=w*w*(3-2*w);
   const wk=(p<DU?st/2-st*p/DU:-st/2+st*e)*c.m,wl=(w?S(Math.PI*w):0)*(1.7*c.m+1.2*c.turn);
   // running: front paws together, back paws together
-  const g=r&&(c.go+(front?.5:0)+z*.04)*T,step=wk+r*(6.5*Math.cos(g)-wk),lift=wl+r*(Math.max(0,-S(g))*3.6-wl);
+  const g=r&&(c.go+(front?.5:0)+z*.04)*T,paw=i===3?sw_:0,step=wk+r*(6.5*Math.cos(g)-wk)+7*paw,lift=wl+r*(Math.max(0,-S(g))*3.6-wl)+5*paw;
   const jx=front?sx+.3:hx-.6,jy=front?sy+3:hy+1.6,fx=(front?mix(7.4,5):mix(-8.4,.6))+z*.5*(1-s*front*.4)+step,fy=-1.1-lift;
   // simple one-piece legs: hip straight to paw
   const zz=z*2.1*side;put($('cl'+i),'d',`M${n(X(jx)+zz)} ${n(jy)}L${n(X(fx)+zz)} ${n(fy-.6)}`)});
  // head: turns towards you now and then while sitting
- const look=c.look??s*Math.max(0,S(t*T/9))*.85,hd=d*(1-look),hX=X(mix(13.6,6.2)),hY=mix(-18,-21.2)+bob*.5-breath-.5*c.m*S(ph*T*2+1),f=Math.asin(Math.max(-1,Math.min(1,hd)));
+ const look=c.look??s*Math.max(0,S(t*T/9))*.85,hd=d*(1-look),hX=X(mix(13.6,6.2)),hY=mix(-18,-21.2)+3.6*low+bob*.5-breath-.5*c.m*S(ph*T*2+1),f=Math.asin(Math.max(-1,Math.min(1,hd)));
  put($('cneck'),'d',`M${n(X(sx))} ${n(sy-.5)}L${n(hX-hd*1.2)} ${n(hY+1.2)}`);put($('chat'),'transform',`translate(${n(hX-.9*hd)} ${n(hY-4.3)}) scale(${hd<0?-1:1} 1)`);
  put($('chead'),'cx',n(hX));put($('chead'),'cy',n(hY));put($('cmuz'),'cx',n(hX+4.6*Math.sin(f)));put($('cmuz'),'cy',n(hY+1.7));
  put($('cears'),'d',[-1,1].map(k=>{const x=hX-1.3*hd+3.7*Math.sin(f+k*1.15)*(1-.2*Math.abs(hd));return`M${n(x-2)} ${n(hY-3)}L${n(x+k*.6*Math.cos(f))} ${n(hY-7.8)}L${n(x+2)} ${n(hY-3)}Z`}).join(''));
@@ -162,7 +164,7 @@ function drawCat(c,t){
  const sw=S(t*T/2.4),tw=S(t*T/3.1)*Math.max(0,S(t*T/7));
  const rn=(a,b)=>a+(b-a)*r; // running: tail streams out behind
  put($('ctail'),'d',`M${n(X(mix(-11.4,-8.6)))} ${n(mix(-12.4,-3)+bob)}C${n(X(rn(mix(-16.5,-13),-16)))} ${n(rn(mix(-12,-1),-15+bob))} ${n(X(rn(mix(-15.5+sw,-17),-20)))} ${n(rn(mix(-20,-.8),-17+wv))} ${n(X(rn(mix(-18.5+1.8*sw,-19),-25)))} ${n(rn(mix(-24.5,-3.4-2.2*tw),-16-2*wv))}`);
- put($('cat'),'transform',`translate(${n(c.x)} 252)`)}
+ put($('cat'),'transform',`translate(${n(c.x)} ${n(252-(c.y||0))})`)}
 function draw(t,dt){
  for(const w of W){w.l+=Math.max(-dt/.7,Math.min(dt/.7,w.on-w.l));w.u+=Math.max(-dt/.9,Math.min(dt/.9,w.up*w.h-w.u));
   put(w.lit,'opacity',w.l.toFixed(3));const e=w.u*w.u*(3-2*w.u);put(w.who,'transform',`translate(0 ${(22*(1-e)).toFixed(2)})`)}
@@ -182,7 +184,10 @@ function draw(t,dt){
   const sw=(1.5+5*kn.m)*S(t*T/1.6);put($('klamp'),'transform',`rotate(${sw.toFixed(2)} 14 -28)`);
   put($('kpool'),'transform',`translate(${(kn.x+kn.d*z*(14-.45*sw)).toFixed(2)} 255) scale(${z.toFixed(3)})`);put($('kpool'),'opacity',(o*(.9+.1*S(t*T/.9))).toFixed(3));
   const cf=kn.m*1.5*S(t*T/.8)+(1-kn.m)*(2.5+.4*S(t*T/3));put($('cape'),'d',`M-3 -34Q${-12+cf} -24 ${-12+cf} -10Q-5 -9 3 -14Z`)}
- const ct=live?t:t%96,cc=CT.find(k=>ct>=k[0][0]&&ct<=k[k.length-1][0]),c=flee?running(t):cc?path(cc,ct,1):null;put($('cat'),'opacity',+!!c);if(c)drawCat(c,t);
+ const ct=live?t:t%96,cc=CT.find(k=>ct>=k[0][0]&&ct<=k[k.length-1][0]),c=play?play.cat:flee?running(t):cc?path(cc,ct,1):null;put($('cat'),'opacity',+!!c);if(c)drawCat(c,t);
+ put($('yarn'),'opacity',play?play.o.toFixed(2):0);
+ if(play){const b=play.ball,h=Math.min(1,b.y/30),k=b.way;put($('yarn'),'transform',`translate(${b.x.toFixed(2)} ${(247.6-b.y).toFixed(2)})`);put($('yball'),'transform',`rotate(${b.turn.toFixed(1)})`);
+  put($('ythread'),'d',`M${-k*3} 4Q${-k*9} ${(6+4*h).toFixed(1)} ${-k*12} ${(4+7*h).toFixed(1)}T${-k*19} ${(4.6+9*h).toFixed(1)}`)}
  const f=1.6*S(t*T/2);put($('flag'),'d',`M340 46V32Q349 ${34+f} 358 ${31-f}Q354 ${36-f} 357 ${41-f}Q349 ${42+f} 341 41Z`);
 }
 function enter(i,n,h=1){const w=W[i];w.h=h;w.busy=true;w.on=true;w.who.innerHTML=C[n];w.up=true}
@@ -203,13 +208,57 @@ let mouse=null;
 const see=e=>{mouse=[e.clientX,e.clientY]},lost=()=>{mouse=null},lift=e=>{if(e.pointerType!=='mouse')setTimeout(lost,200)};
 addEventListener('pointermove',see,{passive:true});addEventListener('pointerdown',see,{passive:true});
 addEventListener('pointerup',lift);addEventListener('pointercancel',lift);document.documentElement.addEventListener('mouseleave',lost);
+// after running or playing: walk on calmly
+const walkOn=(x,d)=>{CT=[trip(t,x,spots([60,280,310,430,520,640],6,18).filter(s=>(s[0]-x)*d>30),d<0?L():Rt(),CV)]};
+// a click on the village drops one ball of yarn. The cat plays with it for 20 seconds, then it fades away
+let calm=0,press=null;
+const shown=()=>host.clientWidth/host.clientHeight*134;
+addEventListener('pointerdown',e=>{press=e.isPrimary&&!e.button?[e.clientX,e.clientY,performance.now()]:null});
+addEventListener('pointerup',e=>{
+ const p=press;press=null;if(!p||play||Math.hypot(e.clientX-p[0],e.clientY-p[1])>8||performance.now()-p[2]>600)return;
+ const s=host.clientHeight/268,y=(innerHeight-e.clientY)/s-20;if(y<-20||y>225)return;
+ // only where the village itself is showing: not on links, buttons or cards
+ if(!(e.target instanceof Element)||e.target.closest('a,button,input,textarea,select,label,summary,pre,nav'))return;
+ for(let n=e.target;n&&n!==document.body&&n!==document.documentElement;n=n.parentElement){const c=getComputedStyle(n);if(c.backgroundImage!=='none'||!/^(transparent|rgba\(.*, 0\))$/.test(c.backgroundColor))return}
+ const v=shown()-26,x=Math.max(340-v,Math.min(340+v,340+(e.clientX-host.clientWidth/2)/s));
+ const left=[340-v,92],right=[224,340+v],zone=x<160&&left[1]-left[0]>110?left:right; // never behind the mascot
+ const k=CT[0],c=flee?running(t):t>=k[0][0]&&t<=ends(CT)?path(k,t,1):null,from=x<340?L():Rt(),d=c?c.d:x<340?1:-1;
+ play={o:1,until:0,mode:'see',wait:c?.45:.1,zone,ball:{x,y:Math.max(0,y),vx:0,vy:0,turn:0,way:1},
+  cat:{x:c?c.x:from,d,face:d<0?-1:1,v:c?(c.r?flee.dir*RV*c.r:c.m*CV*d):0,sit:c?c.sit:0,look:c&&c.look||0,m:0,turn:0,r:0,go:c&&c.go||0,y:0,low:0,swat:0}};flee=null});
+const near=(v,to,step)=>v<to?Math.min(to,v+step):Math.max(to,v-step);
+function playing(dt){
+ const {ball:b,cat:c,zone:z}=play;
+ // the ball: falls, bounces, rolls and slows down
+ b.vy-=520*dt;b.y+=b.vy*dt;if(b.y<=0){b.y=0;b.vy=b.vy<-45?-b.vy*.48:0}
+ const out=b.x<z[0]?1:b.x>z[1]?-1:0;
+ if(out)b.vx=out*Math.max(55,Math.abs(b.vx)*.7);else if(!b.y)b.vx=near(b.vx,0,42*dt);
+ b.x+=b.vx*dt;b.turn+=b.vx*dt*11;if(Math.abs(b.vx)>4)b.way=Math.sign(b.vx);
+ // the cat
+ const gap=b.x-c.x,side=gap<0?-1:1;let goal=0,low=0,swat=0;play.wait-=dt;
+ if(play.until&&t>play.until&&play.mode!=='end'&&!c.y){play.mode='end';play.wait=.9}
+ if(play.mode==='see'){if(play.wait<0)play.mode='chase'}
+ else if(play.mode==='chase'){c.face=side;const far=Math.abs(gap)-17;
+  if(far>2)goal=side*Math.min(RV,14+far*2.6);
+  else if(Math.abs(b.vx)<14&&!out&&b.y<2){play.until=play.until||t+20;play.mode='aim';play.wait=.35+Math.random()*.7;play.pounce=Math.random()<.35}}
+ else if(play.mode==='aim'){c.face=side;low=1;if(play.wait<0){play.mode='hit';play.wait=.34;play.done=false}}
+ else if(play.mode==='hit'){const q=1-Math.max(0,play.wait)/.34;
+  if(play.pounce){c.y=9*S(Math.PI*q);goal=c.face*34}else swat=S(Math.PI*q);
+  if(q>.5&&!play.done){play.done=true;
+   const room=c.face>0?z[1]-b.x:b.x-z[0],back=room<30||Math.random()<.2;b.vx=(back?-1:1)*c.face*(48+Math.random()*42);b.vy=back?105:25+Math.random()*75}
+  if(play.wait<0){c.y=0;play.mode='see';play.wait=.15+Math.random()*.5}}
+ else{play.o=Math.max(0,Math.min(1,play.wait/.6));if(play.wait<0){const d=c.d<0?-1:1;play=null;calm=t+3;walkOn(c.x,d);return}}
+ // smooth everything, so no pose ever jumps
+ c.v=near(c.v,goal,(Math.abs(goal)>Math.abs(c.v)?320:460)*dt);c.x+=c.v*dt;const sp=Math.abs(c.v);
+ c.d=near(c.d,c.face,8*dt);c.turn=Math.sqrt(1-c.d*c.d);c.m=Math.min(1,sp/CV);c.r=near(c.r,Math.max(0,Math.min(1,(sp-24)/30)),7*dt);c.go+=sp/RS*dt;
+ c.sit=near(c.sit,0,4*dt);c.look=near(c.look,0,6*dt);c.low=near(c.low,low,6*dt);c.swat=near(c.swat,swat,14*dt)}
 // each scare is a short run, then it sits and looks back: the mouse never makes it leave the village
 function scare(){
+ if(play)return;
  const k=CT[0],c=flee?running(t):t>=k[0][0]&&t<=ends(CT)?path(k,t,1):null;if(!c)return;
  const p=flee?t-flee.t-flee.far/RV-.35:-1; // time since it stopped
  // nobody chased it: walk on calmly
- if(flee&&p>flee.stay){const d=flee.dir;CT=[trip(t,c.x,spots([60,280,310,430,520,640],6,18).filter(s=>(s[0]-c.x)*d>30),d<0?L():Rt(),CV)];flee=null;return}
- if(!mouse||flee&&p<0&&flee.dash)return;
+ if(flee&&p>flee.stay){walkOn(c.x,flee.dir);flee=null;return}
+ if(!mouse||t<calm||flee&&p<0&&flee.dash)return;
  const s=host.clientHeight/268,dx=340+(mouse[0]-host.clientWidth/2)/s-c.x,dy=268-(innerHeight-mouse[1])/s-241;
  if(Math.abs(dx)>48||Math.abs(dy)>34)return;
  let dir=dx>0?-1:1;if(flee&&p<0&&(t-flee.t<.6||dir===flee.dir))return;
@@ -223,7 +272,7 @@ function scare(){
 newKnight(.5);newCat(R(1,6));
 let raf=0;
 function frame(now){const dt=Math.min(.1,(now-prev)/1000);prev=now;t+=dt;
- if(t>ends(KT))newKnight(t+R(3,11));if(!flee&&t>ends(CT))newCat(t+R(4,16));scare();
+ if(t>ends(KT))newKnight(t+R(3,11));if(play)playing(dt);if(!play&&!flee&&t>ends(CT))newCat(t+R(4,16));scare();
  jobs=jobs.filter(([s,f])=>t<s||(f(),false));
  if(t>nextFlip){const free=W.filter(w=>!w.busy&&seen(w)),lit=free.filter(w=>w.on),off=free.filter(w=>!w.on);
   if(off.length&&(lit.length<9||Math.random()<.45))pick(off).on=true;else if(lit.length)pick(lit).on=false;nextFlip=t+1.5+Math.random()*6}
