@@ -304,6 +304,179 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
      New Year: December 31 to January 3, with fireworks, golden lights, party hats
      and the new year drawn in the sky.
      The round button turns them on and off, and the choice is remembered. */
+  /* Snow lying on the boxes and on the homepage title. It stays still until the mouse or a finger brushes it off,
+     then it slowly builds up again. Nothing runs while nobody touches it, and nothing is saved or sent */
+  function snowDrifts() {
+    const page = document.documentElement, style = document.createElement('style');
+    style.textContent = `.drift{position:absolute;pointer-events:none;overflow:visible;opacity:0;transition:opacity 1.4s}.snowed-in .drift{opacity:1}
+.drift-top{left:-1px;top:-1px}.drift-ice{left:-1px;bottom:-1px}.drift-title{left:0;top:0}.hero h1{position:relative}
+.clump{position:absolute;z-index:30;pointer-events:none;border-radius:50% 45% 55% 40%;background:#d5e2ee}`;
+    document.head.appendChild(style);
+    const svg = (name, inside) => {
+      const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('class', 'drift ' + name); s.setAttribute('width', 1); s.setAttribute('height', 1); s.setAttribute('aria-hidden', 'true');
+      s.innerHTML = inside || ''; return s;
+    };
+    const paint = svg('', '<defs><linearGradient id="driftfill" gradientUnits="userSpaceOnUse" x1="0" y1="-14" x2="0" y2="16"><stop offset="0" stop-color="#e3ecf4"/><stop offset=".5" stop-color="#bccddd"/><stop offset="1" stop-color="#8ea7be"/></linearGradient><linearGradient id="driftice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3d8ea" stop-opacity=".85"/><stop offset="1" stop-color="#9fc3e2" stop-opacity=".35"/></linearGradient></defs>');
+    paint.style.left = paint.style.top = '0'; document.body.appendChild(paint);
+
+    const smooth = p => p.slice(1).reduce((d, q, i) => d + `Q${p[i][0].toFixed(1)} ${p[i][1].toFixed(1)} ${((p[i][0] + q[0]) / 2).toFixed(1)} ${((p[i][1] + q[1]) / 2).toFixed(1)}`, '');
+    const shape = (up, down) => `M${up[0][0].toFixed(1)} ${up[0][1].toFixed(1)}${smooth(up)}L${down[0][0].toFixed(1)} ${down[0][1].toFixed(1)}${smooth(down)}Z`;
+    const all = [];                                            // every patch of snow on the page
+    const watch = new ResizeObserver(list => list.forEach(e => e.target._drift && e.target._drift()));
+
+    function box(el) {
+      if (el._drift) return;
+      const top = svg('drift-top'), ice = svg('drift-ice'), R = 20, a = [0, 1, 2, 3, 4].map(() => rand(0, 6.28));
+      const cold = [0, 1, 2].map(i => [(i + rand(.1, .8)) / 3, Math.round(rand(2, 4)), rand(0, 1)]);
+      let last = 0;
+      const drift = { el, svg: top, strips: [], ice: [], draw() {
+        const p = drift.strips[0], up = p.map(s => [s.x, s.y - s.h * s.a]), down = p.map(s => [s.x, s.y + s.d * s.a]).reverse();
+        top.innerHTML = `<path fill="url(#driftfill)" d="${shape(up, down)}"/>`;
+      } };
+      el._drift = () => {
+        const w = el.offsetWidth; if (!w || w === last) return; last = w;
+        const strip = [], n = Math.max(20, Math.round(w / 7));
+        for (let i = 0; i <= n; i++) {
+          const x = 5 + (w - 10) * i / n, e = Math.min(x, w - x), y = e < R ? R - Math.sqrt(R * R - (R - e) ** 2) : 0;   // follows the round corners
+          const end = Math.min(1, (e - 5) / 26) ** .6;
+          strip.push({ x, y, a: 1, h: end * (7.5 + 2.6 * Math.sin(x / 31 + a[0]) + 1.8 * Math.sin(x / 73 + a[1])),
+            d: 1 + end * (2.6 + 2.2 * Math.sin(x / 13 + a[2]) + 4.2 * Math.max(0, Math.sin(x / 29 + a[3])) * Math.max(0, Math.sin(x / 11 + a[4]))) });
+        }
+        drift.strips = [strip]; drift.draw();
+        ice.innerHTML = ''; drift.ice = [];
+        cold.forEach(([at, count, seed]) => {
+          let x = R + 6 + at * (w - 2 * R - 60);
+          for (let i = 0; i < count; i++) {
+            const s = (seed * 97 + i * .618) % 1, l = 5 + 11 * s, b = 1.5 + 1.2 * s, p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            p.setAttribute('fill', 'url(#driftice)');
+            p.setAttribute('d', `M${(x - b).toFixed(1)} 0Q${(x - b * .3).toFixed(1)} ${(l * .5).toFixed(1)} ${x.toFixed(1)} ${l.toFixed(1)}Q${(x + b * .3).toFixed(1)} ${(l * .5).toFixed(1)} ${(x + b).toFixed(1)} 0Z`);
+            ice.appendChild(p); drift.ice.push({ x, l, p, on: true });
+            x += 6.5 + 5 * ((s * 7) % 1);
+          }
+        });
+      };
+      all.push(drift);
+      el.append(top, ice); el._drift(); watch.observe(el);
+    }
+    const cover = () => document.querySelectorAll('.hero-card,.post-card,.container').forEach(box);
+    cover();
+    const results = document.getElementById('results');       // search results appear later
+    if (results) new MutationObserver(cover).observe(results, { childList: true });
+
+    /* Title: read the shape of the letters once, then lay snow on every top edge that is flat enough */
+    const title = document.querySelector('.hero h1');
+    if (title) {
+      const snow = svg('drift-title'); title.appendChild(snow);
+      const drift = { el: title, svg: snow, strips: [], ice: [], draw() {
+        snow.innerHTML = `<path fill="#d3e0ec" d="${drift.strips.map(p => shape(p.map(s => [s.x, s.y - s.h * s.a]), p.map(s => [s.x, s.y + s.d * s.a]).reverse())).join('')}"/>`;
+      } };
+      all.push(drift);
+      title._drift = () => {
+        const o = title.getBoundingClientRect(), cs = getComputedStyle(title), size = parseFloat(cs.fontSize), k = 2, lines = [], range = document.createRange();
+        title.childNodes.forEach(n => {
+          if (n.nodeType !== 3) return;
+          for (let i = 0; i < n.length; i++) {
+            range.setStart(n, i); range.setEnd(n, i + 1); const r = range.getClientRects()[0]; if (!r || !r.width) continue;
+            const l = lines[lines.length - 1];
+            if (l && Math.abs(l.y - r.top) < size / 2) l.text += n.data[i]; else lines.push({ y: r.top, x: r.left, text: n.data[i] });
+          }
+        });
+        const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
+        const W = c.width = Math.ceil(o.width * k), H = c.height = Math.ceil(size * 1.6 * k), font = `${cs.fontWeight} ${size * k}px ${cs.fontFamily}`;
+        drift.strips = [];
+        lines.forEach(l => {
+          g.clearRect(0, 0, W, H); g.font = font;
+          const rise = g.measureText('x').fontBoundingBoxAscent, base = Math.round(size * 1.2 * k);
+          g.fillText(l.text, (l.x - o.left) * k, base);
+          const px = g.getImageData(0, 0, W, H).data, topOf = [];
+          for (let x = 0; x < W; x++) { let y = 0; while (y < H && px[(y * W + x) * 4 + 3] < 120) y++; topOf.push(y < H ? y : -1); }
+          const off = l.y - o.top + (rise - base) / k;          // canvas row -> place in the title
+          for (let x = 0, s; x < W; x = Math.max(x, s) + 1) {
+            s = x; if (topOf[x] < 0) continue;
+            while (x + 1 < W && topOf[x + 1] >= 0 && Math.abs(topOf[x + 1] - topOf[x]) <= 1) x++;
+            const len = x - s; if (len < size * k * .055) continue;
+            const strip = [], tall = Math.min(size * .085, len / k * .5);
+            for (let j = 0; j <= 12; j++) {
+              const i = Math.round(s + len * j / 12), u = j / 12, X = i / k;
+              strip.push({ x: X, y: off + topOf[i] / k, a: 1, h: tall * Math.sqrt(Math.max(0, 1 - (2 * u - 1) ** 2)) * (.86 + .14 * Math.sin(X * .7)), d: 1.2 + size * .02 * (1 + Math.sin(X * .9)) });
+            }
+            drift.strips.push(strip);
+          }
+        });
+        drift.draw();
+      };
+      document.fonts.load(`${getComputedStyle(title).fontWeight} 40px Lexend`).catch(() => {}).then(() => { title._drift(); watch.observe(title); });
+    }
+    /* Brushing: snow under the mouse or finger comes off in little clumps */
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, REST = 20000, GROW = 15;   // comes back after 20 s, over 15 s
+    let clumps = 0, from = null, to = null, queued = false, grower = 0;
+    function fall(x, y, size, push, make) {
+      if (calm || clumps > 70) return;
+      const c = make || document.createElement('i');
+      if (!make) { c.className = 'clump'; c.style.cssText = `left:${x + scrollX - size / 2}px;top:${y + scrollY - size / 2}px;width:${size}px;height:${size * .85}px`; document.body.appendChild(c); }
+      clumps++;
+      const far = rand(70, 170), side = push + rand(-14, 14), turn = rand(-200, 200), at = q => `translate(${side * Math.sqrt(q)}px,${far * q * q - 7 * Math.sin(Math.PI * q)}px) rotate(${turn * q}deg)`;
+      c.animate([0, .25, .5, .75, 1].map(q => ({ transform: at(q), opacity: q < .6 ? 1 : (1 - q) / .4 })), { duration: rand(650, 1050), fill: 'forwards' }).onfinish = () => { clumps--; c.remove(); };
+    }
+    function brush() {
+      queued = false; if (!to) return;
+      const p = from || to, q = to, steps = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 5)), push = Math.max(-45, Math.min(45, (q[0] - p[0]) * .9)); from = q;
+      if (!page.classList.contains('snowed-in')) return;
+      for (let i = all.length - 1; i >= 0; i--) if (!all[i].el.isConnected) { watch.unobserve(all[i].el); all.splice(i, 1); }
+      all.forEach(d => {
+        const o = d.svg.getBoundingClientRect(), b = d.el.getBoundingClientRect();
+        if (Math.max(p[1], q[1]) < b.top - 24 || Math.min(p[1], q[1]) > b.bottom + 24 || Math.max(p[0], q[0]) < b.left - 20 || Math.min(p[0], q[0]) > b.right + 20) return;
+        let hit = false;
+        for (let i = 0; i <= steps; i++) {
+          const x = p[0] + (q[0] - p[0]) * i / steps - o.left, y = p[1] + (q[1] - p[1]) * i / steps - o.top;
+          d.strips.forEach(strip => {
+            if (x < strip[0].x - 18 || x > strip[strip.length - 1].x + 18) return;
+            strip.forEach(s => {
+              const dx = Math.abs(s.x - x); if (dx > 18 || y < s.y - s.h - 8 || y > s.y + s.d + 8) return;
+              const left = Math.max(0, (dx - 9) / 9), gone = s.a - left; if (gone <= .02) return;
+              s.a = left; hit = true;
+              if (Math.random() < gone * (d.ice.length ? .75 : .3)) fall(o.left + s.x, o.top + s.y - s.h * .4, rand(2.5, d.ice.length ? 6.5 : 5), push);
+            });
+          });
+          const under = p[1] + (q[1] - p[1]) * i / steps - b.bottom;
+          if (under > -7 && under < 22) d.ice.forEach(c => {
+            if (!c.on || Math.abs(c.x - 1 - (p[0] + (q[0] - p[0]) * i / steps - b.left)) > 7) return;
+            c.on = false; hit = true; c.p.style.opacity = 0;
+            const copy = svg('', c.p.outerHTML); copy.style.cssText = `opacity:1;transition:none;z-index:30;left:${b.left + scrollX - 1}px;top:${b.bottom + scrollY - 1}px;transform-origin:${c.x}px 0`;
+            copy.firstChild.style.opacity = 1;
+            if (!calm) { document.body.appendChild(copy); fall(0, 0, 0, 0, copy); if (!copy.getAnimations().length) copy.remove(); }
+          });
+        }
+        if (hit) { d.touched = performance.now(); d.bare = true; d.draw(); if (!grower) grower = setInterval(grow, 150); }
+      });
+    }
+    function grow() {
+      const now = performance.now(); let busy = false;
+      all.forEach(d => {
+        if (!d.bare) return; busy = true;
+        if (now - d.touched < REST) return;
+        let full = true;
+        d.strips.forEach(strip => strip.forEach(s => { if (s.a < 1) { s.a = Math.min(1, s.a + .15 / GROW); full = full && s.a === 1; } }));
+        if (full) { d.bare = false; d.ice.forEach(c => { if (!c.on) { c.on = true; c.p.style.transition = 'opacity 3s'; c.p.style.opacity = 1; } }); }
+        d.draw();
+      });
+      if (!busy) { clearInterval(grower); grower = 0; }
+    }
+    const move = (x, y, target) => {
+      if (target instanceof Element && target.closest('nav')) { from = to = null; return; }
+      to = [x, y]; if (!queued) { queued = true; requestAnimationFrame(brush); }
+    };
+    const stop = () => { from = to = null; };
+    addEventListener('pointermove', e => { if (e.pointerType !== 'touch') move(e.clientX, e.clientY, e.target); }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', stop);
+    addEventListener('touchstart', stop, { passive: true });
+    addEventListener('touchmove', e => { const f = e.touches[0]; move(f.clientX, f.clientY, document.elementFromPoint(f.clientX, f.clientY)); }, { passive: true });
+    addEventListener('touchend', stop, { passive: true });
+    addEventListener('scroll', () => { from = null; }, { passive: true });
+    return page;
+  }
+
   function startHolidays() {
     const now = () => new Date(), month = now().getMonth(), day = now().getDate();
     const newYear = (month === 11 && day === 31) || (month === 0 && day <= 3), christmas = month === 11 && day <= 26;
@@ -422,7 +595,9 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
     button.setAttribute('aria-label', newYear ? 'New Year decorations' : 'Winter decorations');
     document.body.appendChild(button);
 
+    const page = snowDrifts();
     function update() {
+      page.classList.toggle('snowed-in', on);
       const moving = on && (!calm || saved === 'on');   // people who prefer less motion get the still decorations
       host.classList.toggle('is-snowed', on);
       host.classList.toggle('is-snowing', moving);
