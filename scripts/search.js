@@ -1,3 +1,4 @@
+(() => {
 let posts = [];
 let currentPage = 1;
 const PER_PAGE = 9;
@@ -124,16 +125,39 @@ function render(query) {
   });
 }
 
-fetch('/data/search.json')
-  .then(r => r.json())
-  .then(data => {
-    posts = data;
-    render('');
-    document.getElementById('search-input').addEventListener('input', e => {
-      currentPage = 1;
-      render(e.target.value);
-    });
-  })
-  .catch(() => {
-    document.getElementById('search-count').textContent = 'Search is unavailable right now. Try again in a moment.';
+const ready = fetch('/data/search.json').then(r => { if (!r.ok) throw r; return r.json(); }).then(data => { posts = data; });
+
+// The search page
+const pageInput = document.getElementById('search-input');
+if (pageInput) ready.then(() => {
+  try { const asked = sessionStorage.getItem('search'); if (asked) { pageInput.value = asked; sessionStorage.removeItem('search'); } } catch { }   // typed in the menu
+  render(pageInput.value);
+  pageInput.addEventListener('input', e => {
+    currentPage = 1;
+    render(e.target.value);
   });
+}).catch(() => {
+  document.getElementById('search-count').textContent = 'Search is unavailable right now. Try again in a moment.';
+});
+
+// The search in the menu: results appear under the box while typing
+window.quickSearch = (input, found) => {
+  const show = () => {
+    const words = getWords(input.value), q = words.join(' ');
+    found.hidden = !q;
+    if (!q) { found.innerHTML = ''; return; }
+    ready.then(() => {
+      if (getWords(input.value).join(' ') !== q) return;
+      const list = posts.map(p => ({ p, s: score(p, words) })).filter(r => r.s > 0).sort((a, b) => b.s - a.s);
+      const all = `<a class="all" href="/search.html">${list.length > 1 ? `See all ${list.length} results` : 'Open the search page'} →</a>`;
+      found.innerHTML = (list.slice(0, 3).map(({ p }) => `<a href="${p.href}"><b>${highlight(p.title, words)}</b><span>${highlight(getSnippet(p, words, q), words)}</span></a>`).join('')
+        || '<p>No scrolls found. Try another word.</p>') + all;
+      found.scrollTop = 0;
+    }).catch(() => { found.innerHTML = '<p>Search is unavailable right now. Try again in a moment.</p>'; });
+  };
+  input.addEventListener('input', show);
+  // the big page gets the same words. They stay in this browser tab
+  found.addEventListener('click', e => { if (e.target.closest('.all')) try { sessionStorage.setItem('search', input.value.trim()); } catch { } });
+  show();
+};
+})();

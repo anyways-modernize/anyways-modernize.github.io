@@ -193,14 +193,6 @@ nav {
   background: var(--yellow); border-radius: 2px;
 }
 
-/* ── SEARCH ICON ── */
-.nav-links a[aria-label="Search"] {
-  font-size: 1.1rem;
-  opacity: 0.7;
-  transition: opacity 0.3s;
-}
-.nav-links a[aria-label="Search"]:hover { opacity: 1; }
-
 /* ── HERO (above landscape) ── */
 .hero {
   position: relative; z-index: 10;

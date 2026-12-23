@@ -449,7 +449,23 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
 
   /* ── NAV / FOOTER ── */
   const navEl=document.getElementById('nav-inner');
-  if(navEl){fetch('/nav.html').then(r=>r.text()).then(html=>{navEl.innerHTML=html;const t=document.querySelector('.nav-toggle'),l=document.querySelector('.nav-links');if(t&&l)t.addEventListener('click',()=>l.classList.toggle('open'));});}
+  if(navEl){fetch('/nav.html').then(r=>r.text()).then(html=>{navEl.innerHTML=html;const t=document.querySelector('.nav-toggle'),l=document.querySelector('.nav-links');if(t&&l)t.addEventListener('click',()=>l.classList.toggle('open'));quick(navEl);});}
+  // the moon in the menu opens a search box, so you can type right away without leaving the page
+  function quick(nav){
+    const form=nav.querySelector('.quick');if(!form)return;
+    const input=form.querySelector('input'),moon=form.querySelector('.moon'),found=form.querySelector('.found');let asked=false;
+    const load=()=>{if(asked||window.quickSearch){if(!asked){asked=true;window.quickSearch(input,found)}return}asked=true;const s=document.createElement('script');s.src='/scripts/search.js?v=2';s.onload=()=>window.quickSearch(input,found);s.onerror=()=>{asked=false;s.remove()};document.body.appendChild(s)};
+    const open=on=>{form.classList.toggle('open',on);if(on){load();input.focus()}else{input.value='';found.innerHTML='';found.hidden=true;input.blur()}};
+    moon.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const page=document.getElementById('search-input');if(page){page.focus();page.select();return}open(!form.classList.contains('open'))});
+    form.addEventListener('submit',e=>{e.preventDefault();const all=found.querySelector('.all');if(all)all.click()});
+    form.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){e.preventDefault();open(false);moon.focus();return}
+      if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+      const all=[...found.querySelectorAll('a')];if(!all.length)return;e.preventDefault();
+      const i=all.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1);i<0?input.focus():all[Math.min(i,all.length-1)].focus()});
+    addEventListener('pointerdown',e=>{if(form.classList.contains('open')&&!form.contains(e.target))open(false)});
+    form.addEventListener('focusout',e=>{if(e.relatedTarget&&!form.contains(e.relatedTarget))open(false)});
+  }
   const footerEl=document.querySelector('footer');
 if(footerEl)fetch('/footer.html').then(r=>r.text()).then(html=>{footerEl.innerHTML=html;});
 
