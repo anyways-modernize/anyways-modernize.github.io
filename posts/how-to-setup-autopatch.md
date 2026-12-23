@@ -3,6 +3,7 @@ title: How to set up Windows Autopatch
 tag: INTUNE
 description: What you need and how to set up Windows Autopatch, quickly and simply
 publishDate: 2026-11-21
+updatedDate: 2026-12-22
 ---
 
 ## How to Set Up Windows Autopatch
@@ -58,12 +59,17 @@ Go to **Devices → Windows Update → Monitor → Autopatch Devices**. You'll s
 For new tenants, it can take up to 48 hours for devices to show as Registered. After that, reports refresh about every 4 hours. 
 :::
 
-## Step 5: Optional - Install the Autopatch Client Broker
-The Client Broker runs readiness checks on devices and collects logs automatically when you open a support request.
+## ~~Step 5: Optional - Install the Autopatch Client Broker~~
 
-- Open **Intune**
-- Go to **Tenant administration → Windows Autopatch → Tenant management → Manage client broker**
-- Click **Add groups** and it will target all your autopilot devices. It's installed as a Win32 app.
+::: note
+**The Client Broker is retiring.** You don't need to install it anymore: Autopatch works without it. Microsoft plans to remove it from devices in or after February 2027. See [Microsoft's announcement](https://support.microsoft.com/help/5138362).
+:::
+
+~~The Client Broker runs readiness checks on devices and collects logs automatically when you open a support request.~~
+
+- ~~Open **Intune**~~
+- ~~Go to **Tenant administration → Windows Autopatch → Tenant management → Manage client broker**~~
+- ~~Click **Add groups** and it will target all your autopilot devices. It's installed as a Win32 app.~~
 
 ## Tips and Recommendations
 

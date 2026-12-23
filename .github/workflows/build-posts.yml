@@ -327,7 +327,7 @@ jobs:
             body_plain = re.sub(r'<[^<>]+>', ' ', body_plain)
             body_plain = re.sub(r'!?\[([^\]]*)\]\([^)]*\)', r'\1', body_plain)
             body_plain = re.sub(r'^\s*(#+|-)\s+', '', body_plain, flags=re.MULTILINE)
-            body_plain = re.sub(r'\*+|`', '', body_plain)
+            body_plain = re.sub(r'\*+|~~|`', '', body_plain)
             body_plain = re.sub(r'\s+', ' ', body_plain).strip()
             posts.append({
               'title':        meta('title'),
