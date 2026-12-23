@@ -68,7 +68,7 @@ window.villageEvents = function (host, root, patchDay) {
 
     /* Grass along the top edge, in small tufts that can move one by one */
     function meadow(b, s, w) {
-      const R = 20, n = Math.round((w - 16) / 13), f1 = v => v.toFixed(1), FL = ['#eda3b7', '#e6ecf2', '#b9a3e3', '#f0c25c'], SH = [['#f0a8bd', '#fff0f4'], ['#a9d3f2', '#f4fbff'], ['#f3c56b', '#fff6dd'], ['#c9b3ee', '#f8f3ff']];
+      const R = 20, n = Math.round((w - 16) / 13), f1 = v => v.toFixed(1), FL = kind === 'summer' ? ['#f6c544', '#f3efe2', '#e2664f', '#f6c544'] : ['#eda3b7', '#e6ecf2', '#b9a3e3', '#f0c25c'], SH = [['#f0a8bd', '#fff0f4'], ['#a9d3f2', '#f4fbff'], ['#f3c56b', '#fff6dd'], ['#c9b3ee', '#f8f3ff']];
       const eggAt = new Set(); if (kind === 'easter') for (let i = 0, k = Math.max(2, Math.min(4, Math.round(w / 260))); i < k; i++) eggAt.add(Math.round(n * (i + rand(.25, .75)) / k));
       let out = '', c = Math.floor(rand(0, 4));
       for (let i = 0; i <= n; i++) {
@@ -126,6 +126,7 @@ window.villageEvents = function (host, root, patchDay) {
           const x = r.left - o.left + (left + right) / 4, y = r.top - o.top + (rise - base + (top + bottom) / 2) / 2, k = (bottom - top) / 2 * .98;
           const at = `transform="translate(${x.toFixed(1)} ${(y - k * .06).toFixed(1)}) scale(${k.toFixed(2)})"`;
           out += kind === 'love' ? `<path d="${LOVE}" ${at} fill="#ff6f8b"/>`
+            : kind === 'summer' ? `<g ${at}><path d="M0 -1.750Q1.250 -.750 1.150 .250Q1.050 1.100 0 1.100Q-1.050 1.100 -1.150 .250Q-1.200 -.350 -.700 -.850Q-.550 -.350 -.200 -.300Q-.450 -1.100 0 -1.750Z" fill="#ee6a2c"/><path d="M.050 -.500Q.700 .050 .600 .500Q.500 .950 0 .950Q-.550 .950 -.600 .450Q-.550 .100 -.300 -.050Q-.050 .050 .050 -.500Z" fill="#ffd867"/></g>`
             : kind === 'spook' ? `<g transform="translate(${x.toFixed(1)} ${(y + k * 1.02).toFixed(1)}) scale(${(k / 6.4).toFixed(3)})">${PUMPKIN[0]}</g>`
             : kind === 'easter' ? `<g ${at}><path d="M0 .8C-.700 .8 -.880 .3 -.820 -.150C-.740 -.800 -.360 -1.250 0 -1.250C.360 -1.250 .740 -.800 .820 -.150C.880 .3 .700 .8 0 .8Z" fill="#a9d3f2"/><path d="M-.780 -.200l.26 -.28l.26 .28l.26 -.28l.26 .28l.26 -.28l.26 .28" fill="none" stroke="#f4fbff" stroke-width=".17"/></g>`
             : `<g ${at}><path d="M0 -.620h0M.590 -.190h0M.360 .500h0M-.360 .500h0M-.590 -.190h0" stroke="#f4b6c6" stroke-width=".82" stroke-linecap="round"/><circle r=".34" fill="#ffd84d"/></g>`;
@@ -322,8 +323,8 @@ window.villageEvents = function (host, root, patchDay) {
     const year = now().getFullYear(), today = new Date(year, month, day), sunday = easterOf(year), away = n => new Date(year, sunday.getMonth(), sunday.getDate() + n);
     const easter = today >= Math.min(new Date(year, 2, 20), away(-10)) && today <= away(1);      // eggs until Easter Monday
     const spring = easter || (today >= new Date(year, 2, 20) && today <= new Date(year, 3, 10)); // petals, flowers and bunnies until at least April 10
-    const halloween = month === 9 && day >= 20;
-    const season = halloween || month === 11 || newYear || lateSnow || valentine || spring, patch = day === patchDay || day === patchDay + 1;
+    const halloween = month === 9 && day >= 20, polar = (month === 0 && day >= 16) || (month === 1 && day <= 4), summer = (month === 5 && day >= 21) || month === 6 || month === 7;
+    const season = halloween || polar || summer || month === 11 || newYear || lateSnow || valentine || spring, patch = day === patchDay || day === patchDay + 1;
     if (!season && !patch) return;
     if (patch) patchPages(day === patchDay);
 
@@ -332,7 +333,7 @@ window.villageEvents = function (host, root, patchDay) {
     try { saved = localStorage.getItem('snow'); } catch (e) {}
     let on = saved !== 'off';
     if (easter) host.classList.add('easter');
-    if (season) host.classList.add(halloween ? 'halloween' : spring ? 'spring' : valentine ? 'valentine' : newYear ? 'new-year' : christmas ? 'christmas' : 'plain-snow');
+    if (season) host.classList.add(polar ? 'polar' : summer ? 'summer' : halloween ? 'halloween' : spring ? 'spring' : valentine ? 'valentine' : newYear ? 'new-year' : christmas ? 'christmas' : 'plain-snow');
 
     const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
     if (newYear) { canvas.className = 'sky'; root.insertBefore(canvas, root.querySelector('svg')); }  // behind the houses
@@ -395,6 +396,59 @@ window.villageEvents = function (host, root, patchDay) {
       ctx.globalAlpha = 1;
     }
     const sparkle = (x, y, n) => { for (let i = 0; i < n; i++) { const a = rand(-2.9, -.25), v = rand(25, 85); bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: rand(1, 2.4), age: 0, color: [...PETAL, ...WING][Math.floor(Math.random() * 7)] }); } };
+
+    /* Northern lights: curtains of light behind the whole page. Drawn very small and stretched, which makes them soft and cheap */
+    const lights = document.createElement('canvas').getContext('2d', { alpha: true });
+    let pointer = null, bend = 0, tick = 0;
+    const strip = (() => { if (!polar) return null; const c = document.createElement('canvas'); c.width = 1; c.height = 64; const g = c.getContext('2d'), f = g.createLinearGradient(0, 0, 0, 64);
+      [[0, 'rgba(150,90,255,0)'], [.3, 'rgba(140,95,255,.16)'], [.6, 'rgba(60,190,220,.3)'], [.8, 'rgba(56,235,160,.58)'], [.9, 'rgba(130,250,195,.66)'], [1, 'rgba(90,240,170,0)']].forEach(([a, b]) => f.addColorStop(a, b)); g.fillStyle = f; g.fillRect(0, 0, 1, 64); return c; })();
+    function polarPages() {
+      const page = document.documentElement, style = document.createElement('style'), c = lights.canvas;
+      style.textContent = `.aurora{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 2s}.snowed-in .aurora{opacity:.62}
+.snowed-in .post-card,.snowed-in .hero-card,.snowed-in .container{border-color:rgba(110,230,180,.38);box-shadow:0 -10px 34px -14px rgba(90,240,175,.4),0 10px 30px rgba(0,0,0,.35)}`;
+      document.head.appendChild(style); c.className = 'aurora'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+      addEventListener('pointermove', e => { if (e.pointerType !== 'touch') pointer = e.clientX / innerWidth; }, { passive: true });     // the lights lean towards the mouse; the position is not kept
+      return page;
+    }
+    function northernLights(time, dt, once) {
+      if (!once && (tick = (tick + 1) % 2)) return;          // half the frames are plenty for something this slow
+      const s = time / 1000, W = lights.canvas.width, H = lights.canvas.height; lights.clearRect(0, 0, W, H); lights.globalCompositeOperation = 'lighter';
+      bend += ((pointer === null ? 0 : 1) - bend) * .02;
+      [[.36, .30, .9, 0], [.52, .36, 1, 2.1], [.68, .28, .7, 4.4]].forEach(([base, len, power, seed], k) => {
+        for (let x = 0; x < W; x++) {
+          const u = x / W, wave = Math.sin(u * 4.2 + s * .11 + seed) * .07 + Math.sin(u * 9.5 - s * .17 + seed * 2) * .035 + Math.sin(u * 21 + s * .23) * .01;
+          const near = pointer === null ? 0 : bend * Math.exp(-(((u - pointer) / .11) ** 2));
+          let a = .5 + .5 * Math.sin(u * 3.1 - s * .13 + seed * 1.7); a *= .55 + .45 * Math.sin(u * 7.7 + s * .21 + seed); a *= .72 + .28 * Math.sin(u * 63 + s * .9 + Math.sin(u * 17) * 3); a = Math.max(0, a) * power * .75 + near * .28;
+          if (a < .02) continue;
+          const tall = H * len * (.75 + .35 * Math.sin(u * 13 + s * .3 + seed) + near * .35), y = H * (base + wave - near * .03);
+          lights.globalAlpha = Math.min(.95, a); lights.drawImage(strip, 0, 0, 1, 64, x, y - tall, 1.6, tall);
+        }
+      });
+    }
+
+    /* Summer: a campfire with marshmallows, fireflies and shooting stars */
+    const FIRE = 237;
+    let flies2 = [], embers = [], stars = [], heat = 0, nextStar = 4;
+    function flame(s, X, Y, wide, tall, color, seed) {
+      const lean = Math.sin(s * 1.7 + seed) * wide * .22, tip = Y - tall * (.86 + .14 * Math.sin(s * 7.3 + seed)), side = q => X + q * wide * (.92 + .08 * Math.sin(s * 9 + seed * 2 + q));
+      ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(side(-.75), Y); ctx.bezierCurveTo(side(-1.25), Y - tall * .32, X - wide * .35 + lean * .4, Y - tall * .5, X + lean, tip); ctx.bezierCurveTo(X + wide * .3 + lean * .5, Y - tall * .55, side(1.3), Y - tall * .36, side(.75), Y); ctx.quadraticCurveTo(X, Y + wide * .3, side(-.75), Y); ctx.fill();
+    }
+    function campfire(time, dt) {
+      const s = time / 1000, u = h / 268, X = w / 2 + (FIRE - 340) * u, Y = h - 19 * u; heat = Math.max(0, heat - dt * .45);
+      const big = 1 + heat * .7, flick = .9 + .06 * Math.sin(s * 11) + .05 * Math.sin(s * 17.3 + 1);
+      nextStar -= dt; if (nextStar < 0) { nextStar = rand(5, 13); const way = Math.random() < .5 ? -1 : 1; stars.push({ x: w * rand(.15, .85), y: h * rand(.03, .25), vx: way * rand(260, 380) * u, vy: rand(70, 130) * u, age: 0, life: rand(.7, 1.1) }); }
+      ctx.lineCap = 'round';
+      stars = stars.filter(p => { p.age += dt; if (p.age > p.life) return false; p.x += p.vx * dt; p.y += p.vy * dt; const a = Math.sin(Math.PI * p.age / p.life), g = ctx.createLinearGradient(p.x, p.y, p.x - p.vx * .2, p.y - p.vy * .2); g.addColorStop(0, `rgba(255,250,225,${.95 * a})`); g.addColorStop(1, 'rgba(190,215,255,0)'); ctx.strokeStyle = g; ctx.lineWidth = 1.8 * Math.max(.8, u); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * .2, p.y - p.vy * .2); ctx.stroke(); return true; });
+      const glow = (x, y, r, a, c) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); };
+      ctx.globalCompositeOperation = 'lighter'; glow(X, Y - 10 * u, 90 * u * big * flick, .2, '255,140,50');
+      flies2.forEach(f => { const a = Math.max(0, Math.sin(s * f.s + f.p * 3)) ** 2; if (a < .03) return; glow(f.x + Math.sin(s * f.a + f.p) * f.w, f.y + Math.sin(s * f.b * 1.7 + f.p) * 16 * u, 6.5 * Math.max(.8, u), .85 * a, '225,240,120'); });
+      ctx.globalCompositeOperation = 'source-over';
+      flame(s, X, Y, 10.5 * u, 27 * u * big * flick, '#e8622a', 0); flame(s * 1.15, X - 4.5 * u, Y, 5.5 * u, 17 * u * big, '#e8622a', 2); flame(s * 1.1, X + 5 * u, Y, 5 * u, 15 * u * big, '#e8622a', 4);
+      flame(s * 1.2, X, Y, 7 * u, 18.500 * u * big * flick, '#f9a53a', 1); flame(s * 1.35, X + .5 * u, Y, 4.2 * u, 11 * u * big, '#ffe08a', 3);
+      if (Math.random() < dt * (7 + heat * 60)) embers.push({ x: X + rand(-6, 6) * u, y: Y - 12 * u, vx: rand(-9, 9) * u, vy: -rand(26, 55) * u * big, age: 0, life: rand(1, 2.2), r: rand(.6, 1.3) * Math.max(.8, u) });
+      embers = embers.filter(p => { p.age += dt; if (p.age > p.life) return false; p.x += (p.vx + Math.sin(s * 3 + p.life * 9) * 9 * u) * dt; p.y += p.vy * dt; ctx.globalAlpha = 1 - p.age / p.life; ctx.fillStyle = p.age < .5 ? '#ffe08a' : '#ff9440'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); return true; });
+      ctx.globalAlpha = 1;
+    }
 
     /* Halloween: bats, low fog, and a witch who flies past the moon now and then */
     let bats = [], fogs = [], ghosts = [];
@@ -468,12 +522,12 @@ window.villageEvents = function (host, root, patchDay) {
     }
 
     /* Spring garden: grass, flowers, cherry trees, and five Easter eggs hidden in a new place on every visit */
-    if (spring) {
+    if (spring || summer) {
       const add = (html, before) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'springtime'); g.innerHTML = html; const s = root.querySelector('svg'); s.insertBefore(g, before || null); return g; };
       const f1 = n => n.toFixed(1), reach = Math.max(420, host.clientWidth / host.clientHeight * 134 + 60), doors = [-217, -89, -30, 36, 102, 340, 518, 588, 637, 723, 787, 906, 965], open = x => doors.every(d => Math.abs(x - d) > (d === 340 ? 24 : 11));
       const blades = (x, y, n, tall, spread) => { let d = ''; for (let i = 0; i < n; i++) { const a = x + rand(-spread, spread), l = tall * rand(.55, 1), k = rand(-2.2, 2.2); d += `M${f1(a - .8)} ${y}Q${f1(a + k * .3)} ${f1(y - l * .6)} ${f1(a + k)} ${f1(y - l)}Q${f1(a + k * .5 + .5)} ${f1(y - l * .5)} ${f1(a + .8)} ${y}Z`; } return d; };
       const tree = (x, k) => { let c = ['', '', '']; for (let i = 0; i < 46; i++) { const a = rand(0, 6.28), r = Math.sqrt(Math.random()); const px = x + Math.cos(a) * r * 30 * k, py = 188 + Math.sin(a) * r * 17 * k; c[Math.min(2, Math.max(0, Math.round(1.2 - (py - 188) / 14 + rand(-.6, .6))))] += `M${f1(px)} ${f1(py)}h0`; }
-        return `<path d="M${x - 3 * k} 251Q${x - 1} 228 ${x - 1.5} 205L${x + 1.5} 205Q${x + 1} 228 ${x + 3.5 * k} 251ZM${x} 222L${x - 13 * k} 198M${x} 216L${x + 13 * k} 194" fill="#3a2b33" stroke="#3a2b33" stroke-width="2"/>` + c.map((d, i) => `<path d="${d}" stroke="${['#93566c', '#bd7a92', '#dca3b5'][i]}" stroke-width="${f1(12 * k)}" stroke-linecap="round"/>`).join(''); };
+        return `<path d="M${x - 3 * k} 251Q${x - 1} 228 ${x - 1.5} 205L${x + 1.5} 205Q${x + 1} 228 ${x + 3.5 * k} 251ZM${x} 222L${x - 13 * k} 198M${x} 216L${x + 13 * k} 194" fill="#3a2b33" stroke="#3a2b33" stroke-width="2"/>` + c.map((d, i) => `<path d="${d}" stroke="${(summer ? ['#264d3d', '#35694d', '#4b8562'] : ['#93566c', '#bd7a92', '#dca3b5'])[i]}" stroke-width="${f1(12 * k)}" stroke-linecap="round"/>`).join(''); };
       let back = '', front = '', stems = '', white = '', pink = '', lilac = '', eyes = '', tulips = ['', '', ''];
       for (let x = 340 - reach; x < 340 + reach; x += 8) if (Math.abs(x - 340) > 22) { back += blades(x, 251, 4, 5.5, 5); if (open(x) && Math.random() < .5) back += blades(x, 251, 3, 9, 3); }
       for (let x = 340 - reach; x < 340 + reach; x += rand(9, 26)) {
@@ -482,8 +536,17 @@ window.villageEvents = function (host, root, patchDay) {
         else { const c = [0, 1, 2, 3, 4].map(i => `M${f1(x + 1.7 * Math.sin(i * 1.257))} ${f1(y - 1.7 * Math.cos(i * 1.257))}h0`).join(''), k = Math.random(); if (k < .4) white += c; else if (k < .7) pink += c; else lilac += c; eyes += `M${f1(x)} ${f1(y)}h0`; }
       }
       const dots = (d, c, s) => `<path d="${d}" stroke="${c}" stroke-width="${s}" stroke-linecap="round"/>`;
-      add([-155, 681, 849, -340, 1040].filter(x => Math.abs(x - 340) < reach + 40).map((x, i) => tree(x, i === 1 ? .78 : 1)).join('') + `<path d="${back}" fill="#3f6b50"/><path d="${stems}" fill="none" stroke="#4f8060" stroke-width=".9"/>` + dots(white, '#e6ecf2', 2.1) + dots(pink, '#eda3b7', 2.1) + dots(lilac, '#b9a3e3', 2.1) + dots(eyes, '#f3c869', 1.7) + tulips.map((d, i) => `<path d="${d}" fill="${['#e0697f', '#eebf5a', '#cf8fd0'][i]}"/>`).join(''));
+      add((summer ? [-155, 849, -340, 1040] : [-155, 681, 849, -340, 1040]).filter(x => Math.abs(x - 340) < reach + 40).map((x, i) => tree(x, i === 1 ? .78 : 1)).join('') + `<path d="${back}" fill="#3f6b50"/><path d="${stems}" fill="none" stroke="#4f8060" stroke-width=".9"/>` + dots(white, '#e6ecf2', 2.1) + dots(pink, '#eda3b7', 2.1) + dots(lilac, '#b9a3e3', 2.1) + dots(eyes, '#f3c869', 1.7) + tulips.map((d, i) => `<path d="${d}" fill="${['#e0697f', '#eebf5a', '#cf8fd0'][i]}"/>`).join(''));
 
+      if (summer) {
+        const extra = add(`<g transform="translate(${FIRE} 251)"><ellipse cy="1" rx="19" ry="3.200" fill="#15100f"/><g stroke-linecap="round" fill="none"><path d="M-12 -1L11 -5.500" stroke="#5e3f29" stroke-width="4.600"/><path d="M12 -1L-11 -5.500" stroke="#7a5436" stroke-width="4.600"/><path d="M12 -1h0M-12 -1h0" stroke="#c79a6b" stroke-width="2.600"/></g><g fill="#51606f">${[-16, -10.500, -4, 3, 9.500, 15.500].map((x, i) => `<ellipse cx="${x}" cy="${i % 2 ? 1.200 : .8}" rx="3.600" ry="2.300" fill="${i % 2 ? '#5d6d7d' : '#47545f'}"/>`).join('')}</g></g>
+          <g transform="translate(681 251)"><ellipse cy="-9" rx="30" ry="18" fill="url(#tentglow)"/><path d="M-25 0L-2 -32L22 0Z" fill="#c96f3b"/><path d="M-2 -32L22 0H33L6 -32Z" fill="#9c4f28"/><path d="M-11 0L-2 -25L7 0Z" fill="#ffd27a"/><path d="M-2 -25L-11 0H-7Q-3 -9 -2 -25ZM-2 -25L7 0H3Q-1 -9 -2 -25Z" fill="#e0894f"/><path d="M-2 -32V-36M-25 0L-31 1M33 0L38 1" stroke="#5a3d24" stroke-width="1.200"/></g><defs><radialGradient id="tentglow"><stop offset="0" stop-color="#ffc45e" stop-opacity=".5"/><stop offset="1" stop-color="#ffc45e" stop-opacity="0"/></radialGradient></defs>`);
+        extra.setAttribute('class', 'sunny');
+        if (host.goCamp) host.goCamp(FIRE);
+        host.pickEgg = (x, up, s) => {                      // click the fire: it flares up
+          if (!host.classList.contains('is-snowed') || Math.abs(x - FIRE) > Math.max(15, 20 / s) || up < 8 || up > 58) return false;
+          heat = 1; for (let i = 0; i < 34; i++) embers.push({ x: w / 2 + (FIRE - 340) * s + rand(-7, 7) * s, y: h - 32 * s, vx: rand(-34, 34) * s, vy: -rand(50, 125) * s, age: 0, life: rand(1, 2.3), r: rand(.7, 1.6) * Math.max(.8, s) }); return true; };
+      }
       if (easter) {
         const spots = [20, 52, 66, 86, 214, 232, 262, 288, 372, 392, 420, 448, 498, 538, 552, 608, 652, 700, 742, 832, -8, -62, -118, 872].filter(x => Math.abs(x - 340) < Math.min(reach - 60, 560) - 14);
         const box = add(''), SHELL = [['#f0a8bd', '#fff0f4'], ['#a9d3f2', '#f4fbff'], ['#f3c56b', '#fff6dd'], ['#a8d8b0', '#f2fff4'], ['#c9b3ee', '#f8f3ff']];
@@ -573,7 +636,9 @@ window.villageEvents = function (host, root, patchDay) {
       w = host.clientWidth; h = host.clientHeight * (newYear ? 1.6 : 1);
       canvas.width = w * ratio; canvas.height = h * ratio; ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       if (!season) return;
-      if (halloween) { bats = Array.from({ length: w < 700 ? 4 : 8 }, bat); fogs = Array.from({ length: 6 }, (_, i) => ({ x: w * i / 5, y: h * rand(.86, .95), r: h * rand(.5, .85), v: rand(3, 8) * (i % 2 ? 1 : -1), p: rand(0, 6) })); witch.next = witch.next || 5; }
+      if (polar) { const c = lights.canvas; c.width = Math.max(60, Math.round(innerWidth / 6)); c.height = Math.max(60, Math.round(innerHeight / 6)); }
+      else if (summer) flies2 = Array.from({ length: Math.max(8, Math.min(26, Math.round(w / 55))) }, () => ({ x: rand(0, w), y: h * rand(.55, .92), a: rand(.12, .35), b: rand(.2, .5), p: rand(0, 6.28), w: rand(15, 50), s: rand(.5, 1.1) }));
+      else if (halloween) { bats = Array.from({ length: w < 700 ? 4 : 8 }, bat); fogs = Array.from({ length: 6 }, (_, i) => ({ x: w * i / 5, y: h * rand(.86, .95), r: h * rand(.5, .85), v: rand(3, 8) * (i % 2 ? 1 : -1), p: rand(0, 6) })); witch.next = witch.next || 5; }
       else if (spring) {
         petals = Array.from({ length: Math.max(12, Math.min(46, Math.round(w * h / 9000))) }, () => petal(true));
         flies = WING.slice(0, w < 700 ? 2 : 4).map((color, i, all) => ({ color, x: w * (i + .5) / all.length + rand(-30, 30), y: h * rand(.62, .8), w: rand(30, 80), a: rand(.18, .34), b: rand(.7, 1.3), p: rand(0, 6) }));
@@ -583,12 +648,12 @@ window.villageEvents = function (host, root, patchDay) {
     function frame(time) {
       const dt = Math.min(.05, (time - prev) / 1000 || 0); prev = time;
       ctx.clearRect(0, 0, w, h);
-      (halloween ? night : spring ? springAir : valentine ? lovely : newYear ? fireworks : snowfall)(time, dt);
+      (polar ? northernLights : summer ? campfire : halloween ? night : spring ? springAir : valentine ? lovely : newYear ? fireworks : snowfall)(time, dt);
       raf = requestAnimationFrame(frame);
     }
 
-    const event = !season ? 'Patch Tuesday' : halloween ? 'Halloween' : easter ? 'Easter' : spring ? 'spring' : valentine ? 'Valentine' : newYear ? 'New Year' : 'winter';
-    const rays = !season ? ['<path d="M4.500 19.500L12.500 11.500M10.200 8.200L15.800 13.800M8.800 9.600L13.400 4.400Q15.500 3 17.600 4.300L16.200 6.500L18.900 9.200L14.400 15.200Z"/>'] : halloween ? ['<path d="M12 7.500C9 5.500 3.500 7 3.500 13.500C3.500 19.500 9 21.500 12 19.800C15 21.500 20.500 19.500 20.500 13.500C20.500 7 15 5.500 12 7.500ZM12 7.500Q11.500 4.500 14 3.500M8 11.500l1.800 1.600h-3ZM16 11.500l1.200 1.600h-3ZM8 15.500l1.600 1.200l1.200 -1.200l1.200 1.200l1.200 -1.200l1.200 1.200l1.600 -1.200"/>'] : easter ? ['<path d="M12 3C8.600 3 5.800 8.800 5.800 13.600A6.200 6.900 0 0 0 18.200 13.600C18.200 8.800 15.400 3 12 3ZM6.200 11.500l2 1.900l1.900 -1.900l1.900 1.900l1.900 -1.900l1.900 1.900l2 -1.900"/>'] : spring ? [0, 72, 144, 216, 288].map(a => `<path d="M12 10C8.800 7.500 9.500 3 12 3C14.500 3 15.200 7.500 12 10Z" transform="rotate(${a} 12 12)"/>`) : valentine ? [`<path d="${LOVE}" transform="translate(12 12) scale(8)" vector-effect="non-scaling-stroke"/>`] : newYear
+    const event = !season ? 'Patch Tuesday' : polar ? 'northern lights' : summer ? 'summer' : halloween ? 'Halloween' : easter ? 'Easter' : spring ? 'spring' : valentine ? 'Valentine' : newYear ? 'New Year' : 'winter';
+    const rays = !season ? ['<path d="M4.500 19.500L12.500 11.500M10.200 8.200L15.800 13.800M8.800 9.600L13.400 4.400Q15.500 3 17.600 4.300L16.200 6.500L18.900 9.200L14.400 15.200Z"/>'] : polar ? ['<path d="M3 11Q7.500 5 12 10.500T21 9.500M3 11V17M7.500 8V15M12 10.500V18.500M16.500 13.200V20M21 9.500V16"/>'] : summer ? ['<path d="M12 3Q17.500 8 16.500 12.500Q15.800 16 12 16Q8.200 16 7.500 12.500Q7.200 10 9.200 8Q9.600 10 11 10.500Q10 6 12 3ZM5 20.500L19 16.500M5 16.500L19 20.500"/>'] : halloween ? ['<path d="M12 7.500C9 5.500 3.500 7 3.500 13.500C3.500 19.500 9 21.500 12 19.800C15 21.500 20.500 19.500 20.500 13.500C20.500 7 15 5.500 12 7.500ZM12 7.500Q11.500 4.500 14 3.500M8 11.500l1.800 1.600h-3ZM16 11.500l1.200 1.600h-3ZM8 15.500l1.600 1.200l1.200 -1.200l1.200 1.200l1.200 -1.200l1.200 1.200l1.600 -1.200"/>'] : easter ? ['<path d="M12 3C8.600 3 5.800 8.800 5.800 13.600A6.200 6.900 0 0 0 18.200 13.600C18.200 8.800 15.400 3 12 3ZM6.200 11.500l2 1.900l1.900 -1.900l1.900 1.900l1.900 -1.900l1.900 1.900l2 -1.900"/>'] : spring ? [0, 72, 144, 216, 288].map(a => `<path d="M12 10C8.800 7.500 9.500 3 12 3C14.500 3 15.200 7.500 12 10Z" transform="rotate(${a} 12 12)"/>`) : valentine ? [`<path d="${LOVE}" transform="translate(12 12) scale(8)" vector-effect="non-scaling-stroke"/>`] : newYear
       ? [0, 45, 90, 135, 180, 225, 270, 315].map((a, i) => `<path d="M12 8.500V${i % 2 ? 5.5 : 4}M12 ${i % 2 ? 3 : 1.6}h.01" transform="rotate(${a} 12 12)"/>`)
       : [0, 60, 120, 180, 240, 300].map(a => `<path d="M12 12V2.500M12 5.800L9.600 3.700M12 5.800L14.400 3.700M12 9L9.900 7.200M12 9L14.100 7.200" transform="rotate(${a} 12 12)"/>`);
     const button = document.createElement('button');
@@ -598,7 +663,7 @@ window.villageEvents = function (host, root, patchDay) {
     button.setAttribute('aria-label', `${event[0].toUpperCase()}${event.slice(1)} decorations`);
     document.body.appendChild(button);
 
-    const page = !season ? document.documentElement : halloween ? garlands('spook') : spring ? garlands(easter ? 'easter' : 'spring') : valentine ? garlands('love') : snowDrifts();
+    const page = !season ? document.documentElement : polar ? polarPages() : summer ? garlands('summer') : halloween ? garlands('spook') : spring ? garlands(easter ? 'easter' : 'spring') : valentine ? garlands('love') : snowDrifts();
     function update() {
       page.classList.toggle('snowed-in', on && season);
       if (patch) {
@@ -611,6 +676,7 @@ window.villageEvents = function (host, root, patchDay) {
       host.classList.toggle('is-snowing', moving);
       button.setAttribute('aria-pressed', on);
       button.title = `Turn the ${event} decorations ${on ? 'off' : 'on'}`;
+      canvas.style.opacity = summer && calm && on ? 1 : '';
       clearTimeout(stopTimer);
       if (moving) { if (!raf) { prev = performance.now(); raf = requestAnimationFrame(frame); } }
       else stopTimer = setTimeout(() => { cancelAnimationFrame(raf); raf = 0; }, 1000);
@@ -621,6 +687,7 @@ window.villageEvents = function (host, root, patchDay) {
       update();
     });
     resize(); addEventListener('resize', resize); update();
+    if (calm) { const still = () => { if (raf) return; if (summer) { ctx.clearRect(0, 0, w, h); campfire(1000, 0); } if (polar) northernLights(40000, 0, true); }; still(); addEventListener('resize', still); }   // a still picture for people who prefer less motion
   }
   /* Patch Tuesday: second Tuesday of the month, and the day after. It comes on top of any other event */
   function patchPages(tuesday) {
