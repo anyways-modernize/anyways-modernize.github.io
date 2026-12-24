@@ -280,30 +280,14 @@ nav {
 .burnt-in { padding: 1.3rem; color: #3d2612; font-size: 1rem; font-weight: 500; line-height: 1.55; background: linear-gradient(160deg, #f0dfb3, #dcc592); }
 .reads { display: block; margin-bottom: 0.35rem; color: #7d552b; }
 #quest-text { min-height: 4.65em; }
-#quest-site { display: inline-block; margin-top: 0.75rem; color: #7a2030; font-weight: 600; text-underline-offset: 3px; overflow-wrap: anywhere; }
+#quest-site { display: inline-block; margin: 0.75rem 0 0.35rem; color: #7a2030; font-weight: 600; text-underline-offset: 3px; overflow-wrap: anywhere; }
+@media (max-width: 480px) { #quest-site { font-size: 0.94rem; } }
 #quest-site:hover { color: #b5475a; }
-.deal { display: grid; place-items: center; min-height: 54px; margin-top: 0.55rem; }
-.accept {
-  padding: 0.45rem 1.25rem 0.5rem; border-radius: 8px; border: 2px solid #5e1a26; color: #fff1d6; text-decoration: none;
-  font-family: 'Lexend', sans-serif; font-weight: 700; background: linear-gradient(#b8455a, #8c2c3b);
-  box-shadow: inset 0 2px 0 rgba(255,200,200,0.35), 0 3px 0 #4a121d, 0 6px 10px rgba(40,20,5,0.4); transition: filter 0.2s, transform 0.1s;
-}
-.accept:hover { filter: brightness(1.12); }
-.accept:active { transform: translateY(2px); }
-.accept:focus-visible, #quest-site:focus-visible { outline: 3px solid #3d2612; outline-offset: 2px; }
-.stamp {
-  display: none; padding: 0.2rem 0.9rem 0.3rem; border: 3px solid #9c2a3c; border-radius: 7px; outline: 1.5px solid #9c2a3c; outline-offset: 2px;
-  color: #9c2a3c; font: 800 1.08rem/1.12 'Lexend', sans-serif; text-align: center; letter-spacing: 0.03em; transform: rotate(-7deg); opacity: 0.9;
-}
+#quest-site:focus-visible { outline: 3px solid #3d2612; outline-offset: 2px; }
 .seal { position: absolute; right: 8px; bottom: -14px; width: 46px; transform: rotate(-14deg); pointer-events: none; }
-.done .accept { display: none; }
-.done .stamp { display: block; }
-.done.now .stamp { animation: stamp 0.35s ease-in; }
-@keyframes stamp { from { transform: rotate(-7deg) scale(2); opacity: 0; } }
-.lost .reads, .lost #quest-site, .lost .deal { display: none; }
+.lost .reads, .lost #quest-site { display: none; }
 
 @media (max-width: 900px) { .board { max-width: 440px; } }
-@media (prefers-reduced-motion: reduce) { .done.now .stamp { animation: none; } }
 
 /* ── POSTS SECTION ── */
 .section {
