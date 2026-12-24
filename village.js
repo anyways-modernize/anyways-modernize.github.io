@@ -428,12 +428,50 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
   }
   startVillage();
 
+  /* ── WOODEN SIGN ── Two chains from the box above it (the two buttons, the quest box on a phone, or the menu).
+     It swings when the mouse or a finger touches it, and nothing runs while it hangs still */
+  function hangSign() {
+    const title = document.querySelector('.hang'), sign = title && title.querySelector('.sign'); if (!sign) return;
+    const chains = [0, 1].map(() => { const c = document.createElement('i'); c.className = 'chain'; title.insertBefore(c, sign); return c; });
+    let long = 80;
+    const place = () => {
+      const o = title.getBoundingClientRect(), quest = document.querySelector('.hero-card'), q = (quest || document.querySelector('nav')).getBoundingClientRect(), btns = [...document.querySelectorAll('.hero .btn')].map(b => b.getBoundingClientRect());
+      const side = quest && btns.length > 1 && q.top < btns[0].bottom;
+      chains.forEach((c, i) => {
+        const x = side ? btns[i].left + btns[i].width / 2 - o.left : sign.offsetWidth * (i ? .76 : .24);
+        const y = (side ? btns[i].bottom : quest ? q.bottom : document.querySelector('nav').offsetHeight - scrollY) - o.top;
+        long = sign.offsetTop - y; c.style.cssText = `left:${x}px;top:${y - 2}px;height:${long + 5}px`;
+      });
+      show();
+    };
+    let a = 0, v = 0, raf = 0, last = 0, mouse = null;         // angle and speed, in radians
+    const show = () => {
+      chains.forEach(c => { c.style.transform = a ? `rotate(${a}rad)` : ''; });
+      sign.style.transform = a ? `translate(${-long * Math.sin(a)}px,${long * (Math.cos(a) - 1)}px) rotate(${a * .16}rad)` : '';
+    };
+    const step = now => {
+      const dt = Math.min(.03, (now - last) / 1000); last = now;
+      v += (-12 * a - 1.1 * v) * dt; a += v * dt;
+      if (Math.abs(a) < .0015 && Math.abs(v) < .006) { a = v = 0; raf = 0; show(); return; }
+      show(); raf = requestAnimationFrame(step);
+    };
+    const push = f => {
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      v = Math.max(-.27, Math.min(.27, v + f)); if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+    };
+    sign.addEventListener('pointerenter', e => { mouse = [e.clientX, e.timeStamp]; const r = sign.getBoundingClientRect(); push(e.clientX < r.left + r.width / 2 ? -.22 : .22); });   // away from the side it is touched on
+    sign.addEventListener('pointermove', e => { if (mouse && e.timeStamp > mouse[1]) push(-Math.max(-1, Math.min(1, (e.clientX - mouse[0]) / 30)) * .05); mouse = [e.clientX, e.timeStamp]; });
+    place(); addEventListener('load', place); addEventListener('resize', place); document.fonts.ready.then(place);
+    const watch = new ResizeObserver(place); document.querySelectorAll('.hero,.hero-card,.btn,nav,.hang').forEach(e => watch.observe(e));
+  }
+  hangSign();
+
   /* ── EVENTS ── Snow, New Year, Valentine, Easter and Patch Tuesday live in their own file,
      so visitors only download it on days when something is going on */
   const today = new Date(), m = today.getMonth(), d = today.getDate(), patchDay = 8 + (9 - new Date(today.getFullYear(), m, 1).getDay()) % 7;
   if (m === 11 || (m === 0 && d <= 15) || (m === 1 && d >= 5 && d <= 15) || m === 2 || m === 3 || (m === 9 && d >= 20) || (m === 0 && d >= 16) || (m === 1 && d <= 4) || (m === 5 && d >= 21) || m === 6 || m === 7 || d === patchDay || d === patchDay + 1) {
     const s = document.createElement('script');
-    s.src = '/village-events.js?v=8';                        // change the number when that file changes
+    s.src = '/village-events.js?v=9';                        // change the number when that file changes
     s.onload = () => window.villageEvents(host, root, patchDay);
     document.body.appendChild(s);
   }

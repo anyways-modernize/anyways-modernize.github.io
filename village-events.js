@@ -82,7 +82,7 @@ window.villageEvents = function (host, root, patchDay) {
       }
       s.innerHTML = out; [...s.querySelectorAll(':scope>g>g')].forEach((g, i) => { b.hearts[i].g = g; });
     }
-    const cover = () => document.querySelectorAll('.hero-card,.post-card,.container').forEach(box);
+    const cover = () => document.querySelectorAll('.hero-card,.post-card,.container,.sign').forEach(box);
     cover();
     const results = document.getElementById('results');       // search results appear later
     if (results) new MutationObserver(cover).observe(results, { childList: true });
@@ -163,7 +163,7 @@ window.villageEvents = function (host, root, patchDay) {
 
     function box(el) {
       if (el._drift) return;
-      const top = svg('drift-top'), ice = svg('drift-ice'), R = 20, a = [0, 1, 2, 3, 4].map(() => rand(0, 6.28));
+      const top = svg('drift-top'), ice = svg('drift-ice'), R = el.classList.contains('sign') ? 10 : 20, a = [0, 1, 2, 3, 4].map(() => rand(0, 6.28));
       const cold = [0, 1, 2].map(i => [(i + rand(.1, .8)) / 3, Math.round(rand(2, 4)), rand(0, 1)]);
       let last = 0;
       const drift = { el, svg: top, strips: [], ice: [], draw() {
@@ -195,7 +195,7 @@ window.villageEvents = function (host, root, patchDay) {
       all.push(drift);
       el.append(top, ice); el._drift(); watch.observe(el);
     }
-    const cover = () => document.querySelectorAll('.hero-card,.post-card,.container').forEach(box);
+    const cover = () => document.querySelectorAll('.hero-card,.post-card,.container,.sign').forEach(box);
     cover();
     const results = document.getElementById('results');       // search results appear later
     if (results) new MutationObserver(cover).observe(results, { childList: true });

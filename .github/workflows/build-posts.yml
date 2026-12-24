@@ -381,7 +381,7 @@ jobs:
             <meta charset="UTF-8"/>
             <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
             <title>All Scrolls — Anyways Modernize</title>
-            <link rel="stylesheet" href="/css/style.css"/>
+            <link rel="stylesheet" href="/css/style.css?v=3"/>
             <link rel="icon" href="/favicon.ico?v=2" sizes="any">
             <link rel="apple-touch-icon" href="/favicon.png?v=2">
           </head>
@@ -396,8 +396,8 @@ jobs:
             <nav>
               <div class="nav-inner" id="nav-inner"></div>
             </nav>
-            <section class="section">
-              <h2 class="section-title">📜 All Scrolls</h2>
+            <section class="section section--signed">
+              <h2 class="section-title hang"><span class="sign"><b>All Scrolls</b></span></h2>
               <div class="posts">{all_cards}</div>
             </section>
             <footer></footer>

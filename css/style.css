@@ -292,6 +292,27 @@ nav {
   font-size: 2rem; 
   margin-bottom: 2rem;
 }
+/* the wooden sign over the posts: it hangs on chains from what is above it, and swings when the mouse touches it (village.js) */
+.section-title.hang { position: relative; margin-bottom: 2.3rem; }
+.section--signed { padding-top: 5.8rem; }
+.sign {
+  position: relative; display: grid; place-items: center;
+  width: 334px; max-width: 100%; height: 72px; border-radius: 9px;
+  color: #fdf0d2; font-size: 1.8rem; text-shadow: 0 2px 0 #4a3017, 0 -1px 0 rgba(255,240,210,0.25);
+  background:
+    radial-gradient(circle at 14px 50%, #3c2815 2.6px, #b08a5c 2.7px 3.6px, transparent 3.8px),
+    radial-gradient(circle at calc(100% - 14px) 50%, #3c2815 2.6px, #b08a5c 2.7px 3.6px, transparent 3.8px),
+    linear-gradient(transparent calc(50% - 1px), #4a3017 0 calc(50% + 1px), transparent 0),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%2270%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%235e4025%22%20stroke-width%3D%221.300%22%20opacity%3D%22.5%22%3E%3Cpath%20d%3D%22M0%209Q60%205%20120%2010T240%209M0%2020Q50%2025%20110%2019T240%2020M0%2029Q80%2026%20130%2030T240%2029M0%2044Q70%2048%20120%2043T240%2044M0%2057Q50%2053%20130%2058T240%2057M0%2065Q90%2067%20240%2065%22/%3E%3Cpath%20d%3D%22M168%2024q9%20-6%2018%200q-9%206%20-18%200M40%2051q7%20-5%2014%200q-7%205%20-14%200%22/%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 100%,
+    linear-gradient(#9b774e, #7d5a38);
+  box-shadow: inset 0 0 0 3px #55391f, inset 0 4px 0 rgba(255,235,200,0.16), 0 10px 24px rgba(0,0,0,0.45);
+}
+.sign b { position: relative; z-index: 1; font-weight: inherit; }
+.chain {
+  position: absolute; width: 10px; margin-left: -5px; pointer-events: none; transform-origin: 50% 0;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2210%22%20height%3D%2220%22%3E%3Cpath%20d%3D%22M5%2011.500V20.500M5%20-.5V1.500%22%20stroke%3D%22%235d7489%22%20stroke-width%3D%222.600%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%221.400%22%20y%3D%22.8%22%20width%3D%227.200%22%20height%3D%2211.600%22%20rx%3D%223.600%22%20fill%3D%22none%22%20stroke%3D%22%2393a9bd%22%20stroke-width%3D%222%22/%3E%3C/svg%3E") bottom center / 10px 20px;
+}
+.chain::before { content: ''; position: absolute; left: -4px; top: -3px; width: 18px; height: 7px; border-radius: 4px; background: #93a9bd; box-shadow: inset 0 -2px 0 #5d7489; }
 .posts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
@@ -404,6 +425,7 @@ footer {
 @media (max-width: 480px) {
   .hero h1 { font-size:1.8rem; }
   .section-title { font-size:1.5rem; }
+  .sign { width: 290px; height: 62px; font-size: 1.5rem; }
   .section { padding-bottom: 75px; }
 }
 
