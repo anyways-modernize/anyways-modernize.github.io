@@ -246,6 +246,20 @@ nav {
   color: var(--yellow); 
 }
 
+/* the two links on the homepage: a thin bar under them, as wide as the sign that hangs from it.
+   The yellow part slides under the link you are on */
+.hero .cta.rail { position: relative; flex-wrap: nowrap; gap: 0; width: 334px; max-width: 100%; margin-top: 1.4rem; padding-bottom: 7px; }
+.rail::before, .rail::after { content: ''; position: absolute; left: 0; bottom: 0; height: 6px; border-radius: 3px; }
+.rail::before { right: 0; background: linear-gradient(#a9bccd, #6d8499); }
+.rail::after { width: 50%; background: var(--yellow); box-shadow: 0 0 14px rgba(255,216,77,0.6); transition: transform 0.4s cubic-bezier(0.3, 1.2, 0.5, 1); }
+.rail .btn { flex: 1; padding: 0.75rem 0; border-radius: 8px; text-align: center; font-size: 1.05rem; color: #b9c7d5; }
+.rail .btn:first-child, .rail .btn:hover, .rail .btn:focus-visible { color: var(--yellow); }
+.rail .btn:focus-visible { outline: 2px solid var(--yellow); outline-offset: -4px; }
+.rail:has(.btn:last-child:is(:hover, :focus-visible))::after { transform: translateX(100%); }
+.rail:has(.btn:last-child:is(:hover, :focus-visible)) .btn:first-child:not(:hover) { color: #b9c7d5; }
+@media (max-width: 480px) { .hero .cta.rail { width: 290px; } .rail .btn { font-size: 0.95rem; } }
+@media (prefers-reduced-motion: reduce) { .rail::after { transition: none; } }
+
 .hero-card {
   position: relative; z-index: 10;
   background: rgba(26,38,51,0.85);

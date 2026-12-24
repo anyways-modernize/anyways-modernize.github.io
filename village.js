@@ -467,11 +467,11 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
   const under = () => { const b = document.querySelector('.hero .btn'); return quest && b && quest.getBoundingClientRect().top < b.getBoundingClientRect().bottom; };   // wide screen: the board is next to the buttons
   // the board hangs from the menu; on a phone it just stands under the buttons
   hang(quest, o => under() && [.24, .76].map(k => [o.left + o.width * k, menu.offsetHeight - scrollY]), .95);
-  // the sign hangs from the two buttons, from the quest board on a phone, or from the menu on the All Scrolls page
+  // the sign hangs from the bar under the two links, from the quest board on a phone, or from the menu on the All Scrolls page
   hang(sign, o => {
     const at = y => [.24, .76].map(k => [o.left + sign.offsetWidth * k, y]);
     if (!quest) return at(menu.offsetHeight - scrollY);
-    return under() ? [...document.querySelectorAll('.hero .btn')].slice(0, 2).map(b => { const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.bottom]; }) : at(quest.parentElement.getBoundingClientRect().bottom);
+    return under() ? [...document.querySelectorAll('.rail .btn')].map(b => { const r = b.getBoundingClientRect(); return [r.left + r.width / 2, b.parentElement.getBoundingClientRect().bottom]; }) : at(quest.parentElement.getBoundingClientRect().bottom);
   }, 1);
 
   /* ── EVENTS ── Snow, New Year, Valentine, Easter and Patch Tuesday live in their own file,
