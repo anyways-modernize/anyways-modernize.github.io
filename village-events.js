@@ -326,7 +326,7 @@ window.villageEvents = function (host, root, patchDay) {
     const halloween = month === 9 && day >= 20, polar = (month === 0 && day >= 16) || (month === 1 && day <= 4), summer = (month === 5 && day >= 21) || month === 6 || month === 7;
     const season = halloween || polar || summer || month === 11 || newYear || lateSnow || valentine || spring, patch = day === patchDay || day === patchDay + 1;
     if (!season && !patch) return;
-    if (patch) patchPages();
+    if (patch) { patchPages(); cveCount(day === patchDay); }
 
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let saved = null;
@@ -709,6 +709,20 @@ window.villageEvents = function (host, root, patchDay) {
     style.textContent = '.dress{position:absolute;right:1.1rem;top:-3.12rem;width:7.2rem;height:3.757rem;overflow:visible;pointer-events:none;opacity:0;transition:opacity 1.2s}.snowed-in .dress,.patched .dress{opacity:1}';
     document.head.appendChild(style);
     notes.forEach(note => note.insertAdjacentHTML('afterbegin', `<svg class="dress" viewBox="0 0 184 96" aria-hidden="true">${DRESS[event]}</svg>`));
+  }
+  /* The chalkboard with this month's Windows CVEs. The number is in data/cves.json (saved by .github/workflows/patch-tuesday.yml).
+     On Tuesday it says "coming today" until the number is there. If it never comes, the wooden sign takes its place */
+  function cveCount(today) {
+    const d = new Date(), y = d.getFullYear(), m = d.getMonth(), month = `${y}-${String(m + 1).padStart(2, '0')}`;
+    const late = Date.now() > Date.UTC(y, m, patchDay, 24);                   // 6 hours after Microsoft's release
+    const board = (count, when) => {
+      root.getElementById('pcount').textContent = count; root.getElementById('pwhen').textContent = when;
+      root.getElementById('psign').setAttribute('display', 'none'); root.getElementById('pboard').removeAttribute('display');
+    };
+    fetch('/data/cves.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(data => {
+      if (data && data.month === month && data.windows > 0) board(Number(data.windows).toLocaleString('en-US'), today ? 'fixed today' : 'fixed yesterday');
+      else if (today && !late) board('?', 'coming today');
+    });
   }
   /* Patch Tuesday: second Tuesday of the month, and the day after. It comes on top of any other event */
   function patchPages() {

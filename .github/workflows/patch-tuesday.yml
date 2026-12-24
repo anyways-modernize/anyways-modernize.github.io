@@ -1,0 +1,50 @@
+name: Patch Tuesday
+
+# Microsoft publishes at 10 AM Pacific = 1 PM Eastern (18:00 UTC in winter, 17:00 UTC in summer) on the second Tuesday
+# of the month. This looks every 10 to 15 minutes around that time, then a few more times until the next morning.
+# Once the CVE count is there, it saves it in data/cves.json (one small commit a month) and rebuilds the blog.
+on:
+  schedule:
+    - cron: "6,16,31,46 17,18 * * 2"
+    - cron: "6,36 19,20 * * 2"
+    - cron: "16 22 * * 2"
+    - cron: "16 1,9,15 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: write # only to save data/cves.json
+  actions: write # only to start "Build Blog Posts"
+
+concurrency:
+  group: patch-tuesday
+
+jobs:
+  cve-count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Look for the CVE count
+        id: count
+        env:
+          ANY_DAY: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python3 .github/scripts/cve_count.py
+
+      - name: Save the number
+        if: steps.count.outputs.new == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/cves.json
+          git commit -m "Patch Tuesday: CVE count of the month"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Rebuild the blog with the new number
+        if: steps.count.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build-posts.yml --ref main
