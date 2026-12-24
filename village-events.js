@@ -687,6 +687,14 @@ window.villageEvents = function (host, root, patchDay) {
       try { localStorage.setItem('snow', saved); } catch (e) {}
       update();
     });
+    // Coming from another page of the blog: everything is there at once. The slow fade is only for the first page and for the button
+    let sameBlog = false; try { sameBlog = new URL(document.referrer).origin === location.origin; } catch (e) {}
+    if (sameBlog) {
+      const rule = '{transition:none!important}', out = document.createElement('style'), inn = document.createElement('style');
+      out.textContent = `html.at-once *${rule}`; inn.textContent = `:host(.at-once) *${rule}`;
+      document.head.appendChild(out); root.appendChild(inn); document.documentElement.classList.add('at-once'); host.classList.add('at-once');
+      setTimeout(() => { document.documentElement.classList.remove('at-once'); host.classList.remove('at-once'); out.remove(); inn.remove(); }, 400);
+    }
     resize(); addEventListener('resize', resize); update();
     if (calm) { const still = () => { if (raf) return; if (summer) { ctx.clearRect(0, 0, w, h); campfire(1000, 0); } if (polar) northernLights(40000, 0, true); }; still(); addEventListener('resize', still); }   // a still picture for people who prefer less motion
   }
