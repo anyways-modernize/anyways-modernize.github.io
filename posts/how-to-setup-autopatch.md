@@ -61,7 +61,7 @@ For new tenants, it can take up to 48 hours for devices to show as Registered. A
 
 ## ~~Step 5: Optional - Install the Autopatch Client Broker~~
 
-::: note
+::: warning
 **The Client Broker is retiring.** You don't need to install it anymore: Autopatch works without it. Microsoft plans to remove it from devices in or after February 2027. See [Microsoft's announcement](https://support.microsoft.com/help/5138362).
 :::
 
