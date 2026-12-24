@@ -37,7 +37,7 @@ function renderQuest(questElement, quest) {
   };
 
   questElement.textContent = quest.text;
-  board.querySelector('#quest-site').textContent = site;
+  board.querySelector('#quest-site').textContent = quest.url;
 
   const accept = (event) => {
     if (event.type === 'auxclick' && event.button !== 1) return;
