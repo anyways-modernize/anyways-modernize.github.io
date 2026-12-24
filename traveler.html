@@ -8,6 +8,29 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="icon" href="/favicon.ico?v=2" sizes="any">
   <link rel="apple-touch-icon" href="/favicon.png?v=2">
+  <style>
+    /* he answers the question himself */
+    .meet { position: absolute; top: 4.5rem; right: 1.8rem; display: flex; align-items: flex-start; gap: 1.3rem; }
+    .say { position: relative; width: 17rem; margin: 0.6rem 0 0; padding: 1rem 1.25rem; background: #1a2939; border: 1.5px solid rgba(255,216,77,0.6); border-radius: 18px; color: #f1f5f9; line-height: 1.6; }
+    .container .say { margin-bottom: 0; }
+    .say strong { font-family: 'Lexend', sans-serif; color: var(--yellow) !important; }
+    .say::after { content: ''; position: absolute; right: -0.55rem; top: 2.2rem; width: 1rem; height: 1rem; background: #1a2939; border: solid rgba(255,216,77,0.6); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+    .me { flex: none; width: 18.5rem; height: auto; overflow: visible; }
+    @media (max-width: 1080px) { .meet { position: static; justify-content: center; margin: 1.5rem 0 0.5rem; } }
+    @media (max-width: 680px) {
+      .meet { flex-direction: column; align-items: center; gap: 1.4rem; }
+      .say { width: auto; margin-top: 0; }
+      .say::after { right: calc(50% - 0.5rem); top: auto; bottom: -0.55rem; border-width: 0 1.5px 1.5px 0; }
+      .me { width: min(16.5rem, 88%); }
+    }
+    .me .eyes { transform-origin: 200px 141px; animation: blink 6.5s infinite; }
+    .me .breath { transform-origin: 0 0; animation: breath 4.2s ease-in-out infinite; }
+    .me .halo { animation: flicker 5s ease-in-out infinite; }
+    @keyframes blink { 0%, 94%, 100% { transform: none; } 96.5% { transform: scaleY(0.08); } }
+    @keyframes breath { 50% { transform: scaleY(1.06); } }
+    @keyframes flicker { 0%, 100% { opacity: 1; } 22% { opacity: 0.82; } 38% { opacity: 0.96; } 61% { opacity: 0.76; } 80% { opacity: 0.93; } }
+    @media (prefers-reduced-motion: reduce) { .me .eyes, .me .breath, .me .halo { animation: none; } }
+  </style>
 </head>
 <body>
   <main>
@@ -22,10 +45,17 @@
       <h1>Who Am I?</h1>
       <p class="subtitle">Just someone who wants to help other admins</p>
 
-      <h2>The Adventurer</h2>
-      <p>
-        Hey! I'm an endpoint admin who spends way too much time exploring Microsoft tenants.
-      </p>
+      <div class="meet">
+        <p class="say"><strong>Hey!</strong> I'm an endpoint admin who spends way too much time exploring Microsoft tenants.</p>
+        <svg class="me" viewBox="-140 10 570 400" aria-hidden="true"><defs><linearGradient id="me-robe" x1="0" x2="1" y1="0" y2=".15"><stop offset="0" stop-color="#577291"/><stop offset=".3" stop-color="#36597e"/><stop offset=".75" stop-color="#284465"/><stop offset="1" stop-color="#4a769e"/></linearGradient><linearGradient id="me-hood" x1="0" x2="1" y1=".6" y2="0"><stop offset="0" stop-color="#637d98"/><stop offset=".35" stop-color="#3a5f85"/><stop offset="1" stop-color="#5483af"/></linearGradient><linearGradient id="me-inner" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1c3252"/><stop offset="1" stop-color="#254065"/></linearGradient><radialGradient id="me-glow"><stop offset="0" stop-color="#ffd84d" stop-opacity=".75"/><stop offset=".45" stop-color="#ffd84d" stop-opacity=".26"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient><linearGradient id="me-leg" x1="0" x2="1"><stop offset="0" stop-color="#56708f"/><stop offset=".45" stop-color="#36597f"/><stop offset="1" stop-color="#2d4c6d"/></linearGradient><linearGradient id="me-leg2" x1="1" x2="0"><stop offset="0" stop-color="#4a7599"/><stop offset=".5" stop-color="#31526f"/><stop offset="1" stop-color="#294764"/></linearGradient></defs><ellipse cx="196" cy="394" rx="190" ry="11" fill="#050a10" opacity=".55"/><g fill="#69869f"><rect x="372" y="104" width="11" height="290" rx="5.500"/></g><rect x="366" y="86" width="23" height="23" rx="6" fill="#d9b843"/><path d="M136 192C122 236 112 288 108 344H292C288 288 278 236 264 192Z" fill="url(#me-robe)"/><path d="M200 222V340" stroke="#1c3352" stroke-width="3" opacity=".7"/><path d="M136 196C122 236 112 288 108 344H138C142 290 150 240 166 206Z" fill="#1c3352" opacity=".5"/><path d="M264 196C278 236 288 288 292 344H262C258 290 250 240 234 206Z" fill="#1c3352" opacity=".5"/><path d="M118 384Q96 390 92 380Q92 368 112 366L150 364V388Z" fill="#17283f"/><path d="M282 384Q304 390 308 380Q308 368 288 366L250 364V388Z" fill="#17283f"/><path d="M206 322C262 306 330 318 350 346C362 366 350 388 322 390C268 394 214 384 176 372C160 352 176 332 206 322Z" fill="url(#me-leg2)"/><path d="M194 322C138 306 70 318 50 346C38 366 50 388 78 390C132 394 186 384 226 370C240 350 224 332 194 322Z" fill="url(#me-leg)"/><path d="M70 352C104 344 150 350 196 366M330 352C300 346 268 350 238 360" fill="none" stroke="#1c3352" stroke-width="3.500" stroke-linecap="round" opacity=".6"/><path d="M246 368Q266 372 264 384Q262 394 244 393H214Q204 392 206 382Q210 372 246 368Z" fill="#1a2c46"/><path d="M156 370Q136 374 138 386Q140 395 156 394H186Q198 393 196 383Q190 373 156 370Z" fill="#213754"/><g transform="translate(196 356) scale(6.400)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="breath"><path d="M-11.500 -4.200C-11.500 -10.500 -4.500 -12.400 1 -11.200C7 -10 10.500 -6.500 10 -2.500C9.700 .2 6 .3 0 .3C-7 .3 -11.500 .2 -11.500 -4.200Z" fill="#121a27"/><path d="M-6.500 -9.800C-9.500 -8.200 -9.800 -4.500 -7.500 -2.800" stroke="#3f5877" stroke-width=".9"/></g><path d="M-10.300 -2.600C-9 .3 -3 -.4 2.500 -.5" stroke="#3f5877" stroke-width="4.200"/><path d="M-10.300 -2.600C-9 .3 -3 -.4 2.500 -.5" stroke="#121a27" stroke-width="3"/><g><path d="M4 -7.200L3.700 -11.600L7.200 -9.100ZM9.200 -9.200L12.300 -11.300L12.600 -7Z" fill="#121a27" stroke="#121a27" stroke-width=".8"/><ellipse cx="8.300" cy="-4.700" rx="5.900" ry="4.700" fill="#121a27" stroke="#3f5877" stroke-width=".9"/><path d="M4 -7.600L3.900 -11L6.600 -9.200ZM9.900 -9.200L12.200 -10.800L12.300 -7.500Z" fill="#121a27"/><path d="M5.200 -4.700Q6.500 -3.500 7.800 -4.700M9.900 -4.700Q11.200 -3.500 12.500 -4.700" stroke="#d8bd52" stroke-width=".9"/><path d="M8.300 -3L8.850 -2.500L9.400 -3Z" fill="#7a5560" stroke="#7a5560" stroke-width=".5"/></g></g></g><path d="M146 212C112 224 90 262 92 304C94 326 112 338 134 336L142 312C130 306 128 296 134 282C140 268 150 256 158 246Z" fill="#54708e"/><circle cx="142" cy="326" r="13" fill="#1f3656"/><path d="M256 220C288 222 336 226 372 236L368 268C328 274 280 274 250 262Z" fill="#436d95"/><circle cx="377" cy="251" r="13.500" fill="#1f3656"/><path d="M200 28C146 30 106 76 106 138C106 170 114 194 128 212H272C286 194 294 170 294 138C294 76 254 30 200 28Z" fill="url(#me-hood)"/>
+<path d="M200 48C156 48 126 86 126 134C126 176 158 206 200 208C242 206 274 176 274 134C274 86 244 48 200 48Z" fill="url(#me-inner)"/>
+<ellipse cx="200" cy="146" rx="60" ry="53" fill="#0a1119"/>
+<g class="eyes" fill="#ffd84d"><rect x="173" y="135" width="15" height="13" rx="4"/><rect x="212" y="135" width="15" height="13" rx="4"/></g>
+<rect x="189" y="203" width="22" height="22" rx="6" fill="#e6c348"/>
+<g transform="translate(-56 44)"><g class="lamp"><circle class="halo" cx="30" cy="308" r="98" fill="url(#me-glow)"/><path d="M14 272Q14 242 31 242Q46 242 46 272" fill="none" stroke="#6a8db0" stroke-width="5"/>
+<g><rect x="-1" y="268" width="62" height="13" rx="5" fill="#6a8db0"/><rect x="4" y="279" width="52" height="64" rx="6" fill="#3e5b7a"/>
+<g fill="#ffdf6b"><rect x="10" y="285" width="18" height="24" rx="3"/><rect x="32" y="285" width="18" height="24" rx="3"/><rect x="10" y="313" width="18" height="24" rx="3"/><rect x="32" y="313" width="18" height="24" rx="3"/></g><rect x="0" y="341" width="60" height="9" rx="4" fill="#6a8db0"/></g></g></g></svg>
+      </div>
 
       <h2>Why This Blog?</h2>
       <p>
