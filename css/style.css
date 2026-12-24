@@ -258,24 +258,85 @@ nav {
   color: var(--text);  
 }
 .hero-card p  { color:var(--muted); }
-.terminal {
-  background: #0b1117; 
-  border-radius:12px;
-  padding: 1rem; 
-  font-family: 'Inter', sans-serif;
-  font-weight: 400;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: var(--yellow-soft); 
-  margin-top: 1rem;
-  border: 1px solid rgba(255,255,255,0.04);
+/* the quest board: hangs from the menu (village.js), the texts come from data/weeklyquests.json (scripts/weeklyquests.js) */
+.board { position: relative; }
+.hero .hero-card.quest {
+  border: 0; border-radius: 9px; padding: 0.95rem 1.25rem 1.3rem;
+  background:
+    linear-gradient(transparent calc(100% - 2px), #3f2913 0) 0 0 / 100% 25%,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%2270%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%235e4025%22%20stroke-width%3D%221.300%22%20opacity%3D%22.5%22%3E%3Cpath%20d%3D%22M0%209Q60%205%20120%2010T240%209M0%2020Q50%2025%20110%2019T240%2020M0%2029Q80%2026%20130%2030T240%2029M0%2044Q70%2048%20120%2043T240%2044M0%2057Q50%2053%20130%2058T240%2057M0%2065Q90%2067%20240%2065%22/%3E%3Cpath%20d%3D%22M168%2024q9%20-6%2018%200q-9%206%20-18%200M40%2051q7%20-5%2014%200q-7%205%20-14%200%22/%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 70px,
+    linear-gradient(#9b774e, #7d5a38);
+  box-shadow: inset 0 0 0 4px #55391f, inset 0 6px 0 rgba(255,235,200,0.12), 0 14px 30px rgba(0,0,0,0.5);
 }
-.terminal a {
-  color: var(--yellow);
+.giver { position: relative; display: flex; align-items: center; gap: 0.95rem; margin: 0.1rem 0.1rem 0.85rem; }
+.giver b { display: block; font: 600 0.95rem 'Lexend', sans-serif; color: #ecd3a2; }
+.giver h3 { margin: 0.05rem 0 0; font: 700 1.5rem/1.3 'Lexend', sans-serif; color: #fdf0d2; text-shadow: 0 2px 0 #4a3017; }
+.port {
+  position: relative; flex: none; width: 76px; height: 76px; border-radius: 8px; overflow: hidden;
+  background: radial-gradient(circle at 50% 60%, #3b5f86, #14253a 75%);
+  box-shadow: 0 0 0 3px #55391f, 0 0 0 5px #b08a5c, 0 0 0 7px #4a3017, 0 5px 9px 5px rgba(30,16,5,0.45);
 }
-.terminal a:hover {
-  color: var(--green);
+.port::after { content: ''; position: absolute; inset: 0; border-radius: 8px; box-shadow: inset 0 0 12px 2px rgba(0,0,0,0.6); }
+.hero .port .me { display: block; width: 100%; height: 100%; margin: 0; overflow: visible; transform: translateY(-26%) scale(1.35); }
+.snowed-in .hero .port .me, .patched .hero .port .me { transform: none; }   /* room for his hat */
+.port .eyes { transform-origin: 200px 141px; animation: wink 6.5s infinite; }
+@keyframes wink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.1); } }
+.bang { position: absolute; right: 2px; top: 9px; height: 52px; filter: drop-shadow(0 0 9px rgba(255,208,33,0.55)); animation: bang 2.6s ease-in-out infinite; }
+@keyframes bang { 50% { transform: translateY(-4px); } }
+.pw { position: relative; margin: 0 -5px; transform: rotate(0.7deg); filter: drop-shadow(0 4px 5px rgba(30,16,5,0.65)); }
+.burnt, .burnt-in { clip-path: polygon(0.0% 2.1px,2.9% 3.6px,5.9% 1.0px,8.8% 4.7px,11.8% 8.6px,14.7% 0.1px,17.6% 0.9px,20.6% 0.5px,23.5% 0.1px,26.5% 0.8px,29.4% 9.2px,32.4% 2.6px,35.3% 1.3px,38.2% 0.0px,41.2% 2.8px,44.1% 4.1px,47.1% 3.3px,50.0% 1.0px,52.9% 0.3px,55.9% 0.7px,58.8% 0.3px,61.8% 1.8px,64.7% 0.1px,67.6% 4.6px,70.6% 2.2px,73.5% 2.1px,76.5% 5.0px,79.4% 2.6px,82.4% 2.5px,85.3% 0.8px,88.2% 1.2px,91.2% 0.2px,94.1% 3.1px,97.1% 0.1px,100.0% 0.6px,calc(100% - 3.6px) 3.7%,calc(100% - 0.7px) 7.4%,calc(100% - 1.5px) 11.1%,calc(100% - 2.1px) 14.8%,calc(100% - 3.0px) 18.5%,calc(100% - 4.5px) 22.2%,calc(100% - 2.0px) 25.9%,calc(100% - 1.6px) 29.6%,calc(100% - 3.7px) 33.3%,calc(100% - 6.8px) 37.0%,calc(100% - 4.5px) 40.7%,calc(100% - 2.3px) 44.4%,calc(100% - 2.1px) 48.1%,calc(100% - 7.7px) 51.9%,calc(100% - 1.1px) 55.6%,calc(100% - 0.5px) 59.3%,calc(100% - 9.7px) 63.0%,calc(100% - 0.1px) 66.7%,calc(100% - 2.2px) 70.4%,calc(100% - 2.2px) 74.1%,calc(100% - 1.0px) 77.8%,calc(100% - 0.1px) 81.5%,calc(100% - 3.1px) 85.2%,calc(100% - 10.9px) 88.9%,calc(100% - 0.7px) 92.6%,calc(100% - 2.5px) 96.3%,100.0% calc(100% - 4.1px),97.1% calc(100% - 3.2px),94.1% calc(100% - 1.6px),91.2% calc(100% - 2.1px),88.2% calc(100% - 7.1px),85.3% calc(100% - 9.2px),82.4% calc(100% - 6.2px),79.4% calc(100% - 3.3px),76.5% calc(100% - 4.1px),73.5% calc(100% - 5.7px),70.6% calc(100% - 3.8px),67.6% calc(100% - 7.6px),64.7% calc(100% - 0.7px),61.8% calc(100% - 3.4px),58.8% calc(100% - 4.2px),55.9% calc(100% - 2.3px),52.9% calc(100% - 0.6px),50.0% calc(100% - 0.9px),47.1% calc(100% - 1.5px),44.1% calc(100% - 0.8px),41.2% calc(100% - 0.3px),38.2% calc(100% - 7.3px),35.3% calc(100% - 4.7px),32.4% calc(100% - 4.2px),29.4% calc(100% - 1.8px),26.5% calc(100% - 0.1px),23.5% calc(100% - 10.8px),20.6% calc(100% - 1.8px),17.6% calc(100% - 1.5px),14.7% calc(100% - 3.4px),11.8% calc(100% - 6.7px),8.8% calc(100% - 2.6px),5.9% calc(100% - 1.9px),2.9% calc(100% - 1.5px),0.0% calc(100% - 3.9px),4.6px 96.3%,1.9px 92.6%,3.5px 88.9%,14.4px 85.2%,4.4px 81.5%,2.2px 77.8%,0.4px 74.1%,0.4px 70.4%,2.7px 66.7%,0.3px 63.0%,2.7px 59.3%,0.9px 55.6%,1.8px 51.9%,3.9px 48.1%,2.3px 44.4%,2.1px 40.7%,2.7px 37.0%,1.6px 33.3%,3.6px 29.6%,3.0px 25.9%,2.6px 22.2%,4.7px 18.5%,0.2px 14.8%,6.0px 11.1%,3.2px 7.4%,12.8px 3.7%); }
+.burnt { padding: 3px; background: #3a200c; }
+.burnt-in {
+  padding: 1.3rem; color: #3d2612; font-size: 1rem; font-weight: 500; line-height: 1.55;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22320%22%20height%3D%22320%22%3E%3Cfilter%20id%3D%22n%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.035%20.05%22%20numOctaves%3D%225%22%20seed%3D%224%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.36%20%200%200%200%200%20.21%20%200%200%200%200%20.07%20%20.9%20.5%200%200%20-.52%22/%3E%3C/filter%3E%3Crect%20width%3D%22320%22%20height%3D%22320%22%20filter%3D%22url%28%23n%29%22/%3E%3C/svg%3E"), radial-gradient(ellipse 78% 82% at 50% 48%, #ead5a2 55%, #c99f5e 78%, #7d4d1e 96%, #4a2a0e);
 }
+#quest-text { min-height: 4.65em; }
+.goal { display: flex; gap: 0.55rem; margin-top: 0.6rem; font-weight: 600; font-size: 0.97rem; }
+.goal i { position: relative; flex: none; width: 17px; height: 17px; margin-top: 0.22rem; border: 2px solid #6b3f1a; border-radius: 3px; background: rgba(255,246,214,0.5); }
+.goal a { color: inherit; text-decoration: underline; text-decoration-color: rgba(107,63,26,0.45); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.goal a:hover { color: #8c2c3b; }
+.reward { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; margin-top: 0.5rem; font-weight: 600; font-size: 0.93rem; }
+.reward span { display: flex; align-items: center; gap: 0.35rem; }
+.reward svg { width: 21px; height: 21px; }
+.deal { display: grid; place-items: center; min-height: 54px; margin-top: 0.55rem; }
+.accept {
+  padding: 0.45rem 1.25rem 0.5rem; border-radius: 8px; border: 2px solid #5e1a26; color: #fff1d6; text-decoration: none;
+  font-family: 'Lexend', sans-serif; font-weight: 700; background: linear-gradient(#b8455a, #8c2c3b);
+  box-shadow: inset 0 2px 0 rgba(255,200,200,0.35), 0 3px 0 #4a121d, 0 6px 10px rgba(40,20,5,0.4); transition: filter 0.2s, transform 0.1s;
+}
+.accept:hover { filter: brightness(1.12); }
+.accept:active { transform: translateY(2px); }
+.accept:focus-visible, .goal a:focus-visible { outline: 3px solid #3d2612; outline-offset: 2px; }
+.stamp {
+  display: none; padding: 0.2rem 0.9rem 0.3rem; border: 3px solid #9c2a3c; border-radius: 7px; outline: 1.5px solid #9c2a3c; outline-offset: 2px;
+  color: #9c2a3c; font: 800 1.08rem/1.12 'Lexend', sans-serif; text-align: center; letter-spacing: 0.03em; transform: rotate(-7deg); opacity: 0.9;
+}
+.seal { position: absolute; right: 8px; bottom: -14px; width: 46px; transform: rotate(-14deg); pointer-events: none; }
+.done .accept, .done .bang { display: none; }
+.done .stamp { display: block; }
+.done.now .stamp { animation: stamp 0.35s ease-in; }
+@keyframes stamp { from { transform: rotate(-7deg) scale(2); opacity: 0; } }
+.done .goal i { background: #8c2c3b; border-color: #5e1a26; }
+.done .goal i::after { content: ''; position: absolute; left: 4px; top: 0; width: 4px; height: 9px; border: solid #fff1d6; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+.done .goal a { text-decoration: line-through; }
+.quest .plaster { top: 46%; }   /* Patch Tuesday: not over the quest mark */
+.lost .goal, .lost .reward, .lost .deal { display: none; }
+
+/* a small lantern under the title, next to "After Dark" */
+.hero h1 { position: relative; }
+.lantern { position: absolute; left: min(66%, 452px); top: 1.06em; width: 44px; pointer-events: none; }
+.lantern i { display: block; width: 10px; height: 16px; margin: 0 auto -5px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2210%22%20height%3D%2220%22%3E%3Cpath%20d%3D%22M5%2011.500V20.500M5%20-.5V1.500%22%20stroke%3D%22%235d7489%22%20stroke-width%3D%222.600%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%221.400%22%20y%3D%22.8%22%20width%3D%227.200%22%20height%3D%2211.600%22%20rx%3D%223.600%22%20fill%3D%22none%22%20stroke%3D%22%2393a9bd%22%20stroke-width%3D%222%22/%3E%3C/svg%3E") bottom / 10px 20px; }
+.lantern svg { display: block; height: 58px; margin-left: -3px; overflow: visible; }
+@media (max-width: 1080px) { .lantern { display: none; } }
+@media (max-width: 900px) { .board { max-width: 440px; } }
+@media (max-width: 480px) {
+  .giver { gap: 0.8rem; }
+  .port { width: 64px; height: 64px; }
+  .giver h3 { font-size: 1.3rem; }
+  .bang { height: 42px; right: 0; top: 9px; }
+}
+@media (max-width: 360px) { .giver h3 { font-size: 1.12rem; } .giver b { font-size: 0.85rem; } }
+@media (prefers-reduced-motion: reduce) { .bang, .port .eyes, .done.now .stamp { animation: none; } }
 
 /* ── POSTS SECTION ── */
 .section {

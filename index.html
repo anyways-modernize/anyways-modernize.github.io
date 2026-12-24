@@ -34,7 +34,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/css/style.css?v=3">
+  <link rel="stylesheet" href="/css/style.css?v=4">
   <link rel="icon" href="/favicon.ico?v=2" sizes="any">
   <link rel="apple-touch-icon" href="/favicon.png?v=2">
 </head>
@@ -57,17 +57,30 @@
   <!-- HERO -->
   <section class="hero">
     <div>
-      <h1>Cozy Intune Guides<br>After Dark</h1>
+      <h1>Cozy Intune Guides<br>After Dark<span class="lantern" aria-hidden="true"><i></i><svg viewBox="-14 -6 88 104"><defs><radialGradient id="lampglow"><stop offset="0" stop-color="#ffd84d" stop-opacity=".7"/><stop offset=".45" stop-color="#ffd84d" stop-opacity=".22"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient></defs><circle cx="30" cy="60" r="60" fill="url(#lampglow)"/><path d="M14 24Q14 -2 31 -2Q46 -2 46 24" fill="none" stroke="#6a8db0" stroke-width="5"/><rect x="-1" y="20" width="62" height="13" rx="5" fill="#6a8db0"/><rect x="4" y="31" width="52" height="58" rx="6" fill="#3e5b7a"/><g fill="#ffdf6b"><rect x="10" y="37" width="18" height="21" rx="3"/><rect x="32" y="37" width="18" height="21" rx="3"/><rect x="10" y="62" width="18" height="21" rx="3"/><rect x="32" y="62" width="18" height="21" rx="3"/></g><rect x="0" y="88" width="60" height="9" rx="4" fill="#6a8db0"/></svg></span></h1>
       <p>A peaceful little corner of the internet for endpoint admins, cloud travelers, and curious tech adventurers.</p>
       <div class="cta">
         <a href="/scrolls.html" class="btn btn-primary">Read all scrolls</a>
         <a href="/traveler.html" class="btn btn-ghost">Meet the traveler</a>
       </div>
     </div>
-    <div class="hero-card">
-      <h3>🌙 Weekly Quest</h3>
-      <p>Recommended reads:</p>
-      <div class="terminal" id="quest-text"></div>
+    <div class="board">
+      <div class="hero-card quest">
+        <div class="giver">
+          <span class="port" aria-hidden="true"><svg class="me" viewBox="52 -76 290 290"><defs><linearGradient id="me-robe" x1="0" x2="1" y1="0" y2=".15"><stop offset="0" stop-color="#577291"/><stop offset=".3" stop-color="#36597e"/><stop offset=".75" stop-color="#284465"/><stop offset="1" stop-color="#4a769e"/></linearGradient><linearGradient id="me-hood" x1="0" x2="1" y1=".6" y2="0"><stop offset="0" stop-color="#637d98"/><stop offset=".35" stop-color="#3a5f85"/><stop offset="1" stop-color="#5483af"/></linearGradient><linearGradient id="me-inner" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1c3252"/><stop offset="1" stop-color="#254065"/></linearGradient></defs><path d="M136 192C122 236 112 288 108 344H292C288 288 278 236 264 192Z" fill="url(#me-robe)"/><path d="M200 28C146 30 106 76 106 138C106 170 114 194 128 212H272C286 194 294 170 294 138C294 76 254 30 200 28Z" fill="url(#me-hood)"/><path d="M200 48C156 48 126 86 126 134C126 176 158 206 200 208C242 206 274 176 274 134C274 86 244 48 200 48Z" fill="url(#me-inner)"/><ellipse cx="200" cy="146" rx="60" ry="53" fill="#0a1119"/><g class="eyes" fill="#ffd84d"><rect x="173" y="135" width="15" height="13" rx="4"/><rect x="212" y="135" width="15" height="13" rx="4"/></g><rect x="189" y="203" width="22" height="22" rx="6" fill="#e6c348"/></svg></span>
+          <div><b>The Traveler</b><h3>Weekly Quest</h3></div>
+          <svg class="bang" viewBox="0 0 30 56" aria-hidden="true"><path d="M7 5Q15 0 23 5L19.500 34Q15 38 10.500 34Z" fill="#ffd021" stroke="#6b3f06" stroke-width="3" stroke-linejoin="round"/><circle cx="15" cy="47" r="6.300" fill="#ffd021" stroke="#6b3f06" stroke-width="3"/><path d="M11 8L13 27" stroke="#fff3b8" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="pw">
+          <div class="burnt"><div class="burnt-in">
+            <div id="quest-text"></div>
+            <div class="goal"><i></i><span>Visit <a id="quest-site" target="_blank" rel="noopener noreferrer"></a></span></div>
+            <div class="reward"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1.500L15 8.600L22.600 9.200L16.800 14.200L18.600 21.600L12 17.600L5.400 21.600L7.200 14.200L1.400 9.200L9 8.600Z" fill="#ffc93d" stroke="#7a4b10" stroke-width="1.500" stroke-linejoin="round"/><path d="M12 5L13.700 9.700L18 10.200" fill="none" stroke="#fff0b0" stroke-width="1.500" stroke-linecap="round"/></svg>+50 XP</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4Q4 2 6 2H20V19H6Q4 19 4 21Z" fill="#3f6d95" stroke="#1c3450" stroke-width="1.500" stroke-linejoin="round"/><path d="M4 20.500Q4 18.500 6 18.500H20V22H5.500Q4 22 4 20.500Z" fill="#f1e2b8" stroke="#1c3450" stroke-width="1.500" stroke-linejoin="round"/><path d="M12.500 5.500L13.600 8.800L16.900 9.900L13.600 11L12.500 14.300L11.400 11L8.100 9.900L11.400 8.800Z" fill="#ffd84d"/></svg>+1 Wisdom</span></div>
+            <div class="deal"><a class="accept" id="quest-accept" target="_blank" rel="noopener noreferrer">Accept quest</a><b class="stamp" role="status"></b></div>
+          </div></div>
+          <svg class="seal" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 3Q38 1 42 7Q51 7 52 16Q60 21 56 29Q60 38 52 43Q51 53 41 53Q35 60 28 56Q18 59 14 51Q5 49 6 39Q0 31 6 24Q5 14 15 11Q21 3 30 3Z" fill="#8c2c3b"/><circle cx="30.500" cy="30" r="17.500" fill="#a83c4d"/><circle cx="30.500" cy="30" r="17.500" fill="none" stroke="#6d1f2c" stroke-width="2"/><path d="M36 19A12 12 0 1 0 41 35A10 10 0 0 1 36 19Z" fill="#7a2433"/><path d="M13 16Q18 9 26 8" fill="none" stroke="#d9798a" stroke-width="2.500" stroke-linecap="round" opacity=".7"/></svg>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -98,7 +111,7 @@
   <footer></footer>
 
   <script src="/village.js"></script>
-  <script src="/scripts/weeklyquests.js"></script>
+  <script src="/scripts/weeklyquests.js?v=2"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5dcbf4649a99419da4919ba3affcd2fd"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

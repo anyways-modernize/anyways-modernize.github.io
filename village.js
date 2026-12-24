@@ -428,26 +428,25 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
   }
   startVillage();
 
-  /* ── WOODEN SIGN ── Two chains from the box above it (the two buttons, the quest box on a phone, or the menu).
-     It swings when the mouse or a finger touches it, and nothing runs while it hangs still */
-  function hangSign() {
-    const title = document.querySelector('.hang'), sign = title && title.querySelector('.sign'); if (!sign) return;
-    const chains = [0, 1].map(() => { const c = document.createElement('i'); c.className = 'chain'; title.insertBefore(c, sign); return c; });
-    let long = 80;
+  /* ── HANGING THINGS ── The wooden sign and the quest board hang on two chains.
+     They swing when the mouse or a finger touches them, and nothing runs while they hang still.
+     hooks() says where the chains start: [[x, y], [x, y]] on the screen, or nothing for no chains and no swing */
+  function hang(box, hooks, soft) {
+    if (!box) return;
+    const parent = box.parentElement, chains = [0, 1].map(() => { const c = document.createElement('i'); c.className = 'chain'; parent.insertBefore(c, box); return c; });
+    let long = 0, a = 0, v = 0, raf = 0, last = 0, mouse = null;         // a and v: angle and speed, in radians
     const place = () => {
-      const o = title.getBoundingClientRect(), quest = document.querySelector('.hero-card'), q = (quest || document.querySelector('nav')).getBoundingClientRect(), btns = [...document.querySelectorAll('.hero .btn')].map(b => b.getBoundingClientRect());
-      const side = quest && btns.length > 1 && q.top < btns[0].bottom;
+      const o = parent.getBoundingClientRect(), from = hooks(o); long = 0;
       chains.forEach((c, i) => {
-        const x = side ? btns[i].left + btns[i].width / 2 - o.left : sign.offsetWidth * (i ? .76 : .24);
-        const y = (side ? btns[i].bottom : quest ? q.bottom : document.querySelector('nav').offsetHeight - scrollY) - o.top;
-        long = sign.offsetTop - y; c.style.cssText = `left:${x}px;top:${y - 2}px;height:${long + 5}px`;
+        c.hidden = !from; if (!from) return;
+        const y = from[i][1] - o.top; long = box.offsetTop - y;
+        c.style.cssText = `left:${from[i][0] - o.left}px;top:${y - 2}px;height:${long + 5}px`;
       });
       show();
     };
-    let a = 0, v = 0, raf = 0, last = 0, mouse = null;         // angle and speed, in radians
     const show = () => {
       chains.forEach(c => { c.style.transform = a ? `rotate(${a}rad)` : ''; });
-      sign.style.transform = a ? `translate(${-long * Math.sin(a)}px,${long * (Math.cos(a) - 1)}px) rotate(${a * .16}rad)` : '';
+      box.style.transform = a && long ? `translate(${-long * Math.sin(a)}px,${long * (Math.cos(a) - 1)}px) rotate(${a * .16 * soft}rad)` : '';
     };
     const step = now => {
       const dt = Math.min(.03, (now - last) / 1000); last = now;
@@ -456,15 +455,24 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
       show(); raf = requestAnimationFrame(step);
     };
     const push = f => {
-      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-      v = Math.max(-.27, Math.min(.27, v + f)); if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+      if (!long || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      v = Math.max(-.27, Math.min(.27, v + f * soft)); if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
     };
-    sign.addEventListener('pointerenter', e => { mouse = [e.clientX, e.timeStamp]; const r = sign.getBoundingClientRect(); push(e.clientX < r.left + r.width / 2 ? -.22 : .22); });   // away from the side it is touched on
-    sign.addEventListener('pointermove', e => { if (mouse && e.timeStamp > mouse[1]) push(-Math.max(-1, Math.min(1, (e.clientX - mouse[0]) / 30)) * .05); mouse = [e.clientX, e.timeStamp]; });
+    box.addEventListener('pointerenter', e => { mouse = [e.clientX, e.timeStamp]; const r = box.getBoundingClientRect(); push(e.clientX < r.left + r.width / 2 ? -.22 : .22); });   // away from the side it is touched on
+    if (soft === 1) box.addEventListener('pointermove', e => { if (mouse && e.timeStamp > mouse[1]) push(-Math.max(-1, Math.min(1, (e.clientX - mouse[0]) / 30)) * .05); mouse = [e.clientX, e.timeStamp]; });
     place(); addEventListener('load', place); addEventListener('resize', place); document.fonts.ready.then(place);
     const watch = new ResizeObserver(place); document.querySelectorAll('.hero,.hero-card,.btn,nav,.hang').forEach(e => watch.observe(e));
   }
-  hangSign();
+  const quest = document.querySelector('.quest'), sign = document.querySelector('.sign'), menu = document.querySelector('nav');
+  const under = () => { const b = document.querySelector('.hero .btn'); return quest && b && quest.getBoundingClientRect().top < b.getBoundingClientRect().bottom; };   // wide screen: the board is next to the buttons
+  // the board hangs from the menu; on a phone it just stands under the buttons
+  hang(quest, o => under() && [.24, .76].map(k => [o.left + o.width * k, menu.offsetHeight - scrollY]), .95);
+  // the sign hangs from the two buttons, from the quest board on a phone, or from the menu on the All Scrolls page
+  hang(sign, o => {
+    const at = y => [.24, .76].map(k => [o.left + sign.offsetWidth * k, y]);
+    if (!quest) return at(menu.offsetHeight - scrollY);
+    return under() ? [...document.querySelectorAll('.hero .btn')].slice(0, 2).map(b => { const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.bottom]; }) : at(quest.parentElement.getBoundingClientRect().bottom);
+  }, 1);
 
   /* ── EVENTS ── Snow, New Year, Valentine, Easter and Patch Tuesday live in their own file,
      so visitors only download it on days when something is going on */

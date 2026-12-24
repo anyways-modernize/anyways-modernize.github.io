@@ -23,20 +23,39 @@ function isValidQuest(quest) {
   return quest && typeof quest.text === 'string' && typeof quest.url === 'string';
 }
 
+const SAVED = 'quest';                                      // the week in which this visitor accepted the quest, kept in their own browser only
+
 function renderQuest(questElement, quest) {
-  questElement.replaceChildren();
-  questElement.append(document.createTextNode(quest.text));
-  questElement.append(document.createElement('br'));
-  questElement.append(document.createElement('br'));
+  const board = questElement.closest('.quest');
+  const stamp = board.querySelector('.stamp');
+  const week = getUtcMonday(new Date()).toISOString().slice(0, 10);
+  const site = new URL(quest.url).hostname.replace(/^www\./, '');
+  const complete = (now) => {
+    board.classList.add('done');
+    board.classList.toggle('now', now);
+    stamp.innerHTML = 'Quest<br>complete!';
+  };
 
-  const link = document.createElement('a');
+  questElement.textContent = quest.text;
+  board.querySelector('#quest-site').textContent = site;
 
-  link.href = quest.url;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = quest.url;
+  const accept = (event) => {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    if (board.classList.contains('done')) return;
+    try { localStorage.setItem(SAVED, week); } catch { /* private window */ }
+    setTimeout(() => complete(true), 150);                    // after the click, so the link still opens
+  };
 
-  questElement.append(link);
+  board.querySelectorAll('#quest-site, #quest-accept').forEach((link) => {
+    link.href = quest.url;
+    link.addEventListener('click', accept);
+    link.addEventListener('auxclick', accept);
+  });
+  board.querySelector('#quest-accept').setAttribute('aria-label', `Accept quest: visit ${site} (new tab)`);
+
+  let saved = null;
+  try { saved = localStorage.getItem(SAVED); } catch { /* private window */ }
+  if (saved === week) complete(false);                        // a new week brings a new quest
 }
 
 async function loadQuests() {
@@ -67,5 +86,6 @@ if (questElement) {
     .catch((error) => {
       console.error(error);
       questElement.textContent = 'Weekly quest is unavailable right now.';
+      questElement.closest('.quest').classList.add('lost');
     });
 }
