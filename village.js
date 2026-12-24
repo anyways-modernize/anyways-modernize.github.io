@@ -433,7 +433,7 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
   const today = new Date(), m = today.getMonth(), d = today.getDate(), patchDay = 8 + (9 - new Date(today.getFullYear(), m, 1).getDay()) % 7;
   if (m === 11 || (m === 0 && d <= 15) || (m === 1 && d >= 5 && d <= 15) || m === 2 || m === 3 || (m === 9 && d >= 20) || (m === 0 && d >= 16) || (m === 1 && d <= 4) || (m === 5 && d >= 21) || m === 6 || m === 7 || d === patchDay || d === patchDay + 1) {
     const s = document.createElement('script');
-    s.src = '/village-events.js?v=4';                        // change the number when that file changes
+    s.src = '/village-events.js?v=5';                        // change the number when that file changes
     s.onload = () => window.villageEvents(host, root, patchDay);
     document.body.appendChild(s);
   }
