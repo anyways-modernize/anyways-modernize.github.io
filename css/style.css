@@ -176,10 +176,14 @@ nav {
 .logo {
   font-family: 'Pixelify Sans', sans-serif;
   color: var(--yellow);
+  font-weight: 700;
   font-size: 1.5rem;
-  text-shadow: 0 0 12px rgba(255,216,77,0.3);
+  line-height: 1.25;
+  text-shadow: 0 0 14px rgba(255,216,77,0.2);
   text-decoration: none;
 }
+/* 33px: every little square of these letters is exactly 3 pixels, so they look sharp */
+@media (min-width: 1041px) { .logo { font-size: 33px; text-shadow: 0 0 22px rgba(255,216,77,0.38); } }
 .nav-links { display:flex; gap:1.5rem; align-items: center; }
 .nav-links a { color:var(--muted); text-decoration:none; transition:color 0.3s; }
 .nav-links a:hover { color:var(--yellow); }

@@ -33,15 +33,14 @@
   }
   @media (prefers-reduced-motion: reduce) { .quick, .quick *, .here { transition: none !important; } }
 
-  /* the pages are tabs of a terminal in the night, standing on a metal rod. The yellow part of the rod is under
-     the page you are on, and slides to the link you touch (village.js, which also draws the stars) */
+  /* the pages are tabs of a terminal, standing on a metal rod. The yellow part of the rod is under
+     the page you are on, and slides to the link you touch (village.js) */
   nav { border-bottom: 0; background: #0a1119; backdrop-filter: none; }
   nav::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 6px; background: linear-gradient(#a9bccd, #6d8499); }
   .here { position: absolute; bottom: 0; z-index: 4; height: 6px; border-radius: 3px; background: var(--yellow); box-shadow: 0 0 14px rgba(255,216,77,.6); opacity: 0; pointer-events: none; }
   .here.on { opacity: 1; }
   .here.slide { transition: transform .4s cubic-bezier(.3,1.2,.5,1), width .4s, opacity .3s; }
   .nav-inner { position: relative; z-index: 2; }
-  .night { position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   .nav-links a { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: .95rem; color: #9fb2c6; white-space: nowrap; }
   .nav-links i { margin-right: .5rem; font-style: normal; color: #5b7793; transition: color .3s; }
   .nav-links a:hover { color: var(--yellow-soft); }
@@ -56,11 +55,12 @@
     .nav-links .open-tab { background: #1a2939; border-radius: 11px 11px 0 0; }
     .open-tab .drift-ice, .open-tab .low { display: none; }
   }
-  @media (min-width: 901px) and (max-width: 1040px) {
+  @media (min-width: 901px) and (max-width: 1120px) {
     .nav-inner:has(.quick.open) .nav-links a { padding-left: .6rem; padding-right: .6rem; }
     .nav-inner:has(.quick.open) .nav-links i { display: none; }
   }
   @media (max-width: 900px) {
+    .nav-inner { box-sizing: border-box; min-height: 73px; }
     .nav-links { background: #0a1119; border-bottom: 3px solid #6d8499; }
     .nav-links a { font-size: 1.05rem; }
     .open-tab .drift, .here { display: none; }
