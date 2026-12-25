@@ -479,7 +479,7 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
   const today = new Date(), m = today.getMonth(), d = today.getDate(), patchDay = 8 + (9 - new Date(today.getFullYear(), m, 1).getDay()) % 7;
   if (m === 11 || (m === 0 && d <= 15) || (m === 1 && d >= 5 && d <= 15) || m === 2 || m === 3 || (m === 9 && d >= 20) || (m === 0 && d >= 16) || (m === 1 && d <= 4) || (m === 5 && d >= 21) || m === 6 || m === 7 || d === patchDay || d === patchDay + 1) {
     const s = document.createElement('script');
-    s.src = '/village-events.js?v=9';                        // change the number when that file changes
+    s.src = '/village-events.js?v=10';                        // change the number when that file changes
     s.onload = () => window.villageEvents(host, root, patchDay);
     document.body.appendChild(s);
   }
@@ -495,7 +495,27 @@ new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting){
 
   /* ── NAV / FOOTER ── */
   const navEl=document.getElementById('nav-inner');
-  if(navEl){fetch('/nav.html').then(r=>r.text()).then(html=>{navEl.innerHTML=html;const t=document.querySelector('.nav-toggle'),l=document.querySelector('.nav-links');if(t&&l)t.addEventListener('click',()=>l.classList.toggle('open'));quick(navEl);});}
+  if(navEl){fetch('/nav.html').then(r=>r.text()).then(html=>{navEl.innerHTML=html;const t=document.querySelector('.nav-toggle'),l=document.querySelector('.nav-links');if(t&&l)t.addEventListener('click',()=>l.classList.toggle('open'));quick(navEl);night(navEl);});}
+  // the menu at night: stars, and a yellow light on the rod under the page you are on, which slides to the link you touch
+  function night(inner){
+    const nav=inner.parentElement,here=location.pathname.replace(/index\.html$/,''),links=[...inner.querySelectorAll('.nav-links a')];
+    const tab=links.find(a=>a.pathname===here||(here.startsWith('/posts/')&&a.pathname==='/scrolls.html'));
+    if(tab){tab.classList.add('open-tab');tab.setAttribute('aria-current',tab.pathname===here?'page':'true')}
+    const light=document.createElement('i');light.className='here';nav.appendChild(light);
+    const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','night');s.setAttribute('aria-hidden','true');nav.prepend(s);
+    const star=(x,y,r,o)=>{const k=r*.14;return `<path d="M${x} ${y-r}Q${x+k} ${y-k} ${x+r} ${y}Q${x+k} ${y+k} ${x} ${y+r}Q${x-k} ${y+k} ${x-r} ${y}Q${x-k} ${y-k} ${x} ${y-r}Z" opacity="${o}"/>`};
+    const at=(e,side)=>e.getBoundingClientRect()[side]-nav.getBoundingClientRect().left;
+    const shine=(a,slide)=>{light.classList.toggle('slide',!!slide&&light.classList.contains('on'));light.classList.toggle('on',!!a);if(a){light.style.width=a.offsetWidth+'px';light.style.transform=`translateX(${at(a,'left')}px)`}};
+    const draw=()=>{
+      const w=nav.offsetWidth,h=nav.offsetHeight-6,from=at(inner.querySelector('.logo'),'right')+30,room=at(innerWidth>900?links[0]:inner.querySelector('.quick'),'left')-30-from,x=k=>+(from+room*k).toFixed(1),y=k=>+(k*h).toFixed(1);
+      let sky=room>150?[[.06,.3,4.5,.75],[.19,.72,3,.5],[.33,.25,3,.55],[.47,.62,5.5,.8],[.62,.33,3,.5],[.76,.76,3.5,.55],[.93,.27,4.5,.7]].map(([a,b,r,o])=>star(x(a),y(b),r,o)).join('')+[[.13,.43],[.27,.48],[.41,.4],[.55,.8],[.69,.54],[.85,.58]].map(([a,b])=>`<circle cx="${x(a)}" cy="${y(b)}" r=".9" opacity=".45"/>`).join(''):'';
+      if(w>1180)sky+=[[24,24,3,.5],[62,50,4,.6],[w-38,22,4,.6],[w-20,50,3,.45]].map(a=>star(...a)).join('');
+      s.innerHTML=`<g fill="#cfe0f0">${sky}</g>`;shine(tab)};
+    links.forEach(a=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')shine(a,true)});a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))shine(a,true)});a.addEventListener('blur',()=>shine(tab,true))});
+    inner.querySelector('.nav-links').addEventListener('pointerleave',()=>shine(tab,true));
+    draw();const watch=new ResizeObserver(draw);[nav,inner.querySelector('.quick'),...links].forEach(e=>watch.observe(e));document.fonts.ready.then(draw);
+    if(window.dressBoxes)window.dressBoxes();                 // snow, grass or pumpkins on the open tab too
+  }
   // the moon in the menu opens a search box, so you can type right away without leaving the page
   function quick(nav){
     const form=nav.querySelector('.quick');if(!form)return;

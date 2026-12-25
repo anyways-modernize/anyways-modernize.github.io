@@ -13,7 +13,7 @@
   .quick.open .crescent { filter: drop-shadow(0 0 2px #ffd84d); }
   .quick.open { background: #131f2c; border-color: rgba(255,216,77,.45); }
   .quick.open input { width: 230px; padding: .4rem .3rem .4rem 1rem; opacity: 1; visibility: visible; }
-  .found { position: absolute; top: calc(100% + .7rem); right: 0; width: 400px; max-width: calc(100vw - 2rem); max-height: min(460px, 70vh); overflow-y: auto; overscroll-behavior: contain; padding: .5rem .5rem 0; background: #111c28; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.55); }
+  .found { position: absolute; top: calc(100% + 1.1rem); right: 0; width: 400px; max-width: calc(100vw - 2rem); max-height: min(460px, 70vh); overflow-y: auto; overscroll-behavior: contain; padding: .5rem .5rem 0; background: #111c28; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.55); }
   .found[hidden], .quick:not(.open) .found { display: none; }
   .found a { display: block; padding: .7rem .85rem; border-radius: 11px; color: var(--text); text-decoration: none; }
   .found a:hover, .found a:focus { background: rgba(255,216,77,.1); outline: 0; }
@@ -31,13 +31,46 @@
     .found { left: 0; width: auto; max-width: none; max-height: 55vh; }
     .nav-inner { position: relative; }
   }
-  @media (prefers-reduced-motion: reduce) { .quick, .quick * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .quick, .quick *, .here { transition: none !important; } }
+
+  /* the pages are tabs of a terminal in the night, standing on a metal rod. The yellow part of the rod is under
+     the page you are on, and slides to the link you touch (village.js, which also draws the stars) */
+  nav { border-bottom: 0; background: #0a1119; backdrop-filter: none; }
+  nav::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 6px; background: linear-gradient(#a9bccd, #6d8499); }
+  .here { position: absolute; bottom: 0; z-index: 4; height: 6px; border-radius: 3px; background: var(--yellow); box-shadow: 0 0 14px rgba(255,216,77,.6); opacity: 0; pointer-events: none; }
+  .here.on { opacity: 1; }
+  .here.slide { transition: transform .4s cubic-bezier(.3,1.2,.5,1), width .4s, opacity .3s; }
+  .nav-inner { position: relative; z-index: 2; }
+  .night { position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .nav-links a { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: .95rem; color: #9fb2c6; white-space: nowrap; }
+  .nav-links i { margin-right: .5rem; font-style: normal; color: #5b7793; transition: color .3s; }
+  .nav-links a:hover { color: var(--yellow-soft); }
+  .nav-links a:hover i, .nav-links .open-tab i { color: var(--green); }
+  .nav-links .open-tab { color: var(--yellow-soft); }
+  .nav-links a:focus-visible { outline: 2px solid var(--yellow); outline-offset: -6px; border-radius: 10px; }
+  @media (min-width: 901px) {
+    .nav-inner { align-items: stretch; height: 74px; padding-top: 0; padding-bottom: 0; }
+    .logo, .quick { align-self: center; position: relative; top: 6px; }
+    .nav-links { gap: 0; align-items: flex-end; padding-bottom: 6px; }
+    .nav-links a { position: relative; display: flex; align-items: center; height: 48px; padding: 2px 1.2rem 0; }
+    .nav-links .open-tab { background: #1a2939; border-radius: 11px 11px 0 0; }
+    .open-tab .drift-ice, .open-tab .low { display: none; }
+  }
+  @media (min-width: 901px) and (max-width: 1040px) {
+    .nav-inner:has(.quick.open) .nav-links a { padding-left: .6rem; padding-right: .6rem; }
+    .nav-inner:has(.quick.open) .nav-links i { display: none; }
+  }
+  @media (max-width: 900px) {
+    .nav-links { background: #0a1119; border-bottom: 3px solid #6d8499; }
+    .nav-links a { font-size: 1.05rem; }
+    .open-tab .drift, .here { display: none; }
+  }
 </style>
 <a href="/" class="logo">Anyways Modernize</a>
 <div class="nav-links">
-  <a href="/">Tavern</a>
-  <a href="/scrolls.html">Scrolls</a>
-  <a href="/traveler.html">Traveler</a>
+  <a href="/"><i aria-hidden="true">&gt;_</i>tavern</a>
+  <a href="/scrolls.html"><i aria-hidden="true">&gt;_</i>scrolls</a>
+  <a href="/traveler.html"><i aria-hidden="true">&gt;_</i>traveler</a>
 </div>
 <form class="quick" role="search">
   <input type="search" placeholder="Search scrolls…" aria-label="Search scrolls" autocomplete="off" enterkeyhint="go">

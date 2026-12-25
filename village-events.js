@@ -26,6 +26,7 @@ window.villageEvents = function (host, root, patchDay) {
     function box(el) {
       if (el._drift) return;
       const s = layer(), b = { el, s, hearts: [] }; let last = 0;
+      if (kind === 'love' && el.matches('.open-tab')) s.style.transform = 'translateY(-9px)';   // not over the word
       el._drift = () => {
         const w = el.offsetWidth; if (!w || w === last) return; last = w; b.hearts = [];
         if (kind === 'spook') return haunt(b, s, w);
@@ -47,7 +48,7 @@ window.villageEvents = function (host, root, patchDay) {
     /* Halloween: cobwebs in the top corners, a pumpkin on the edge, and a shy spider hanging underneath */
     function haunt(b, s, w) {
       const f1 = v => v.toFixed(1), web = k => {          // k = 1 left corner, -1 right corner
-        const X = k > 0 ? 0 : w, size = 46, rays = [0, 22, 45, 68, 90].map(a => [Math.cos(a / 57.3), Math.sin(a / 57.3)]), reach = [1, .8, .92, .78, 1];
+        const X = k > 0 ? 0 : w, size = b.el.matches('.open-tab') ? 19 : 46, rays = [0, 22, 45, 68, 90].map(a => [Math.cos(a / 57.3), Math.sin(a / 57.3)]), reach = [1, .8, .92, .78, 1];
         let d = rays.map(([c, q], i) => `M${f1(X + k * 5)} 5L${f1(X + k * (5 + c * size * reach[i]))} ${f1(5 + q * size * reach[i])}`).join('');
         [.3, .52, .74].forEach(r => { for (let i = 0; i < 4; i++) { const p = rays[i], q = rays[i + 1], a = r * size * reach[i], z = r * size * reach[i + 1]; d += `M${f1(X + k * (5 + p[0] * a))} ${f1(5 + p[1] * a)}Q${f1(X + k * (5 + (p[0] + q[0]) / 2 * (a + z) / 2 * .8))} ${f1(5 + (p[1] + q[1]) / 2 * (a + z) / 2 * .8)} ${f1(X + k * (5 + q[0] * z))} ${f1(5 + q[1] * z)}`; } });
         return `<path d="${d}" fill="none" stroke="#c3d2e0" stroke-opacity=".5" stroke-width=".8" stroke-linecap="round"/>`; };
@@ -82,7 +83,7 @@ window.villageEvents = function (host, root, patchDay) {
       }
       s.innerHTML = out; [...s.querySelectorAll(':scope>g>g')].forEach((g, i) => { b.hearts[i].g = g; });
     }
-    const cover = () => document.querySelectorAll('.hero-card,.post-card,.container,.sign').forEach(box);
+    const cover = window.dressBoxes = () => document.querySelectorAll('.hero-card,.post-card,.container,.sign,.open-tab').forEach(box);
     cover();
     const results = document.getElementById('results');       // search results appear later
     if (results) new MutationObserver(cover).observe(results, { childList: true });
@@ -163,7 +164,7 @@ window.villageEvents = function (host, root, patchDay) {
 
     function box(el) {
       if (el._drift) return;
-      const top = svg('drift-top'), ice = svg('drift-ice'), R = el.classList.contains('sign') ? 10 : 20, a = [0, 1, 2, 3, 4].map(() => rand(0, 6.28));
+      const top = svg('drift-top'), ice = svg('drift-ice'), R = el.matches('.sign,.open-tab') ? 10 : 20, a = [0, 1, 2, 3, 4].map(() => rand(0, 6.28));
       const cold = [0, 1, 2].map(i => [(i + rand(.1, .8)) / 3, Math.round(rand(2, 4)), rand(0, 1)]);
       let last = 0;
       const drift = { el, svg: top, strips: [], ice: [], draw() {
@@ -195,7 +196,7 @@ window.villageEvents = function (host, root, patchDay) {
       all.push(drift);
       el.append(top, ice); el._drift(); watch.observe(el);
     }
-    const cover = () => document.querySelectorAll('.hero-card,.post-card,.container,.sign').forEach(box);
+    const cover = window.dressBoxes = () => document.querySelectorAll('.hero-card,.post-card,.container,.sign,.open-tab').forEach(box);
     cover();
     const results = document.getElementById('results');       // search results appear later
     if (results) new MutationObserver(cover).observe(results, { childList: true });
